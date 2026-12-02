@@ -296,7 +296,6 @@ void Buzzer_OFF_Config();
 
 
 void IO_Init();
-void IO_Test();
 void IO_Config();
 void RTC_Init(void);
 void Body_Led_Ctrl(uint8_t mode);

@@ -406,9 +406,15 @@ void Peltier_Ctrl_Start()
 	{
 		PELTIER_PWR_ON();
 		SOL1_ON();
-		Debug_Printf("PreCooling_ON",1);
+		Debug_Printf("PreCooling_Start",1);
 	}
 
+}
+void Peltier_Ctrl_Stop()
+{
+	PELTIER_PWR_OFF();
+	SOL1_OFF();
+	Debug_Printf("PreCooling_Stop",1);
 }
 
 
@@ -578,14 +584,14 @@ void Check_Cart_Req_Config()
 		{
 			for(int i =1 ;i <= 7;i++)
 			{
-				if(Check_Cart_Req(CMD_TRANDU_FRQ_BASE + i,m_eep.rfFrqBuff[i], CATRIDGE_FRQ_MIN, CATRIDGE_FRQ_MAX)){txCnt++; break;; }
+				if(Check_Cart_Req(CMD_TRANDU_FRQ_BASE + i,m_eep.rfFrqBuff[i], CATRIDGE_FRQ_MIN, CATRIDGE_FRQ_MAX)){txCnt++; break; }
 			}
 
 			if(!txCnt)
 			{
 				for(int i =1 ;i <= 77;i++)
 				{
-					if(Check_Cart_Req(CMD_TRANDU_WATT_BASE + i,m_eep.rfWattBuff[i], CATRIDGE_WATT_MIN, CATRIDGE_WATT_MAX)){txCnt++; return; }
+					if(Check_Cart_Req(CMD_TRANDU_WATT_BASE + i,m_eep.rfWattBuff[i], CATRIDGE_WATT_MIN, CATRIDGE_WATT_MAX)){txCnt++; break; }
 				}
 			}
 		}
@@ -597,14 +603,13 @@ void Check_Cart_Req_Config()
 		//온도 오프셋은 0일수도있어서 구분이 안되서 여기서 못보냄
 
 
+		txOver++;
 		if(txOver >= 10)
 		{
 			txOver = 0;
 			Debug_Printf("[ERR]CartAll Chk 10 Over",1);
 			m_eep.catridgeChk = 0;
-			return;
 		}
-		txOver++;
 	}
 
 
@@ -1071,6 +1076,7 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 
 	if(add==0)return;
 	Debug_LCD_Printf(DEBUG_RX, add, data);
+	m_rf.noTouchStayCnt = 0;
 
 	if(m_rf.treatStatus == STATUS_TRET ||m_rf.treatStatus == STATUS_PRECOOLING)
 	{
@@ -1564,7 +1570,9 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 		break;
 
 		case CMD_COOLING:
-			Pump_Ciller_Pwr_ON();
+			if(data) Pump_Ciller_Pwr_ON();
+			else Pump_Ciller_Pwr_OFF();
+
 		break;
 
 		case CMD_TEMP_OFFSET:
@@ -1692,8 +1700,25 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 			Tx_Hand1_Msg(CMD_TARGET_TEMP, data);
 		break;
 
+		case CMD_COOL_ON_OFF:
+			if (data)
+			{
+				Pump_Ciller_Pwr_ON();
+				Peltier_Ctrl_Start();
+				m_rf.exhibition = 0;
+			}
+			else
+			{
+				Pump_Ciller_Pwr_OFF();
+				Peltier_Ctrl_Stop();
+				m_rf.exhibition = 1;
+			}
+		break;
 
 
+		case CMD_ADC_CHANGE:
+			Data_Req_Set(CMD_ADC_CHANGE, data, &m_eep.mainTemp);
+		break;
 
 		default:
 			uint16_t reqAdd, reqData;
@@ -1928,6 +1953,11 @@ void Hand_Rx_Parssing(uint8_t add, int data)
 			case CMD_CONTECT_CHK:
 
 			break;
+			case CMD_ADC_CHANGE:
+				m_eep.mainTemp = data;
+				Tx_LCD_Msg(CMD_ADC_CHANGE, data);
+			break;
+
 
 			default:
 				if(CMD_TRANDU1_FRQ <= add && add <=CMD_TRANDU7_FRQ)
@@ -2026,10 +2056,16 @@ void UartRx5DataProcess()
 
 }
 
+void Tx_Device_Status(uint8_t num, int txData)
+{
+	uint32_t idxTxData = num*1000 + txData;
+	Tx_LCD_Msg(CMD_DEVICE_STATUS, idxTxData);
+}
+
 void Uart_Tx_Polling_Status()
 {
 	static uint32_t timeStamp2;
-
+	int chillerTemp;
 	if(m_err.statusTx)
 	{
 
@@ -2037,39 +2073,32 @@ void Uart_Tx_Polling_Status()
 		{
 
 			uint16_t txData;
-			txData = 1000 + m_hand1.temprature;
-			Tx_LCD_Msg(CMD_DEVICE_STATUS, txData);
-			txData = 2000 + m_hand1.pwmDuty;
-			Tx_LCD_Msg(CMD_DEVICE_STATUS, txData);
-			txData = 3000 + (m_err.handTimeout%1000);
-			Tx_LCD_Msg(CMD_DEVICE_STATUS, txData);
-			txData = 4000 + (m_err.rfTimeout%1000);
-			Tx_LCD_Msg(CMD_DEVICE_STATUS, txData);
-			txData = 5000 + m_io.sol1On;
-			Tx_LCD_Msg(CMD_DEVICE_STATUS, txData);
-			txData = 6000 + m_io.battery*10;
-			Tx_LCD_Msg(CMD_DEVICE_STATUS, txData);
-			txData = 7000 + (m_io.flowSensorFrq*10.0);
-			Tx_LCD_Msg(CMD_DEVICE_STATUS, txData);
-			txData = 8000 + m_io.levelStatus;
-			Tx_LCD_Msg(CMD_DEVICE_STATUS, txData);
-			txData = 9000 + m_io.HP1_Insert;
-			Tx_LCD_Msg(CMD_DEVICE_STATUS, txData);
-			txData = 10000 +m_eep.catridgeDetect;
-			Tx_LCD_Msg(CMD_DEVICE_STATUS, txData);
-			txData = 11000 +m_err.rfStatus;
-			Tx_LCD_Msg(CMD_DEVICE_STATUS, txData);
-			txData = 12000 +m_err.rfStatusTemp;
-			Tx_LCD_Msg(CMD_DEVICE_STATUS, txData);
-			txData = 13000 +m_err.rfStatusErrNo;
-			Tx_LCD_Msg(CMD_DEVICE_STATUS, txData);
-			txData = 14000 +m_io.ptrPwrOn;
-			Tx_LCD_Msg(CMD_DEVICE_STATUS, txData);
-			txData = 15000 +((int)m_io.chillerTemp+30);
-			Tx_LCD_Msg(CMD_DEVICE_STATUS, txData);
-			txData = 16000 +m_io.ChillerPwrEn;
-			Tx_LCD_Msg(CMD_DEVICE_STATUS, txData);
 			timeStamp2 = HAL_GetTick();
+
+			Tx_Device_Status(IDX_DEBUG_TEMP, m_hand1.temprature);
+			Tx_Device_Status(IDX_DEBUG_PWM_DUTY, m_hand1.pwmDuty);
+			Tx_Device_Status(IDX_DEBUG_HAND_COMMU,  (m_err.handTimeout%1000));
+			Tx_Device_Status(IDX_DEBUG_DETECTE_CART, m_eep.catridgeDetect);
+			Tx_Device_Status(IDX_DEBUG_PTR_STATUS, m_io.ptrPwrOn);
+
+			Tx_Device_Status(IDX_DEBUG_FLOW_SENSOR, (m_io.flowSensorFrq*10.0));
+			Tx_Device_Status(IDX_DEBUG_SOL_STATUS, m_io.sol1On);
+			Tx_Device_Status(IDX_DEBUG_CHIL_STATUS, m_io.ChillerPwrEn);
+
+			chillerTemp = m_io.chillerTemp +30;
+			if(chillerTemp<0)chillerTemp = 255;
+			Tx_Device_Status(IDX_DEBUG_CHILLER_TEMP, chillerTemp);
+
+			Tx_Device_Status(IDX_DEBUG_RF_COMMU, (m_err.rfTimeout%1000));
+			Tx_Device_Status(IDX_DEBUG_RF_STATUS, m_err.rfStatus);
+			Tx_Device_Status(IDX_DEBUG_RF_TEMP, m_err.rfStatusTemp);
+			Tx_Device_Status(IDX_DEBUG_RF_ERR_NO, m_err.rfStatusErrNo);
+
+			Tx_Device_Status(IDX_DEBUG_RTC_BATTRY,(m_io.battery*10));
+			Tx_Device_Status(IDX_DEBUG_LEVEL_SENSOR, m_io.levelStatus);
+			Tx_Device_Status(IDX_DEBUG_INSERT_HP, m_io.HP1_Insert);
+
+
 		}
 
 	}

@@ -1376,7 +1376,7 @@ void LCD_Init()
 	Tx_LCD_Msg(CMD_LCD_STATUS, STATUS_STNBY);
 	Tx_LCD_Msg(CMD_RF_AREA_SEL, m_rf.rfAreaMode);
 	Tx_Hand1_Msg(CMD_RF_AREA_SEL, m_rf.rfAreaMode);
-	Tx_Hand1_Msg(CMD_ADC_CHANGE, 4);//TEMP 4
+//	Tx_Hand1_Msg(CMD_ADC_CHANGE, 4);//TEMP 4
 
 
 	m_rf.preCooltimeOut = PRECOOL_TIMEOUT;
@@ -2230,7 +2230,7 @@ void LCD_Goto_Tret()
 		if(m_rf.treatStatus == STATUS_TRET)
 		{
 			m_rf.readyStayCnt++;
-			if(m_rf.readyStayCnt >= NO_TOUCH_SEC)
+			if(m_rf.readyStayCnt >= NO_SHOT_SEC)
 			{
 				m_rf.readyStayCnt = 0;
 				Ready_OFF(EVENT_12);
@@ -2242,70 +2242,23 @@ void LCD_Goto_Tret()
 			m_rf.readyStayCnt = 0;
 		}
 
+		if(m_rf.exhibition==0)
+		{
+			m_rf.noTouchStayCnt++;
+			if(m_rf.noTouchStayCnt > NO_TOUCH_SEC)
+			{
+				m_rf.noTouchStayCnt = 0;
+				m_rf.exhibition = 1;
+				Pump_Ciller_Pwr_OFF();
+				Peltier_Ctrl_Stop();
+				Tx_LCD_Msg(CMD_COOL_ON_OFF, 0);
+			}
+		}
+
 		timeStamp = HAL_GetTick();
 	}
 }
 
-void CARTRIGE_REQ_DATA(uint8_t idx)
-{
-	switch (idx)
-	{
-		case CART_IDX_CART_ID:
-//			Tx_LCD_Msg(CMD_CART_ID_HEAD, m_eep.catridgeId);
-		break;
-		case CART_IDX_MANUFAC_YY:
-			Tx_LCD_Msg(CMD_MANUFAC_YY, m_eep.manufacYY);
-		break;
-		case CART_IDX_MANUFAC_MM:
-			Tx_LCD_Msg(CMD_MANUFAC_MM, m_eep.manufacMM);
-		break;
-		case CART_IDX_MANUFAC_DD:
-			Tx_LCD_Msg(CMD_MANUFAC_DD, m_eep.manufacDD);
-		break;
-		case CART_IDX_ISSUED_YY:
-			Tx_LCD_Msg(CMD_ISSUED_YY, m_eep.issuedYY);
-		break;
-		case CART_IDX_ISSUED_MM:
-			Tx_LCD_Msg(CMD_ISSUED_MM, m_eep.issuedMM);
-		break;
-		case CART_IDX_ISSUED_DD:
-			Tx_LCD_Msg(CMD_ISSUED_DD, m_eep.issuedDD);
-		break;
-		case CART_IDX_TRANDU1_FRQ:
-			Tx_LCD_Msg(CMD_TRANDU1_FRQ, m_eep.rfFrqBuff[1]);
-		break;
-		case CART_IDX_TRANDU2_FRQ:
-			Tx_LCD_Msg(CMD_TRANDU2_FRQ, m_eep.rfFrqBuff[2]);
-		break;
-		case CART_IDX_TRANDU3_FRQ:
-			Tx_LCD_Msg(CMD_TRANDU3_FRQ, m_eep.rfFrqBuff[3]);
-		break;
-		case CART_IDX_TRANDU4_FRQ:
-			Tx_LCD_Msg(CMD_TRANDU4_FRQ, m_eep.rfFrqBuff[4]);
-		break;
-		case CART_IDX_TRANDU5_FRQ:
-			Tx_LCD_Msg(CMD_TRANDU5_FRQ, m_eep.rfFrqBuff[5]);
-		break;
-		case CART_IDX_TRANDU6_FRQ:
-			Tx_LCD_Msg(CMD_TRANDU6_FRQ, m_eep.rfFrqBuff[6]);
-		break;
-		case CART_IDX_TRANDU7_FRQ:
-			Tx_LCD_Msg(CMD_TRANDU7_FRQ, m_eep.rfFrqBuff[7]);
-		break;
-		case CART_IDX_REMIND_SHOT:
-			Tx_LCD_Msg(CMD_REMIND_SHOT, m_eep.remainingShotNum);
-		break;
-
-		case CART_IDX_STATUS:
-
-		break;
-		case CART_IDX_RTC:
-
-		break;
-
-
-	}
-}
 int compare_32(const void *a, const void *b)    // �������� �� �Լ� (uint32_t ����)
 {
     int num1 = *(int *)a;

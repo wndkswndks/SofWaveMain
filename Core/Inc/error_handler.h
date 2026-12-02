@@ -155,14 +155,6 @@ typedef enum
     IDX_RF_STATUS_ERR = 47,
     IDX_RF_EVENT_END = 48, //~~~~~
 
-    //------------------------------
-    IDX_LCD_COMU_ERR,          //
-    IDX_LCD_TIMEOUT,           //
-    IDX_IS_CURRNTSHOT_RESET,   //
-    IDX_IS_TOTALJULE_RESET,    //
-    IDX_CATRIGE_NEW,           //
-    IDX_ERROR_MAX,             //
-
 } ERROR_IDX_E;
 
 

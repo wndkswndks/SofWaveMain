@@ -260,7 +260,8 @@ typedef enum
 	SWITCH_HAND = 1,
 	SWITCH_FOOT = 2,
 
-	NO_TOUCH_SEC = 600,
+	NO_SHOT_SEC = 600,
+	NO_TOUCH_SEC = 2700,
 
 	FB_MODE_IDEL = 0,
 	FB_MODE_START = 1,
@@ -308,7 +309,8 @@ typedef struct
 	uint32_t preCooltimeOut;
 	uint8_t sysChkFlag;
 	uint16_t readyStayCnt;
-
+	uint16_t noTouchStayCnt;
+	uint8_t exhibition;//EXHIBITION
 
 	uint32_t rfFrqBuff[8];
 	uint32_t rfwattBuff[8];
@@ -380,6 +382,7 @@ typedef struct
 	uint8_t catridgeRxErrCnt;
 	uint8_t cartDataMoving;
 	uint8_t catridgeChk;
+	uint16_t mainTemp;
 } EEPROM_T;
 
 
@@ -425,7 +428,6 @@ void Tx_RF_Watt_Zero_ALL_Module();
 void Tx_RF_Watt_Module(uint8_t ch, uint16_t watt);
 void RF_eg_Exp_On(uint32_t expTime);
 void Tx_RF_FRQ_Module(uint8_t ch, uint16_t frequency);
-void CARTRIGE_REQ_DATA(uint8_t idx);
 void RF_PWM_Force_Stop();
 void RF_PWM_Force_Force_Stop();
 void Rf_TD_BHB004_Table_260212();

@@ -9,7 +9,7 @@
 ERROR_T m_err;
 
 
-#define DAY_LIMIT   30      // 이 일수 이상 차이나면 부저
+#define DAY_LIMIT   1000      // 이 일수 이상 차이나면 부저
 
 /* YYMMDD(예: 260928) -> 누적 일수 (2000년대 기준) */
 static int32_t Date_ToDays(uint32_t yymmdd)
@@ -46,11 +46,11 @@ uint8_t Date_Over_Check(uint32_t day1, uint32_t day2)
 
     if (Date_Diff(day1, day2) >= DAY_LIMIT)
     {
-		return 1;
+		return 0;
     }
 	else
 	{
-		return 0;
+		return 1;
 	}
 
 }
@@ -345,8 +345,10 @@ void Error_Check_HP()
 
 		m_eep.manufacDay = m_eep.manufacYY*10000 + m_eep.manufacMM*100 + m_eep.manufacDD;
 		m_eep.issuedDay = m_eep.issuedYY*10000 + m_eep.issuedMM*100 + m_eep.issuedDD;
-		Check_ERROR((m_io.day < m_eep.manufacDay + DAY_MAX), IDX_CATRIGE_MANU_OVER_ERR ,ERR_DEL_1);
-		Check_ERROR((m_io.day < m_eep.issuedDay + DAY_MAX), IDX_CATRIGE_ISUE_OVER_ERR ,ERR_DEL_1);
+
+
+		Check_ERROR(Date_Over_Check(m_eep.manufacDay, m_io.day), IDX_CATRIGE_MANU_OVER_ERR ,ERR_DEL_1);
+		Check_ERROR(Date_Over_Check(m_eep.issuedDay, m_io.day), IDX_CATRIGE_ISUE_OVER_ERR ,ERR_DEL_1);
 
 
 		Check_ERROR((m_eep.remainingShotNum < CATRIDGE_REMAIN_MAX), IDX_CATRIGE_RESHOT_ERR ,ERR_DEL_1);

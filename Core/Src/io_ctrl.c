@@ -715,40 +715,4 @@ void IO_Config()
 
 
 
-void IO_Test()
-{
-
-	if(m_io.test1 == 1)
-	{
-		m_io.test1 = 0;
-//		BAT_CHG_ON_H();
-	Pump_Pwr_ON();
-
-
-	}
-	if(m_io.test1 == 2)
-	{
-		m_io.test1 = 0;
-//		BAT_CHG_ON_L();
-	Pump_Pwr_OFF();
-
-	}
-	if(m_io.test2 == 1)
-	{
-		m_io.test2 = 0;
-		Ciller_Pwr_ON();
-
-	}
-	if(m_io.test2 == 2)
-	{
-		m_io.test2 = 0;
-		Ciller_Pwr_OFF();
-
-	}
-
-
-
-
-}
-
 
