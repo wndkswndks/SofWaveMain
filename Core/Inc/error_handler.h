@@ -99,6 +99,7 @@ typedef enum
 	ERR_DEL_1 = 1,
 	ERR_DEL_2 = 2,
 	ERR_DEL_3 = 3,
+	ERR_DEL_5 = 5,
 } ERROR_DATA_E;
 
 

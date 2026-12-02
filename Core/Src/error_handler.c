@@ -259,7 +259,7 @@ void Error_Check_Main()
 	else LvFlag = 0;
 
 
-	if(Check_ERROR((m_err.flowLimitUnder1==0), IDX_FLOW_LIMIT_UNDER, ERR_DEL_3))
+	if(Check_ERROR((m_err.flowLimitUnder1==0), IDX_FLOW_LIMIT_UNDER, ERR_DEL_5))
 	{
 		if(!flowChkFlag1)
 		{
@@ -273,7 +273,7 @@ void Error_Check_Main()
 	else flowChkFlag1 = 0;
 
 
-	if(Check_ERROR((m_err.flowLimitUnder2==0), IDX_FLOW_LIMIT_STOP, ERR_DEL_3))
+	if(Check_ERROR((m_err.flowLimitUnder2==0), IDX_FLOW_LIMIT_STOP, ERR_DEL_5))
 	{
 		if(!flowChkFlag2)
 		{
