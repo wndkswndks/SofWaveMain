@@ -187,7 +187,8 @@ typedef enum
 
 	IDX_RF_AREA_ALL  = 0,
 	IDX_RF_AREA_3  = 1,
-	IDX_RF_AREA_4  = 2,
+	IDX_RF_AREA_NONE  = 2,
+	IDX_RF_AREA_3_FIX  = 3,
 
 
 } RF_E;
@@ -336,12 +337,14 @@ typedef struct
 
 	uint32_t stbyTimeStamp;
 	uint8_t readyHighPass;
+	uint8_t readyHighPassLicense;
 	uint8_t shotChkStep;
 
 	uint8_t rfAreaMode;
 	uint8_t rfAreaAllEn;
 	uint8_t rfArea3En;
 	uint8_t rfArea4En;
+	uint8_t rfAreaHw;
 	int wattDa;
 	int trandu;
 	int tranduEnd;

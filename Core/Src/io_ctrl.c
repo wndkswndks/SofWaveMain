@@ -128,7 +128,7 @@ void Pump_Pwr_OFF()
 
 void Ciller_Pwr_ON()
 {
-	if(!m_io.ChillerPwrEn)
+	if(!m_io.ChillerPwrEn && m_io.waterPumpPwrEn)
 	{
 		CILLER_PWR_ON_GPIO_Port_H();
 //		CON_COMP_ON();
@@ -321,6 +321,8 @@ void Chiller_Temperature_Read()
 {
 	static uint32_t timeStamp;
 	uint32_t adc;
+	if(m_rf.exhibition == 1)return;
+	if(!m_rf.sysChkFlag) return;
 
 	ADC1_Channel_Selection(ADC_CH_WATER_TEMP);
 	HAL_ADC_Start(&hadc1);

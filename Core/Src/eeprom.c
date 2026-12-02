@@ -91,13 +91,13 @@ void Eeprom_All_Read(void)
 		m_rf.rfAreaAllEn = 1;
 		m_rf.rfArea3En = 1;
 		m_rf.rfArea4En = 1;
-		m_rf.rfAreaMode = 0;
+//		m_rf.rfAreaMode = 0;
 
 		m_eepMain.buff[IDX_HP1_IS_FLASH_FIRST] = m_eepMain.flashFirst;
 		m_eepMain.buff[IDX_RF_AREA_ALL_START] = m_rf.rfAreaAllEn;
 		m_eepMain.buff[IDX_RF_AREA_3_START] = m_rf.rfArea3En;
 		m_eepMain.buff[IDX_RF_AREA_4_START] = m_rf.rfArea4En;
-		m_eepMain.buff[IDX_RF_AREA_MODE_START] = m_rf.rfAreaMode;
+//		m_eepMain.buff[IDX_RF_AREA_MODE_START] = m_rf.rfAreaMode;
 
 
 
@@ -116,15 +116,15 @@ void Eeprom_All_Read(void)
 		m_rf.rfArea3En = m_eepMain.buff[IDX_RF_AREA_3_START];
 		m_rf.rfArea4En = m_eepMain.buff[IDX_RF_AREA_4_START];
 
-		if(m_rf.rfAreaAllEn)
-		{
-			m_rf.rfAreaMode = IDX_RF_AREA_ALL;
-		}
-		else
-		{
-			m_rf.rfAreaMode = m_eepMain.buff[IDX_RF_AREA_MODE_START];
+//		if(m_rf.rfAreaAllEn)
+//		{
+//			m_rf.rfAreaMode = IDX_RF_AREA_ALL;
+//		}
+//		else
+//		{
+//			m_rf.rfAreaMode = m_eepMain.buff[IDX_RF_AREA_MODE_START];
 
-		}
+//		}
 
 	}
 

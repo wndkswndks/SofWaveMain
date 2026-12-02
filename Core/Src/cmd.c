@@ -1298,6 +1298,21 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 
 		case CMD_CART_ID_TEAL:
 			Data_Req_Set(CMD_CART_ID_TEAL, data, &m_eep.catridgeIdTeal);
+
+			if(data != REQ_DATA)
+			{
+				if(data/10000 == 0)
+				{
+					m_rf.rfAreaHw = IDX_RF_AREA_ALL;
+					m_rf.rfAreaMode = IDX_RF_AREA_ALL;
+				}
+				else
+				{
+					m_rf.rfAreaHw = IDX_RF_AREA_3_FIX;
+					m_rf.rfAreaMode = IDX_RF_AREA_3_FIX;
+				}
+				Tx_LCD_Msg(CMD_RF_AREA_SEL, m_rf.rfAreaMode);
+			}
 		break;
 
 		case CMD_MANUFAC_YY:
@@ -1406,7 +1421,7 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 					Pump_Ciller_Pwr_ON();
 					PreCooling_ON();
 					Tx_Hand1_Msg(CMD_LCD_STATUS, STATUS_PRECOOLING);
-					if(m_rf.stbyTimeStamp && HAL_GetTick() - m_rf.stbyTimeStamp <15000)
+					if(m_rf.stbyTimeStamp && HAL_GetTick() - m_rf.stbyTimeStamp <15000 && m_rf.readyHighPassLicense)
 					{
 						m_rf.stbyTimeStamp = 0;
 						m_rf.readyHighPass = 1;
@@ -1622,7 +1637,7 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 				if (m_rf.rfAreaMode == IDX_RF_AREA_ALL)
 				{
 					if(m_rf.rfArea3En) m_rf.rfAreaMode = IDX_RF_AREA_3;
-					else if(m_rf.rfArea4En) m_rf.rfAreaMode = IDX_RF_AREA_4;
+					else if(m_rf.rfArea4En) m_rf.rfAreaMode = IDX_RF_AREA_NONE;
 					else break;
 
 
@@ -1641,7 +1656,7 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 			{
 				if (m_rf.rfAreaMode == IDX_RF_AREA_3)
 				{
-					if(m_rf.rfArea4En) m_rf.rfAreaMode = IDX_RF_AREA_4;
+					if(m_rf.rfArea4En) m_rf.rfAreaMode = IDX_RF_AREA_NONE;
 					else if(m_rf.rfAreaAllEn) m_rf.rfAreaMode = IDX_RF_AREA_ALL;
 					else break;
 					Tx_LCD_Msg(CMD_RF_AREA_SEL, m_rf.rfAreaMode);
@@ -1657,7 +1672,7 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 			if (data) Tx_LCD_Msg(CMD_RF_AREA_4_EN, 1);
 			else
 			{
-				if (m_rf.rfAreaMode == IDX_RF_AREA_4)
+				if (m_rf.rfAreaMode == IDX_RF_AREA_NONE)
 				{
 					if(m_rf.rfAreaAllEn) m_rf.rfAreaMode = IDX_RF_AREA_ALL;
 					else if(m_rf.rfArea3En) m_rf.rfAreaMode = IDX_RF_AREA_3;
@@ -1672,29 +1687,53 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 			Eeprom_Byte_Write(IDX_RF_AREA_4_START, data);
 		break;
 
+//		case CMD_RF_AREA_SEL:
+//			switch (data)
+//			{
+//				case IDX_RF_AREA_ALL:
+//					if(m_rf.rfArea3En) m_rf.rfAreaMode = IDX_RF_AREA_3;
+//					else if(m_rf.rfArea4En) m_rf.rfAreaMode = IDX_RF_AREA_NONE;
+//					else m_rf.rfAreaMode = IDX_RF_AREA_ALL;
+//				break;
+//				case IDX_RF_AREA_3:
+//					if(m_rf.rfArea4En) m_rf.rfAreaMode = IDX_RF_AREA_NONE;
+//					else if(m_rf.rfAreaAllEn) m_rf.rfAreaMode = IDX_RF_AREA_ALL;
+//					else m_rf.rfAreaMode = IDX_RF_AREA_3;
+//				break;
+//				case IDX_RF_AREA_NONE:
+//					if(m_rf.rfAreaAllEn) m_rf.rfAreaMode = IDX_RF_AREA_ALL;
+//					else if(m_rf.rfArea3En) m_rf.rfAreaMode = IDX_RF_AREA_3;
+//					else m_rf.rfAreaMode = IDX_RF_AREA_NONE;
+//				break;
+//			}
+//			Tx_LCD_Msg(CMD_RF_AREA_SEL, m_rf.rfAreaMode);
+//			Tx_Hand1_Msg(CMD_RF_AREA_SEL, m_rf.rfAreaMode);
+//			Eeprom_Byte_Write(IDX_RF_AREA_MODE_START, m_rf.rfAreaMode);
+//		break;
 		case CMD_RF_AREA_SEL:
-			switch (data)
+			if(m_rf.rfAreaHw == IDX_RF_AREA_ALL)
 			{
-				case IDX_RF_AREA_ALL:
-					if(m_rf.rfArea3En) m_rf.rfAreaMode = IDX_RF_AREA_3;
-					else if(m_rf.rfArea4En) m_rf.rfAreaMode = IDX_RF_AREA_4;
-					else m_rf.rfAreaMode = IDX_RF_AREA_ALL;
-				break;
-				case IDX_RF_AREA_3:
-					if(m_rf.rfArea4En) m_rf.rfAreaMode = IDX_RF_AREA_4;
-					else if(m_rf.rfAreaAllEn) m_rf.rfAreaMode = IDX_RF_AREA_ALL;
-					else m_rf.rfAreaMode = IDX_RF_AREA_3;
-				break;
-				case IDX_RF_AREA_4:
-					if(m_rf.rfAreaAllEn) m_rf.rfAreaMode = IDX_RF_AREA_ALL;
-					else if(m_rf.rfArea3En) m_rf.rfAreaMode = IDX_RF_AREA_3;
-					else m_rf.rfAreaMode = IDX_RF_AREA_4;
-				break;
+				if(data == IDX_RF_AREA_ALL)
+				{
+					m_rf.rfAreaMode = IDX_RF_AREA_3;
+				}
+				else
+				{
+					m_rf.rfAreaMode = IDX_RF_AREA_ALL;
+				}
+			}
+			else if(m_rf.rfAreaHw == IDX_RF_AREA_3_FIX)
+			{
+				m_rf.rfAreaMode = IDX_RF_AREA_3_FIX;
+			}
+			else if(m_rf.rfAreaHw == IDX_RF_AREA_NONE)
+			{
+				m_rf.rfAreaMode = IDX_RF_AREA_NONE;
 			}
 			Tx_LCD_Msg(CMD_RF_AREA_SEL, m_rf.rfAreaMode);
-			Tx_Hand1_Msg(CMD_RF_AREA_SEL, m_rf.rfAreaMode);
-			Eeprom_Byte_Write(IDX_RF_AREA_MODE_START, m_rf.rfAreaMode);
+
 		break;
+
 
 		case CMD_TARGET_TEMP:
 			Tx_Hand1_Msg(CMD_TARGET_TEMP, data);
@@ -1779,6 +1818,22 @@ void Hand_Rx_Parssing(uint8_t add, int data)
 			case CMD_CART_ID_TEAL:
 				m_eep.catridgeIdTeal = data;
 				Tx_LCD_Msg(CMD_CART_ID_TEAL, data);
+				if(data == 0)
+				{
+					m_rf.rfAreaHw = IDX_RF_AREA_NONE;
+					m_rf.rfAreaMode = IDX_RF_AREA_NONE;
+				}
+				else if(data/10000 == 0)
+				{
+					m_rf.rfAreaHw = IDX_RF_AREA_ALL;
+					m_rf.rfAreaMode = IDX_RF_AREA_ALL;
+				}
+				else if(data/10000 == 1)
+				{
+					m_rf.rfAreaHw = IDX_RF_AREA_3_FIX;
+					m_rf.rfAreaMode = IDX_RF_AREA_3_FIX;
+				}
+				Tx_LCD_Msg(CMD_RF_AREA_SEL, m_rf.rfAreaMode);
 			break;
 
 			case CMD_MANUFAC_YY:

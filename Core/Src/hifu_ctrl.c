@@ -1434,52 +1434,16 @@ void RF_Watt_All_Calculate()
 	}
 
 
-	switch (m_rf.rfAreaMode)
+	if((m_rf.rfAreaMode == IDX_RF_AREA_3) || (m_rf.rfAreaMode == IDX_RF_AREA_3_FIX))
 	{
-		case IDX_RF_AREA_3:
-			m_rf.rfwattBuff[0] = 0;
-			m_rf.rfwattBuff[1] = 0;
-			m_rf.rfwattBuff[2] = 0;
-			m_rf.rfwattBuff[3] = 0;
-		break;
-
-		case IDX_RF_AREA_4:
-			m_rf.rfwattBuff[0] = 0;
-			m_rf.rfwattBuff[1] = 0;
-			m_rf.rfwattBuff[2] = 0;
-		break;
+		m_rf.rfwattBuff[0] = 0;
+		m_rf.rfwattBuff[1] = 0;
+		m_rf.rfwattBuff[2] = 0;
+		m_rf.rfwattBuff[3] = 0;
 	}
+
 }
-void RF_Watt_All_Calculate_org()
-{
-	int idx;
-	float wattF;
-	wattF = ((float)m_rf.energy /(float)m_rf.pulseDuration);
 
-	m_rf.watt = (uint8_t)(wattF * 10.0);
-	if(m_rf.watt > MAX_WATT_IDX) m_rf.watt = MAX_WATT_IDX;
-
-	idx = m_rf.watt;
-	for(int i =0 ;i < 7; i++)
-	{
-		m_rf.rfwattBuff[i] = m_eep.rfWattBuff[idx+(i*11)];
-	}
-	switch (m_rf.rfAreaMode)
-	{
-		case IDX_RF_AREA_3:
-			m_rf.rfwattBuff[3] = 0;
-			m_rf.rfwattBuff[4] = 0;
-			m_rf.rfwattBuff[5] = 0;
-			m_rf.rfwattBuff[6] = 0;
-		break;
-
-		case IDX_RF_AREA_4:
-			m_rf.rfwattBuff[4] = 0;
-			m_rf.rfwattBuff[5] = 0;
-			m_rf.rfwattBuff[6] = 0;
-		break;
-	}
-}
 
 void RF_Frq_All_Calculate()
 {
@@ -2204,6 +2168,7 @@ void LCD_Goto_Tret()
 			m_rf.preCooltime = 0;
 			m_err.preCoolStatus = 0;
 			m_rf.expStep = STEP0;
+			m_rf.readyHighPassLicense = 1;
 
 		}
 
