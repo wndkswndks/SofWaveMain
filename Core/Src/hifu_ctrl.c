@@ -2991,7 +2991,7 @@ void RF_FeedBack_Cal(uint8_t* buff)
 		{
 			if((fbVal[0] > over1) || (fbVal[6] > over2))
 			{
-				#if 0//우선 일본인 까지는 삭제
+				#if 1//우선 일본인 까지는 삭제
 				Buzzer_ON();
 				Tx_LCD_Msg(CMD_CONTECT_CHK, 1);
 				RF_Pulse_Signal_GPIO_Port_L();
@@ -3006,7 +3006,7 @@ void RF_FeedBack_Cal(uint8_t* buff)
 		{
 			if(fbVal[6] > over2)
 			{
-			#if 0//우선 일본인 까지는 삭제
+			#if 1//우선 일본인 까지는 삭제
 				Buzzer_ON();
 				Tx_LCD_Msg(CMD_CONTECT_CHK, 1);
 				RF_Pulse_Signal_GPIO_Port_L();
@@ -3221,7 +3221,7 @@ void RF_Rx_Parssing(uint8_t rxID)
 				break;
 
 				case FB_MODE_NOMAL:
-					RF_FeedBack_Cal_Test(rxBuffPassing);
+					RF_FeedBack_Cal(rxBuffPassing);
 				break;
 
 //				case FB_MODE_TEST:

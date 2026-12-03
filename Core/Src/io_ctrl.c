@@ -130,8 +130,8 @@ void Ciller_Pwr_ON()
 {
 	if(!m_io.ChillerPwrEn && m_io.waterPumpPwrEn)
 	{
-		CILLER_PWR_ON_GPIO_Port_H();
-//		CON_COMP_ON();
+//		CILLER_PWR_ON_GPIO_Port_H();
+		CON_COMP_ON();
 		Debug_Printf("Ciller ON",1);
 		m_io.ChillerPwrEn = 1;
 	}
@@ -139,8 +139,8 @@ void Ciller_Pwr_ON()
 
 void Ciller_Pwr_OFF()
 {
-	CILLER_PWR_ON_GPIO_Port_L();
-//	CON_COMP_OFF();
+//	CILLER_PWR_ON_GPIO_Port_L();
+	CON_COMP_OFF();
 	Debug_Printf("Ciller OFF",1);
 	m_io.ChillerPwrEn = 0;
 }
