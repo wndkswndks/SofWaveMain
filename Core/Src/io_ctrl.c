@@ -693,7 +693,7 @@ void WDT_LED_Config()
 {
 	static uint32_t timeStamp;
 
-	if(HAL_GetTick()-timeStamp >= 500)
+	if(HAL_GetTick()-timeStamp >= 100)
 	{
 		LED_DR2_TOGGLE();
 		timeStamp = HAL_GetTick();

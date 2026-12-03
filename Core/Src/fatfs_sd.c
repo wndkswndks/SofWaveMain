@@ -1727,7 +1727,7 @@ uint8_t B_Boot_Read_Memory(uint32_t address, uint8_t *data, uint16_t length)
 #define BOARD_B_FLASH_START     0x08000000U
 #define BOARD_B_FLASH_SIZE      (256U * 1024U)
 //#define BOARD_B_FW_FILE         "board_b.bin"
-#define BOARD_B_FW_FILE         "TEST_F103RCT.bin"
+#define BOARD_B_FW_FILE         "HP_Borad.bin"
 
 //TEST_F103RCT
 
