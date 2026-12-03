@@ -821,10 +821,18 @@ void Debug_Rx_Parssing(uint8_t add, int data)
 			Body_Led_Ctrl(data);
 		break;
 
-		case CMD_ADC_CHANGE:
-			Tx_Hand1_Msg(CMD_ADC_CHANGE, data);
+		case CMD_NTC_NUM_0:
+			Tx_Hand1_Msg(CMD_NTC_NUM_0, data);
 		break;
-
+		case CMD_NTC_NUM_1:
+			Tx_Hand1_Msg(CMD_NTC_NUM_1, data);
+		break;
+		case CMD_NTC_NUM_2:
+			Tx_Hand1_Msg(CMD_NTC_NUM_2, data);
+		break;
+		case CMD_NTC_NUM_3:
+			Tx_Hand1_Msg(CMD_NTC_NUM_3, data);
+		break;
 
 		case CMD_TEMP_OFFSET:
 			Tx_Hand1_Msg(CMD_TEMP_OFFSET, data);
@@ -1755,8 +1763,17 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 		break;
 
 
-		case CMD_ADC_CHANGE:
-			Data_Req_Set(CMD_ADC_CHANGE, data, &m_eep.mainTemp);
+		case CMD_NTC_NUM_0:
+			Data_Req_Set(CMD_NTC_NUM_0, data, &m_eep.ntcUse[0]);
+		break;
+		case CMD_NTC_NUM_1:
+			Data_Req_Set(CMD_NTC_NUM_1, data, &m_eep.ntcUse[1]);
+		break;
+		case CMD_NTC_NUM_2:
+			Data_Req_Set(CMD_NTC_NUM_2, data, &m_eep.ntcUse[2]);
+		break;
+		case CMD_NTC_NUM_3:
+			Data_Req_Set(CMD_NTC_NUM_3, data, &m_eep.ntcUse[3]);
 		break;
 
 		default:
@@ -2008,11 +2025,23 @@ void Hand_Rx_Parssing(uint8_t add, int data)
 			case CMD_CONTECT_CHK:
 
 			break;
-			case CMD_ADC_CHANGE:
-				m_eep.mainTemp = data;
-				Tx_LCD_Msg(CMD_ADC_CHANGE, data);
-			break;
 
+			case CMD_NTC_NUM_0:
+				m_eep.ntcUse[0] = data;
+				Tx_LCD_Msg(CMD_NTC_NUM_0, data);
+			break;
+			case CMD_NTC_NUM_1:
+				m_eep.ntcUse[1] = data;
+				Tx_LCD_Msg(CMD_NTC_NUM_1, data);
+			break;
+			case CMD_NTC_NUM_2:
+				m_eep.ntcUse[2] = data;
+				Tx_LCD_Msg(CMD_NTC_NUM_2, data);
+			break;
+			case CMD_NTC_NUM_3:
+				m_eep.ntcUse[3] = data;
+				Tx_LCD_Msg(CMD_NTC_NUM_3, data);
+			break;
 
 			default:
 				if(CMD_TRANDU1_FRQ <= add && add <=CMD_TRANDU7_FRQ)

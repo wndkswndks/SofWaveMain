@@ -385,7 +385,7 @@ typedef struct
 	uint8_t catridgeRxErrCnt;
 	uint8_t cartDataMoving;
 	uint8_t catridgeChk;
-	uint16_t mainTemp;
+	uint16_t ntcUse[4];
 } EEPROM_T;
 
 

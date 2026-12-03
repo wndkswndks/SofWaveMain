@@ -1376,7 +1376,7 @@ void LCD_Init()
 	Tx_LCD_Msg(CMD_LCD_STATUS, STATUS_STNBY);
 	Tx_LCD_Msg(CMD_RF_AREA_SEL, m_rf.rfAreaMode);
 	Tx_Hand1_Msg(CMD_RF_AREA_SEL, m_rf.rfAreaMode);
-//	Tx_Hand1_Msg(CMD_ADC_CHANGE, 4);//TEMP 4
+//	Tx_Hand1_Msg(CMD_NTC_NUM_0, 4);//TEMP 4
 
 
 	m_rf.preCooltimeOut = PRECOOL_TIMEOUT;
