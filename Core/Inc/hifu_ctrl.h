@@ -190,6 +190,8 @@ typedef enum
 	IDX_RF_AREA_NONE  = 2,
 	IDX_RF_AREA_3_FIX  = 3,
 
+	AUTO_FRQ_MIN =  10700,
+	AUTO_FRQ_MAX =  11800,
 
 } RF_E;
 
@@ -360,6 +362,7 @@ typedef struct
 	uint8_t rfFBReTry;
 	uint16_t rfFBtestBuff[5][2];
 	uint8_t rfFBtestCnt;
+	uint8_t autoCalFrqFlag[7];
 } RF_T;
 
 

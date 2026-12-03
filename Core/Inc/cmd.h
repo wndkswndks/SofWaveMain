@@ -124,6 +124,8 @@ typedef enum
 	CMD_DEBUG_PUMP = 193,
 	CMD_DEBUG_CHILLER = 194,
 	CMD_DEBUG_PELTIER = 195,
+	CMD_AUTOCAL_DA_INDV = 196,
+	CMD_AUTOCAL_FRQ_INDV = 197,
 
 
 	CMD_HP1_ADD = 200,
@@ -153,6 +155,7 @@ typedef enum
 	CMD_TEST_FORCE_PAGE_CHANGE = 221,
 	CMD_DEBUG_ERR = 222,
 
+
 	//MAIN
 	CMD_DEBUG_BODY_LED_TEST = 230,
 	CMD_DEBUG_CHLLER_TEST = 231,
@@ -161,6 +164,7 @@ typedef enum
 	CMD_DEBUG_COOL_TIMEOUT = 234,
 
 	//HAND
+	CMD_HP_FW_DOWN = 236,
 	CMD_NTC_NUM_0 = 237,
 	CMD_NTC_NUM_1 = 238,
 	CMD_NTC_NUM_2 = 239,
@@ -316,7 +320,7 @@ typedef enum
 	CMD_HP1_COOL_ON = 1,
 	CMD_HP1_COOL_OFF = 2,
 
-	AUTOCAL_MAIN     = 1,
+	AUTOCAL_DA     = 1,
 	AUTOCAL_100MS    = 2,
 	AUTOCAL_1WATT    = 3,
 	AUTOCAL_FRQ      = 4,
@@ -430,6 +434,7 @@ void SD_Init(void);
 void SD_Write_Record(char* dirName, uint32_t yymmdd, uint16_t hhmm, const uint8_t* data, uint16_t len);
 void Debug_printf_str(const char *format, ...);
 void SD_Read_All_Binary(const char* filename);
+uint8_t BoardB_Firmware_Update(void);
 
 
 /*  			extern start  			*/

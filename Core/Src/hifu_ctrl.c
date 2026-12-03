@@ -1225,7 +1225,7 @@ void Rf_Init()
 	RF_Pulse_Signal_GPIO_Port_L();
 	HAL_Delay(1500);
 	RF_Pwr_ON();
-	m_rf.frqQ = 10700;
+	m_rf.frqQ = AUTO_FRQ_MIN;
 	m_rf.tranduEnd = 6;
 
 //	m_rf.rfFBbuff[0][0] = 472; //0.28w�� 0�� Ʈ�� ���ٸ��� ���?
@@ -2294,7 +2294,7 @@ void AutoCal()
 	static int preWatt = 0;
 	uint16_t add;
 	static uint8_t jump = 0;
-	if(m_rf.autoCalFlag != AUTOCAL_MAIN)return;
+	if(m_rf.autoCalFlag != AUTOCAL_DA)return;
 
 	memset(m_rf.FeedBackWBuff, 0, sizeof(m_rf.FeedBackWBuff));
 	m_rf.FeedBackCnt = 0;
@@ -2349,17 +2349,20 @@ void AutoCal()
 		{
 			m_rf.autoCalWattLevel = 0;
 			Tx_RF_Watt_Zero_ALL_Module();
-			if(m_rf.trandu<m_rf.tranduEnd)
+
+			m_rf.wattDa = 30;
+			while(m_rf.trandu <= m_rf.tranduEnd)
 			{
 				m_rf.trandu++;
-				m_rf.wattDa = 30;
+				if(m_rf.trandu > m_rf.tranduEnd) break;
+				else if(m_rf.autoCalFrqFlag[m_rf.trandu]) break;
 			}
-			else
+			if(m_rf.trandu>m_rf.tranduEnd)
 			{
-				m_rf.trandu = 0;
-				m_rf.wattDa = 0;
 				m_rf.autoCalFlag = 0;
+				memset(m_rf.autoCalFrqFlag, 0, sizeof(m_rf.autoCalFrqFlag));
 				Tx_LCD_Msg(CMD_AUTO_CAL_START, 0);
+				Debug_Printf("AutoCal Da End",1);
 			}
 		}
 	}
@@ -2647,13 +2650,8 @@ void AutoCal_Frq()
 
   }
 
-
   qsortBuff[0] = m_rf.FeedBackWBuff[1] +(-1*m_rf.FeedBackWBuff[0]);
   printf(">>>\t%d\r\n",qsortBuff[0]);
-
-
-
-
 
   static int maxWatt;
   static int maxFrq;
@@ -2666,28 +2664,48 @@ void AutoCal_Frq()
   else if((maxWatt - qsortBuff[0]) >10)
   {
 	pass = 1;
+	uint8_t add = CMD_TRANDU1_FRQ + m_rf.trandu;
+	m_eep.rfFrqBuff[m_rf.trandu] = maxFrq;
+	Tx_LCD_Msg(add, maxFrq);
 	Debug_printf_str("ACal [%d]maxFrq = %d, maxWatt = %d\r\n", m_rf.trandu, maxFrq, maxWatt);
   }
 
-
-  if((m_rf.frqQ > 11800) || pass)
+  if(pass ||(m_rf.frqQ > AUTO_FRQ_MAX))
   {
+	  if(pass)
+	  {
+		m_rf.autoCalFrqFlag[m_rf.trandu] = 1;
 
-  	Tx_RF_Watt_Zero_ALL_Module();
-  	m_rf.frqQ = 10700;
-  	m_rf.trandu++;
-  	maxWatt = 0;
-	maxFrq = 0;
+	  }
+	  else
+	  {
+		m_rf.autoCalFrqFlag[m_rf.trandu] = 0;
+		Debug_printf_str("ACal [%d] Fail\r\n", m_rf.trandu);
+	  }
 
-//	Tx_RF_FRQ_Module(trandu, frqQ);
+  	  Tx_RF_Watt_Zero_ALL_Module();
 
-  	if(m_rf.trandu>6)
-  	{
-  		m_rf.trandu = 0;
-		m_rf.autoCalFlag = 0;
-		m_rf.frqQ = 10700;
-  	}
+	  m_rf.frqQ = AUTO_FRQ_MIN;
+	  maxWatt = 0;
+	  maxFrq = 0;
+	  m_rf.trandu++;
+	  if(m_rf.trandu>m_rf.tranduEnd)
+	  {
+		Tx_LCD_Msg(CMD_AUTO_CAL_START, 0);
+		Debug_Printf("AutoCal Frq End",1);
+
+		m_rf.autoCalFlag = AUTOCAL_DA;
+		m_rf.trandu = 0;
+		m_rf.tranduEnd = 6;
+		m_rf.wattDa = 30;
+		TX_RF_Max_Ontime_Set();
+		Tx_RF_FRQ_ALL_Module();
+		Tx_RF_Watt_Zero_ALL_Module();
+		Debug_Printf("Goto Autocal Da",1);
+		HAL_Delay(1000);
+	  }
   }
+
 
 }
 
@@ -2731,7 +2749,7 @@ void AutoCal_Config()
 {
 	switch (m_rf.autoCalFlag)
 	{
-		case AUTOCAL_MAIN:
+		case AUTOCAL_DA:
 			AutoCal();
 		break;
 

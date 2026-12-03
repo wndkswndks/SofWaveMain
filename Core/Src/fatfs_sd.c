@@ -1143,7 +1143,7 @@ void Bootloader_Process(void)
     JumpToApplication(FLASH_APP_START_ADDRESS);
 }
 
-extern UART_HandleTypeDef huart3;
+extern UART_HandleTypeDef huart2;
 
 void B_Boot_Get_Test(void)
 {
@@ -1155,10 +1155,10 @@ void B_Boot_Get_Test(void)
     HAL_StatusTypeDef status;
 
     // GET Command
-    HAL_UART_Transmit(&huart3, txData, 2, 1000);
+    HAL_UART_Transmit(&huart2, txData, 2, 1000);
 
     // ACK
-    status = HAL_UART_Receive(&huart3, &ack, 1, 1000);
+    status = HAL_UART_Receive(&huart2, &ack, 1, 1000);
 
     if (status != HAL_OK)
     {
@@ -1175,7 +1175,7 @@ void B_Boot_Get_Test(void)
     // ï¿½ß¿ï¿½: ï¿½ï¿½ï¿½â¼­ printf ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 
     // N
-    status = HAL_UART_Receive(&huart3, &N, 1, 1000);
+    status = HAL_UART_Receive(&huart2, &N, 1, 1000);
 
     if (status != HAL_OK)
     {
@@ -1192,7 +1192,7 @@ void B_Boot_Get_Test(void)
     }
 
     // Version + Supported Commands
-    status = HAL_UART_Receive(&huart3, rxData, N + 1, 1000);
+    status = HAL_UART_Receive(&huart2, rxData, N + 1, 1000);
 
     if (status != HAL_OK)
     {
@@ -1201,7 +1201,7 @@ void B_Boot_Get_Test(void)
     }
 
     // Final ACK
-    status = HAL_UART_Receive(&huart3, &finalAck, 1, 1000);
+    status = HAL_UART_Receive(&huart2, &finalAck, 1, 1000);
 
     if (status != HAL_OK)
     {
@@ -1248,10 +1248,10 @@ void B_Boot_Get_ID_Test(void)
     HAL_StatusTypeDef status;
 
     // 1. GET ID Command ï¿½ï¿½ï¿½ï¿½
-    HAL_UART_Transmit(&huart3, txData, 2, 1000);
+    HAL_UART_Transmit(&huart2, txData, 2, 1000);
 
     // 2. ACK ï¿½ï¿½ï¿½ï¿½
-    status = HAL_UART_Receive(&huart3, &ack, 1, 1000);
+    status = HAL_UART_Receive(&huart2, &ack, 1, 1000);
 
     if (status != HAL_OK)
     {
@@ -1271,7 +1271,7 @@ void B_Boot_Get_ID_Test(void)
 
 
     // 3. N ï¿½ï¿½ï¿½ï¿½
-    status = HAL_UART_Receive(&huart3, &N, 1, 1000);
+    status = HAL_UART_Receive(&huart2, &N, 1, 1000);
 
     if (status != HAL_OK)
     {
@@ -1289,7 +1289,7 @@ void B_Boot_Get_ID_Test(void)
     // 4. Product ID ï¿½ï¿½ï¿½ï¿½
     // N = ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ - 1
     // ï¿½ï¿½ï¿½ï¿½ N + 1 ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½
-    status = HAL_UART_Receive(&huart3, idData, N + 1, 1000);
+    status = HAL_UART_Receive(&huart2, idData, N + 1, 1000);
 
     if (status != HAL_OK)
     {
@@ -1299,7 +1299,7 @@ void B_Boot_Get_ID_Test(void)
 
 
     // 5. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ACK ï¿½ï¿½ï¿½ï¿½
-    status = HAL_UART_Receive(&huart3, &finalAck, 1, 1000);
+    status = HAL_UART_Receive(&huart2, &finalAck, 1, 1000);
 
     if (status != HAL_OK)
     {
@@ -1357,13 +1357,13 @@ uint8_t B_Boot_Mass_Erase(void)
     // 0x43 XOR 0xBC = 0xFF
     // =====================================
 
-    if (HAL_UART_Transmit(&huart3, cmd, 2, 1000) != HAL_OK)
+    if (HAL_UART_Transmit(&huart2, cmd, 2, 1000) != HAL_OK)
     {
         printf("ERASE : Command TX Fail\r\n");
         return 0;
     }
 
-    if (HAL_UART_Receive(&huart3, &rx, 1, 1000) != HAL_OK)
+    if (HAL_UART_Receive(&huart2, &rx, 1, 1000) != HAL_OK)
     {
         printf("ERASE : Command ACK Timeout\r\n");
         return 0;
@@ -1383,7 +1383,7 @@ uint8_t B_Boot_Mass_Erase(void)
     // 0x00 : Checksum
     // =====================================
 
-    if (HAL_UART_Transmit(&huart3, eraseData, 2, 1000) != HAL_OK)
+    if (HAL_UART_Transmit(&huart2, eraseData, 2, 1000) != HAL_OK)
     {
         printf("ERASE : Data TX Fail\r\n");
         return 0;
@@ -1397,7 +1397,7 @@ uint8_t B_Boot_Mass_Erase(void)
     // Timeoutï¿½ï¿½ ï¿½Ë³ï¿½ï¿½Ï°ï¿½ ï¿½ï¿½ï¿½ï¿½
     // =====================================
 
-    if (HAL_UART_Receive(&huart3, &rx, 1, 10000) != HAL_OK)
+    if (HAL_UART_Receive(&huart2, &rx, 1, 10000) != HAL_OK)
     {
         printf("ERASE : Final ACK Timeout\r\n");
         return 0;
@@ -1459,13 +1459,13 @@ uint8_t B_Boot_Write_Memory(uint32_t address, uint8_t *data, uint16_t length)
     // 0x31 XOR 0xCE = 0xFF
     // ==========================================
 
-    if (HAL_UART_Transmit(&huart3, cmd, 2, 1000) != HAL_OK)
+    if (HAL_UART_Transmit(&huart2, cmd, 2, 1000) != HAL_OK)
     {
         printf("WRITE : Command TX Fail\r\n");
         return 0;
     }
 
-    if (HAL_UART_Receive(&huart3, &rx, 1, 1000) != HAL_OK)
+    if (HAL_UART_Receive(&huart2, &rx, 1, 1000) != HAL_OK)
     {
         printf("WRITE : Command ACK Timeout\r\n");
         return 0;
@@ -1500,13 +1500,13 @@ uint8_t B_Boot_Write_Memory(uint32_t address, uint8_t *data, uint16_t length)
                 ^ addrData[3];
 
 
-    if (HAL_UART_Transmit(&huart3, addrData, 5, 1000) != HAL_OK)
+    if (HAL_UART_Transmit(&huart2, addrData, 5, 1000) != HAL_OK)
     {
         printf("WRITE : Address TX Fail\r\n");
         return 0;
     }
 
-    if (HAL_UART_Receive(&huart3, &rx, 1, 1000) != HAL_OK)
+    if (HAL_UART_Receive(&huart2, &rx, 1, 1000) != HAL_OK)
     {
         printf("WRITE : Address ACK Timeout\r\n");
         return 0;
@@ -1544,7 +1544,7 @@ uint8_t B_Boot_Write_Memory(uint32_t address, uint8_t *data, uint16_t length)
     // 4. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     // ==========================================
 
-    if (HAL_UART_Transmit(&huart3,
+    if (HAL_UART_Transmit(&huart2,
                           txData,
                           length + 2,
                           1000) != HAL_OK)
@@ -1558,7 +1558,7 @@ uint8_t B_Boot_Write_Memory(uint32_t address, uint8_t *data, uint16_t length)
     // 5. Flash Write ï¿½Ï·ï¿½ ACK
     // ==========================================
 
-    if (HAL_UART_Receive(&huart3, &rx, 1, 2000) != HAL_OK)
+    if (HAL_UART_Receive(&huart2, &rx, 1, 2000) != HAL_OK)
     {
         printf("WRITE : Final ACK Timeout\r\n");
         return 0;
@@ -1604,13 +1604,13 @@ uint8_t B_Boot_Read_Memory(uint32_t address, uint8_t *data, uint16_t length)
     // 0x11 XOR 0xEE = 0xFF
     // ==========================================
 
-    if (HAL_UART_Transmit(&huart3, cmd, 2, 1000) != HAL_OK)
+    if (HAL_UART_Transmit(&huart2, cmd, 2, 1000) != HAL_OK)
     {
         printf("READ : Command TX Fail\r\n");
         return 0;
     }
 
-    if (HAL_UART_Receive(&huart3, &rx, 1, 1000) != HAL_OK)
+    if (HAL_UART_Receive(&huart2, &rx, 1, 1000) != HAL_OK)
     {
         printf("READ : Command ACK Timeout\r\n");
         return 0;
@@ -1644,13 +1644,13 @@ uint8_t B_Boot_Read_Memory(uint32_t address, uint8_t *data, uint16_t length)
                 ^ addrData[3];
 
 
-    if (HAL_UART_Transmit(&huart3, addrData, 5, 1000) != HAL_OK)
+    if (HAL_UART_Transmit(&huart2, addrData, 5, 1000) != HAL_OK)
     {
         printf("READ : Address TX Fail\r\n");
         return 0;
     }
 
-    if (HAL_UART_Receive(&huart3, &rx, 1, 1000) != HAL_OK)
+    if (HAL_UART_Receive(&huart2, &rx, 1, 1000) != HAL_OK)
     {
         printf("READ : Address ACK Timeout\r\n");
         return 0;
@@ -1680,7 +1680,7 @@ uint8_t B_Boot_Read_Memory(uint32_t address, uint8_t *data, uint16_t length)
     lengthData[1] = lengthData[0] ^ 0xFF;
 
 
-    if (HAL_UART_Transmit(&huart3, lengthData, 2, 1000) != HAL_OK)
+    if (HAL_UART_Transmit(&huart2, lengthData, 2, 1000) != HAL_OK)
     {
         printf("READ : Length TX Fail\r\n");
         return 0;
@@ -1691,7 +1691,7 @@ uint8_t B_Boot_Read_Memory(uint32_t address, uint8_t *data, uint16_t length)
     // 4. ACK ï¿½ï¿½ï¿½ï¿½
     // ==========================================
 
-    if (HAL_UART_Receive(&huart3, &rx, 1, 1000) != HAL_OK)
+    if (HAL_UART_Receive(&huart2, &rx, 1, 1000) != HAL_OK)
     {
         printf("READ : Length ACK Timeout\r\n");
         return 0;
@@ -1710,7 +1710,7 @@ uint8_t B_Boot_Read_Memory(uint32_t address, uint8_t *data, uint16_t length)
     // ï¿½ï¿½ï¿½â¼­ printf ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     // ==========================================
 
-    if (HAL_UART_Receive(&huart3, data, length, 1000) != HAL_OK)
+    if (HAL_UART_Receive(&huart2, data, length, 1000) != HAL_OK)
     {
         printf("READ : Data Timeout\r\n");
         return 0;
@@ -1996,6 +1996,134 @@ uint8_t BoardB_Update_From_SD(void)
 
 
     return 1;
+}
+
+
+void BoardB_EnterBootloader(void)
+{
+    printf("[BB] Enter bootloader mode...\r\n");
+
+    HAL_GPIO_WritePin(HP1_Boot_CONTROL_GPIO_Port, HP1_Boot_CONTROL_Pin, GPIO_PIN_SET);
+    HAL_Delay(10);
+
+    HAL_GPIO_WritePin(HP1_RST_CONTROL_GPIO_Port, HP1_RST_CONTROL_Pin, GPIO_PIN_SET);
+    HAL_Delay(50);
+
+
+    HAL_GPIO_WritePin(HP1_RST_CONTROL_GPIO_Port, HP1_RST_CONTROL_Pin, GPIO_PIN_RESET);
+
+    /* 4) ºÎ??·Î??±âµ¿ ????(??³Ë?? */
+    HAL_Delay(500);
+}
+
+void BoardB_ExitToApp(void)
+{
+    printf("[BB] Exit to application...\r\n");
+
+    /* 1) BOOT0 = Low ??¸¸µç????º¸µåA BOOT?? = SET(High) */
+    HAL_GPIO_WritePin(HP1_Boot_CONTROL_GPIO_Port, HP1_Boot_CONTROL_Pin, GPIO_PIN_RESET);
+    HAL_Delay(10);
+
+    /* 2) ¸®¼Â °É±â ??º¸µåA RST?? = SET(High) */
+    HAL_GPIO_WritePin(HP1_RST_CONTROL_GPIO_Port, HP1_RST_CONTROL_Pin, GPIO_PIN_SET);
+    HAL_Delay(50);
+
+    /* 3) ¸®¼Â ??Á¦ ??º¸µåB??BOOT0=Low ??ºÎ??????????¿þ?? ??Çà */
+    HAL_GPIO_WritePin(HP1_RST_CONTROL_GPIO_Port, HP1_RST_CONTROL_Pin, GPIO_PIN_RESET);
+    HAL_Delay(50);
+}
+extern uint8_t Rx_data2[1];
+
+uint8_t BoardB_Firmware_Update(void)
+{
+    uint8_t tx = 0x7F;
+    uint8_t rx = 0;
+
+
+    printf("\r\n");
+    printf("Board B Update Start\r\n");
+
+
+    // =========================================
+    // 1. ±âÁ¸ USART3 RX Interrupt ÁßÁö
+    // =========================================
+
+    HAL_UART_AbortReceive_IT(&huart2);
+
+	// ³²¾ÆÀÖ´Â RX µ¥ÀÌÅÍ/¿¡·¯ Á¤¸®
+	__HAL_UART_CLEAR_OREFLAG(&huart2);
+//	__HAL_UART_CLEAR_FEFLAG(&huart3);
+//	__HAL_UART_CLEAR_PEFLAG(&huart3);
+	__HAL_UART_FLUSH_DRREGISTER(&huart2);
+
+    // =========================================
+    // 2. Bº¸µå Bootloader ÁøÀÔ
+    // =========================================
+
+    BoardB_EnterBootloader();
+
+    HAL_Delay(100);
+
+
+    // =========================================
+    // 3. Bootloader Sync
+    // =========================================
+
+    HAL_UART_Transmit(&huart2, &tx, 1, 100);
+
+    if (HAL_UART_Receive(&huart2, &rx, 1, 1000) != HAL_OK)
+    {
+        printf("BOOTLOADER SYNC TIMEOUT\r\n");
+        goto UPDATE_FAIL;
+    }
+
+    if (rx != 0x79)
+    {
+        printf("BOOTLOADER ACK FAIL : 0x%02X\r\n", rx);
+        goto UPDATE_FAIL;
+    }
+
+    printf("BOOTLOADER SYNC OK\r\n");
+
+
+    // =========================================
+    // 4. ½ÇÁ¦ SD ¡æ Bº¸µå Update
+    // =========================================
+
+    if (BoardB_Update_From_SD() == 0)
+    {
+        printf("BOARD B UPDATE FAILED\r\n");
+        goto UPDATE_FAIL;
+    }
+
+
+    // =========================================
+    // 5. Bº¸µå Application ½ÇÇà
+    // =========================================
+
+    printf("BOARD B UPDATE COMPLETE\r\n");
+
+    BoardB_ExitToApp();
+
+
+    // =========================================
+    // 6. Aº¸µå USART3 ÀÏ¹Ý ¼ö½Å º¹±¸
+    // =========================================
+
+    HAL_UART_Receive_IT(&huart2, Rx_data2, 1);
+
+    return 1;
+
+
+UPDATE_FAIL:
+
+    printf("Board B Update FAIL\r\n");
+
+    // ¾÷µ¥ÀÌÆ® ½ÇÆÐÇÏ´õ¶óµµ
+    // UART3 ÀÏ¹Ý Åë½Å º¹±¸
+    HAL_UART_Receive_IT(&huart2, Rx_data2, 1);
+
+    return 0;
 }
 
 /* USER CODE END 4 */

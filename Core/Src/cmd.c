@@ -676,7 +676,7 @@ void Debug_Rx_Parssing(uint8_t add, int data)
 			{
 				switch (data)
 				{
-					case AUTOCAL_MAIN:
+					case AUTOCAL_DA:
 						Debug_Printf("Autocal main",1);
 						m_rf.wattDa = 30;
 					break;
@@ -694,7 +694,8 @@ void Debug_Rx_Parssing(uint8_t add, int data)
 					case AUTOCAL_FRQ:
 						Debug_Printf("Autocal Frq",1);
 						m_rf.wattDa = 100;
-						m_rf.frqQ = 10700;
+						m_rf.frqQ = AUTO_FRQ_MIN;
+						memset(m_rf.autoCalFrqFlag, 0, sizeof(m_rf.autoCalFrqFlag));
 					break;
 
 					case AUTOCAL_TEST:
@@ -1069,6 +1070,10 @@ void Debug_Rx_Parssing(uint8_t add, int data)
 			Tx_LCD_Msg(CMD_CART_ID_TEAL, data);
 		break;
 
+
+		case CMD_HP_FW_DOWN:
+			BoardB_Firmware_Update();
+		break;
 
 
 
@@ -1501,19 +1506,53 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 
 		case CMD_AUTO_CAL_START:
 			m_rf.autoCalFlag = data;
-			if(data == AUTOCAL_MAIN)
+			if(data == AUTOCAL_DA)
 			{
 				m_rf.trandu = 0;
-				m_rf.wattDa = 30;
 				m_rf.tranduEnd = 6;
+				m_rf.wattDa = 30;
 				TX_RF_Max_Ontime_Set();
 				Tx_RF_FRQ_ALL_Module();
 				Tx_RF_Watt_Zero_ALL_Module();
-				Debug_Printf("Autocal Start",1);
-				HAL_Delay(1000);
+				Debug_Printf("Autocal Da",1);
+				HAL_Delay(500);
+			}
+			else if(data == AUTOCAL_FRQ)
+			{
+				m_rf.trandu = 0;
+				m_rf.tranduEnd = 6;
+				m_rf.wattDa = 100;
+				m_rf.frqQ = AUTO_FRQ_MIN;
+				memset(m_rf.autoCalFrqFlag, 0, sizeof(m_rf.autoCalFrqFlag));
+				Debug_Printf("Autocal Frq",1);
+				TX_RF_Max_Ontime_Set();
+				Tx_RF_Watt_Zero_ALL_Module();
 			}
 			else Debug_Printf("Autocal End",1);
 
+		break;
+
+		case CMD_AUTOCAL_DA_INDV:
+			m_rf.autoCalFlag = AUTOCAL_DA;
+			m_rf.trandu = data;
+			m_rf.tranduEnd = data;
+			m_rf.wattDa = 30;
+			TX_RF_Max_Ontime_Set();
+			Tx_RF_FRQ_ALL_Module();
+			Tx_RF_Watt_Zero_ALL_Module();
+			Debug_Printf("Autocal Da",1);
+			HAL_Delay(500);
+		break;
+
+		case CMD_AUTOCAL_FRQ_INDV:
+			m_rf.autoCalFlag = AUTOCAL_FRQ;
+			m_rf.trandu = data;
+			m_rf.tranduEnd = data;
+			m_rf.wattDa = 100;
+			m_rf.frqQ = AUTO_FRQ_MIN;
+			Debug_Printf("Autocal Frq",1);
+			TX_RF_Max_Ontime_Set();
+			Tx_RF_Watt_Zero_ALL_Module();
 		break;
 
 		case CMD_GET_WATT_CART:
@@ -1774,6 +1813,10 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 		break;
 		case CMD_NTC_NUM_3:
 			Data_Req_Set(CMD_NTC_NUM_3, data, &m_eep.ntcUse[3]);
+		break;
+
+		case CMD_HP_FW_DOWN:
+			BoardB_Firmware_Update();
 		break;
 
 		default:
