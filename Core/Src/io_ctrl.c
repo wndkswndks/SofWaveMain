@@ -202,26 +202,6 @@ void DIP_SW_Config()
 
 }
 
-void Cooling_ON(uint8_t num)
-{
-	switch (num)
-	{
-		case COOL_LV1:
-			COOLING_LV1_H();
-		break;
-		case COOL_LV2:
-			COOLING_LV2_H();
-		break;
-
-		case COOL_LV4:
-			COOLING_LV4_H();
-		break;
-		case COOL_LV5:
-			COOLING_LV5_H();
-		break;
-	}
-}
-
 
  void ADC1_Channel_Selection(uint8_t ch)
  {
@@ -320,7 +300,7 @@ uint32_t pwOffTime;
 void Chiller_Temperature_Read()
 {
 	static uint32_t timeStamp;
-	uint32_t adc;
+	uint32_t adc = 0;
 	if(m_rf.exhibition == 1)return;
 	if(!m_rf.sysChkFlag) return;
 
@@ -334,7 +314,6 @@ void Chiller_Temperature_Read()
 	adcQQ2 = adc;
 	m_io.chillerTemp = Get_NTC_Temperature_j(adc);
 
-	uint8_t pwFlag;
 
 	if(HAL_GetTick()-timeStamp >= 10000)
 	{
@@ -343,12 +322,10 @@ void Chiller_Temperature_Read()
 		if(m_io.chillerTemp< 0.0)
 		{
 			Ciller_Pwr_OFF();
-			pwFlag = 1;
 		}
 		else if(m_io.chillerTemp> 5.0)
 		{
 			Ciller_Pwr_ON();
-			pwFlag = 1;
 		}
 	}
 
@@ -697,6 +674,23 @@ void WDT_LED_Config()
 	{
 		LED_DR2_TOGGLE();
 		timeStamp = HAL_GetTick();
+	}
+}
+void Currnt_Chk()
+{
+	if(IS_PEL_NOR_CUR()) m_err.pelCurrnt = 1;
+	else m_err.pelCurrnt = 0;
+
+	if(IS_CHILLER_NOR_CUR()) m_err.chillerCurrnt = 1;
+	else m_err.chillerCurrnt = 0;
+
+	if(IS_PEL_OC())
+	{
+
+	}
+	if(IS_CHILLER_OC())
+	{
+
 	}
 }
 void IO_Config()

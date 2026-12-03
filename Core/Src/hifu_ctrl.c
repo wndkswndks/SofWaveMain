@@ -1093,7 +1093,7 @@ void Rf_TD_BHA001_Table_260306()
 
 }
 
-void Rf_TD_BLS002_Table_Auto_frQ()// ï¿½ï¿½ï¿½Ä¼ï¿½ ï¿½Ù²ã°¡ï¿½é¼­ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿?ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ä¼ï¿½
+void Rf_TD_BLS002_Table_Auto_frQ()// ï¿½ï¿½ï¿½Ä¼ï¿½ ï¿½Ù²ã°¡ï¿½é¼­ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½?ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ä¼ï¿½
 {
 
 /*
@@ -1228,11 +1228,11 @@ void Rf_Init()
 	m_rf.frqQ = AUTO_FRQ_MIN;
 	m_rf.tranduEnd = 6;
 
-//	m_rf.rfFBbuff[0][0] = 472; //0.28wï¿½ï¿½ 0ï¿½ï¿½ Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½Ù¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿?
-//	m_rf.rfFBbuff[0][1] = 490; //0.28wï¿½ï¿½ 6ï¿½ï¿½ Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½Ù¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿?
+//	m_rf.rfFBbuff[0][0] = 472; //0.28wï¿½ï¿½ 0ï¿½ï¿½ Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½Ù¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½?
+//	m_rf.rfFBbuff[0][1] = 490; //0.28wï¿½ï¿½ 6ï¿½ï¿½ Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½Ù¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½?
 
-//	m_rf.rfFBbuff[1][0] = 487; //0.30wï¿½ï¿½ 0ï¿½ï¿½ Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½Ù¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿?
-//	m_rf.rfFBbuff[1][1] = 421; //0.30wï¿½ï¿½ 6ï¿½ï¿½ Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½Ù¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿?
+//	m_rf.rfFBbuff[1][0] = 487; //0.30wï¿½ï¿½ 0ï¿½ï¿½ Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½Ù¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½?
+//	m_rf.rfFBbuff[1][1] = 421; //0.30wï¿½ï¿½ 6ï¿½ï¿½ Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½Ù¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½?
 
 //	m_rf.rfFBbuff[2][0] = 495;
 //	m_rf.rfFBbuff[2][1] = 441;
@@ -1333,11 +1333,11 @@ void Rf_Init()
 //	m_rf.rfFBbuff[34][0] = 678;
 //	m_rf.rfFBbuff[34][1] = 835;
 
-//	m_rf.rfFBbuff[35][0] = 677; //0.98wï¿½ï¿½ 0ï¿½ï¿½ Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½Ù¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿?
-//	m_rf.rfFBbuff[35][1] = 841; //0.98wï¿½ï¿½ 6ï¿½ï¿½ Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½Ù¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿?
+//	m_rf.rfFBbuff[35][0] = 677; //0.98wï¿½ï¿½ 0ï¿½ï¿½ Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½Ù¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½?
+//	m_rf.rfFBbuff[35][1] = 841; //0.98wï¿½ï¿½ 6ï¿½ï¿½ Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½Ù¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½?
 
-//	m_rf.rfFBbuff[36][0] = 677; //1.00wï¿½ï¿½ 0ï¿½ï¿½ Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½Ù¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿?
-//	m_rf.rfFBbuff[36][1] = 859; //1.00wï¿½ï¿½ 6ï¿½ï¿½ Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½Ù¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿?
+//	m_rf.rfFBbuff[36][0] = 677; //1.00wï¿½ï¿½ 0ï¿½ï¿½ Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½Ù¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½?
+//	m_rf.rfFBbuff[36][1] = 859; //1.00wï¿½ï¿½ 6ï¿½ï¿½ Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½Ù¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½?
 
 
 
@@ -2341,7 +2341,8 @@ void AutoCal()
 	if(watt >= wattBuff[m_rf.autoCalWattLevel])
 	{
 		add = (CMD_TRANDU_WATT_BASE + m_rf.trandu*11 +m_rf.autoCalWattLevel+1);
-		Tx_LCD_Msg(add, m_rf.wattDa-1);
+		Tx_LCD_Msg(add, m_rf.wattDa);
+		Tx_Hand1_Msg(add, m_rf.wattDa);
 		m_rf.wattDa += 12;
 		jump = 1;
 		m_rf.autoCalWattLevel++;
@@ -2423,7 +2424,7 @@ void AutoCal_test()
 
   printf("ACal %d %d -> \r\n",m_rf.trandu, m_rf.wattDa);
 
-  if(m_rf.FeedBackCnt<5)// 10ï¿½ï¿½ï¿½ß¿ï¿½ 5ï¿½ï¿½ ï¿½Ì¸ï¿½ï¿½Ï¶ï¿½ ï¿½ï¿½ÅºÒ·ï¿?
+  if(m_rf.FeedBackCnt<5)// 10ï¿½ï¿½ï¿½ß¿ï¿½ 5ï¿½ï¿½ ï¿½Ì¸ï¿½ï¿½Ï¶ï¿½ ï¿½ï¿½ÅºÒ·ï¿½?
   {
     m_err.autoCalStatus = 1;
     Debug_Printf("AutoCal Commu Err",1);
@@ -2516,8 +2517,6 @@ void AutoCal_100ms()// 100ms  ï¿½ï¿½ï¿½ï¿½ ï¿½Ð´ï¿½
 
 void AutoCal_Simple_1watt()
 {
-	int avg = 0;
-
 	if(m_rf.autoCalFlag != AUTOCAL_SIMPLE_1WATT)return;
 
 	memset(m_rf.FeedBackWBuff, 0, sizeof(m_rf.FeedBackWBuff));
@@ -2666,7 +2665,7 @@ void AutoCal_Frq()
 	pass = 1;
 	uint8_t add = CMD_TRANDU1_FRQ + m_rf.trandu;
 	m_eep.rfFrqBuff[m_rf.trandu] = maxFrq;
-	Tx_LCD_Msg(add, maxFrq);
+	Tx_Hand1_Msg(add, maxFrq);
 	Debug_printf_str("ACal [%d]maxFrq = %d, maxWatt = %d\r\n", m_rf.trandu, maxFrq, maxWatt);
   }
 
@@ -2863,7 +2862,7 @@ void RF_FeedBack_Cal_org(uint8_t* buff)
 	}
 	avg1 = sum1/3;
 	avg2 = sum2/3;
-	printf("(%u)(%u)\r\n",avg1, avg2);
+	printf("(%u)(%u)\r\n",(unsigned int)avg1, (unsigned int)avg2);
 
 	over1 = m_rf.rfFBavg1+overVal;
 	over2 = m_rf.rfFBavg2+overVal;
@@ -2897,11 +2896,6 @@ void RF_FeedBack_Cal_org(uint8_t* buff)
 void RF_FeedBack_FilterCurnt_Cal(uint8_t* buff)
 {
 	uint16_t fbVal[7] = {0,};
-	uint32_t sum1 = 0, sum2 = 0;
-	uint32_t avg1, avg2;
-	uint32_t over1,over2;
-	uint32_t overVal = 15 +(m_rf.watt/5);
-	uint8_t fail = 0;
 
 	printf("FtC ");
 	for(int i =0 ;i < 7;i++)
@@ -2909,7 +2903,7 @@ void RF_FeedBack_FilterCurnt_Cal(uint8_t* buff)
 		fbVal[i] = (buff[4+i*2]<<8) |buff[4+i*2+1];
 		printf("%u /", fbVal[i]);
 	}
-	printf("(%u)(%u)\r\n",fbVal[0], fbVal[6]);
+	printf("(%u)(%u)\r\n",(unsigned int)fbVal[0], (unsigned int)fbVal[6]);
 
 }
 
@@ -2917,19 +2911,13 @@ void RF_FeedBack_FilterCurnt_Cal(uint8_t* buff)
 void RF_FeedBack_FilterV_Cal(uint8_t* buff)
 {
 	uint16_t fbVal[7] = {0,};
-	uint32_t sum1 = 0, sum2 = 0;
-	uint32_t avg1, avg2;
-	uint32_t over1,over2;
-	uint32_t overVal = 15 +(m_rf.watt/5);
-	uint8_t fail = 0;
-
 	printf("FtV ");
 	for(int i =0 ;i < 7;i++)
 	{
 		fbVal[i] = (buff[4+i*2]<<8) |buff[4+i*2+1];
 		printf("%u /", fbVal[i]);
 	}
-	printf("(%u)(%u)\r\n",fbVal[0], fbVal[6]);
+	printf("(%u)(%u)\r\n",(unsigned int)fbVal[0], (unsigned int)fbVal[6]);
 }
 
 
@@ -2939,11 +2927,6 @@ void RF_FeedBack_Cal_Test(uint8_t* buff)
 	uint16_t fbVal[7] = {0,};
 	static uint16_t fbValPre[7] = {0,};
 	float diff[7] = {0,};
-	uint32_t sum1 = 0, sum2 = 0;
-	uint32_t avg1, avg2;
-	uint32_t over1,over2;
-	uint32_t overVal = 15 +(m_rf.watt/5);
-	uint8_t fail = 0;
 
 	printf("FB ");
 	for(int i =0 ;i < 7;i++)
@@ -2959,11 +2942,8 @@ void RF_FeedBack_Cal_Test(uint8_t* buff)
 void RF_FeedBack_Cal(uint8_t* buff)
 {
 	uint16_t fbVal[7] = {0,};
-	uint32_t sum1 = 0, sum2 = 0;
-	uint32_t avg1, avg2;
 	uint32_t over1,over2;
 	uint32_t overVal = 15 +(m_rf.watt/5);
-	uint8_t fail = 0;
 
 	printf("FB ");
 	for(int i =0 ;i < 7;i++)
@@ -2998,7 +2978,7 @@ void RF_FeedBack_Cal(uint8_t* buff)
 	}
 
 
-	printf("(%u)(%u)\r\n",fbVal[0], fbVal[6]);
+	printf("(%u)(%u)\r\n",(unsigned int)fbVal[0], (unsigned int)fbVal[6]);
 
 	over1 = m_rf.rfFBavg1+overVal;
 	over2 = m_rf.rfFBavg2+overVal;
@@ -3009,7 +2989,7 @@ void RF_FeedBack_Cal(uint8_t* buff)
 		{
 			if((fbVal[0] > over1) || (fbVal[6] > over2))
 			{
-				#if 1//¿ì¼± ÀÏº»ÀÎ ±îÁö´Â »èÁ¦
+				#if 1//ï¿½ì¼± ï¿½Ïºï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 				Buzzer_ON();
 				Tx_LCD_Msg(CMD_CONTECT_CHK, 1);
 				RF_Pulse_Signal_GPIO_Port_L();
@@ -3024,7 +3004,7 @@ void RF_FeedBack_Cal(uint8_t* buff)
 		{
 			if(fbVal[6] > over2)
 			{
-			#if 1//¿ì¼± ÀÏº»ÀÎ ±îÁö´Â »èÁ¦
+			#if 1//ï¿½ì¼± ï¿½Ïºï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 				Buzzer_ON();
 				Tx_LCD_Msg(CMD_CONTECT_CHK, 1);
 				RF_Pulse_Signal_GPIO_Port_L();
@@ -3068,7 +3048,7 @@ void RF_FeedBack_Cal_Start(uint8_t* buff)
 	maginVal1 = fbVal[0]+overMagin;
 	maginVal2 = fbVal[6]+overMagin;
 
-	printf("(%u)(%u) ",maginVal1, maginVal2);
+	printf("(%u)(%u) ",(unsigned int)maginVal1, (unsigned int)maginVal2);
 
 	if((fbVal[0]==0)||(fbVal[6]==0))
 	{
@@ -3080,7 +3060,7 @@ void RF_FeedBack_Cal_Start(uint8_t* buff)
 	}
 
 
-	printf("< [%u] [%u]\r\n",over1, over2);
+	printf("< [%u] [%u]\r\n",(unsigned int)over1, (unsigned int)over2);
 
 	if (m_rf.rfAreaMode == IDX_RF_AREA_ALL)
 	{
@@ -3272,7 +3252,6 @@ void RF_Rx_Parssing(uint8_t rxID)
 
 uint8_t FeedBack_StartChk()
 {
-	static uint32_t timeStamp;
 
 	if(HAL_GetTick() - m_rf.fbTimeStamp >= 800)
 	{

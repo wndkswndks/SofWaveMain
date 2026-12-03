@@ -435,6 +435,7 @@ void SD_Write_Record(char* dirName, uint32_t yymmdd, uint16_t hhmm, const uint8_
 void Debug_printf_str(const char *format, ...);
 void SD_Read_All_Binary(const char* filename);
 uint8_t BoardB_Firmware_Update(void);
+void Peltier_Ctrl_Stop();
 
 
 /*  			extern start  			*/

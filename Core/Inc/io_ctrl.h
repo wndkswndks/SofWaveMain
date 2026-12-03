@@ -31,6 +31,13 @@
 #define IS_STATE_A_ON()            (HAL_GPIO_ReadPin(STATE_A_GPIO_Port, STATE_A_Pin) == 0)
 #define IS_STATE_B_ON()            (HAL_GPIO_ReadPin(STATE_B_GPIO_Port, STATE_B_Pin) == 0)
 
+#define IS_PEL_OC()       		(HAL_GPIO_ReadPin(PEL_OC_GPIO_Port, PEL_OC_Pin) != 0)
+#define IS_PEL_NOR_CUR()        (HAL_GPIO_ReadPin(PEL_NOR_CUR_GPIO_Port, PEL_NOR_CUR_Pin) != 0)
+#define IS_CHILLER_OC()         (HAL_GPIO_ReadPin(CHILLER_OC_GPIO_Port, CHILLER_OC_Pin) != 0)
+#define IS_CHILLER_NOR_CUR()    (HAL_GPIO_ReadPin(CHILLER_NOR_CUR_GPIO_Port, CHILLER_NOR_CUR_Pin) != 0)
+
+
+
 
 #define HP1_RST_CONTROL_H()      HAL_GPIO_WritePin(HP1_RST_CONTROL_GPIO_Port, HP1_RST_CONTROL_Pin, GPIO_PIN_SET)
 #define HP1_RST_CONTROL_L()       HAL_GPIO_WritePin(HP1_RST_CONTROL_GPIO_Port, HP1_RST_CONTROL_Pin, GPIO_PIN_RESET)
@@ -69,23 +76,6 @@
 #define CON_SOL1_ON_GPIO_Port_H()          HAL_GPIO_WritePin(CON_SOL1_ON_GPIO_Port, CON_SOL1_ON_Pin, GPIO_PIN_SET)
 #define CON_SOL1_ON_GPIO_Port_L()           HAL_GPIO_WritePin(CON_SOL1_ON_GPIO_Port, CON_SOL1_ON_Pin, GPIO_PIN_RESET)
 
-
-
-
-#define COOLING_LV1_H()          HAL_GPIO_WritePin(COOLING_LV1_GPIO_Port, COOLING_LV1_Pin, GPIO_PIN_SET)
-#define COOLING_LV1_L()           HAL_GPIO_WritePin(COOLING_LV1_GPIO_Port, COOLING_LV1_Pin, GPIO_PIN_RESET)
-
-#define COOLING_LV2_H()          HAL_GPIO_WritePin(COOLING_LV2_GPIO_Port, COOLING_LV2_Pin, GPIO_PIN_SET)
-#define COOLING_LV2_L()            HAL_GPIO_WritePin(COOLING_LV2_GPIO_Port, COOLING_LV2_Pin, GPIO_PIN_RESET)
-
-//#define COOLING_LV3_H()          HAL_GPIO_WritePin(COOLING_LV3_GPIO_Port, COOLING_LV3_Pin, GPIO_PIN_SET)
-//#define COOLING_LV3_L()           HAL_GPIO_WritePin(COOLING_LV3_GPIO_Port, COOLING_LV3_Pin, GPIO_PIN_RESET)
-
-#define COOLING_LV4_H()          		HAL_GPIO_WritePin(COOLING_LV4_GPIO_Port, COOLING_LV4_Pin, GPIO_PIN_SET)
-#define COOLING_LV4_L()           		HAL_GPIO_WritePin(COOLING_LV4_GPIO_Port, COOLING_LV4_Pin, GPIO_PIN_RESET)
-
-#define COOLING_LV5_H()          		HAL_GPIO_WritePin(COOLING_LV5_GPIO_Port, COOLING_LV5_Pin, GPIO_PIN_SET)
-#define COOLING_LV5_L()           		HAL_GPIO_WritePin(COOLING_LV5_GPIO_Port, COOLING_LV5_Pin, GPIO_PIN_RESET)
 
 #define HP2_SHOT_PUSH_H()        		HAL_GPIO_WritePin(HP2_SHOT_PUSH_GPIO_Port, HP2_SHOT_PUSH_Pin, GPIO_PIN_SET)
 #define HP2_SHOT_PUSH_L()         		HAL_GPIO_WritePin(HP2_SHOT_PUSH_GPIO_Port, HP2_SHOT_PUSH_Pin, GPIO_PIN_RESET)
@@ -157,11 +147,8 @@
 #define HANDLE_LED_RED_TOGGLE()          HAL_GPIO_TogglePin(HANDLE_LED_RED_GPIO_Port, HANDLE_LED_RED_Pin)
 #define LED_DR2_TOGGLE()                 HAL_GPIO_TogglePin(LED_DR2_GPIO_Port, LED_DR2_Pin)
 #define LED_DR1_TOGGLE()                 HAL_GPIO_TogglePin(LED_DR1_GPIO_Port, LED_DR1_Pin)
-#define COOLING_LV1_TOGGLE()             HAL_GPIO_TogglePin(COOLING_LV1_GPIO_Port, COOLING_LV1_Pin)
-#define COOLING_LV2_TOGGLE()             HAL_GPIO_TogglePin(COOLING_LV2_GPIO_Port, COOLING_LV2_Pin)
-//#define COOLING_LV3_TOGGLE()             HAL_GPIO_TogglePin(COOLING_LV3_GPIO_Port, COOLING_LV3_Pin)
-#define COOLING_LV4_TOGGLE()             HAL_GPIO_TogglePin(COOLING_LV4_GPIO_Port, COOLING_LV4_Pin)
-#define COOLING_LV5_TOGGLE()             HAL_GPIO_TogglePin(COOLING_LV5_GPIO_Port, COOLING_LV5_Pin)
+
+
 
 #define AC_RLY_ON_TOGGLE()               HAL_GPIO_TogglePin(AC_RLY_ON_GPIO_Port, AC_RLY_ON_Pin)
 #define RF_Pulse_Signal_TOGGLE()         HAL_GPIO_TogglePin(RF_Pulse_Signal_GPIO_Port, RF_Pulse_Signal_Pin)

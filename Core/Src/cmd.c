@@ -679,6 +679,7 @@ void Debug_Rx_Parssing(uint8_t add, int data)
 					case AUTOCAL_DA:
 						Debug_Printf("Autocal main",1);
 						m_rf.wattDa = 30;
+						memset(m_rf.autoCalFrqFlag, 1, sizeof(m_rf.autoCalFrqFlag));
 					break;
 
 					case AUTOCAL_100MS:

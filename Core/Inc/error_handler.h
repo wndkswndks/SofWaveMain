@@ -192,7 +192,8 @@ typedef struct
 	uint8_t statusTx;
 	uint8_t txEn;
 	uint32_t errLedViewTime;
-
+	uint8_t pelCurrnt;
+	uint8_t chillerCurrnt;
 } ERROR_T;
 
 /*  			stuct end  				*/
