@@ -125,7 +125,11 @@ typedef enum
     IDX_POWER_SPECS = 17,
     IDX_FLOW_LIMIT_STOP = 18,
     IDX_LEVEL_LIMIT = 19,
-    IDX_MAIN_EVENT_END = 20, //~~~~~
+	IDX_SKIN_CONTECT_NOT = 20,
+	IDX_SKIN_CONTECT_LOST = 21,
+	IDX_CHILER_OC = 22,
+	IDX_PELTIER_OC = 23,
+    IDX_MAIN_EVENT_END = 23, //~~~~~
 
     //------------------------------
 	IDX_HP_EVENT_START = 25,

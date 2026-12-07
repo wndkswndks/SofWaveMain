@@ -678,31 +678,43 @@ void WDT_LED_Config()
 }
 void Currnt_Chk()
 {
-	if(IS_PEL_NOR_CUR()) m_err.pelCurrnt = 1;
+	if(IS_PEL_OC()) m_err.pelCurrnt = 1;
 	else m_err.pelCurrnt = 0;
 
-	if(IS_CHILLER_NOR_CUR()) m_err.chillerCurrnt = 1;
+	if(IS_CHILLER_OC()) m_err.chillerCurrnt = 1;
 	else m_err.chillerCurrnt = 0;
-
-	if(IS_PEL_OC())
+}
+void BoardB_Fw_Buzz(uint8_t status)
+{
+	if (status)
 	{
-
+		for(int i =0 ;i < 8;i++)
+		{
+		    BUZZER_H();
+		    HAL_Delay(50);//
+		    BUZZER_L();
+		    HAL_Delay(50);
+		}
 	}
-	if(IS_CHILLER_OC())
+	else
 	{
-
+		BUZZER_H();
+		HAL_Delay(2000);//
+		BUZZER_L();
 	}
+
 }
 void IO_Config()
 {
-	if(m_rf.pluseOn) return;
 
 	Level_Check();
 	HP_Connect_Config();
+ 	WDT_LED_Config();
+
+	if(m_rf.pluseOn) return;
 	Battery_Read();
 	RTC_Config();
 	Chiller_Temperature_Read();
- 	WDT_LED_Config();
  	Foot_Insert_Chk();
  	PowerSpecs_Chk();
 

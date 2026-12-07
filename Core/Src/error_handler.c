@@ -301,12 +301,20 @@ void Error_Check_Main()
 	else if(Check_ERROR((m_io.battery*10.0 > BATTRY_NOMAL_MIN), IDX_BATTRY_LIMIT_LOW, ERR_DEL_1)){}
 	Check_Time_ERROR(m_io.hour, m_io.min, m_io.sec, IDX_RTC_ERR);
 #endif
+
+	Check_ERROR((m_err.chillerCurrnt==0), IDX_CHILER_OC, ERR_DEL_3);
+	Check_ERROR((m_err.pelCurrnt==0), IDX_PELTIER_OC, ERR_DEL_3);
+
 }
 
 void Error_Check_HP()
 {
 
 
+	static uint8_t errFrqNum;
+	static uint8_t errWattNum;
+	uint16_t Frq;
+	uint16_t watt;
 
 	m_err.handTimeout++;
 	if(Check_ERROR((m_err.handTimeout < COMU_MAX_CNT), IDX_HAND_COMU_ERR ,ERR_DEL_1)){m_hand1.temprature = 0;}
@@ -322,20 +330,34 @@ void Error_Check_HP()
 
 	if(m_eep.catridgeDetect == CATRIGE_CHK_OK && m_eep.catridgeStatus == SING_UP_CODE && m_rf.expStep != STEP2)
 	{
-		for(int i = 1; i <= 7; i++)
+		if (errFrqNum)
 		{
-			uint16_t Frq = m_eep.rfFrqBuff[i];
-			if(Check_ERROR((CATRIDGE_FRQ_MIN <= Frq && Frq <CATRIDGE_FRQ_MAX), IDX_CATRIGE_FRQ_ERR ,ERR_DEL_1))break;
-
+			Frq = m_eep.rfFrqBuff[errFrqNum];
+			if(Check_ERROR((CATRIDGE_FRQ_MIN <= Frq && Frq <CATRIDGE_FRQ_MAX), IDX_CATRIGE_FRQ_ERR ,ERR_DEL_1)==0) errFrqNum = 0;
+		}
+		else
+		{
+			for(int i = 1; i <= 7; i++)
+			{
+				Frq = m_eep.rfFrqBuff[i];
+				if(Check_ERROR((CATRIDGE_FRQ_MIN <= Frq && Frq <CATRIDGE_FRQ_MAX), IDX_CATRIGE_FRQ_ERR ,ERR_DEL_1)){ errFrqNum = i; break;}
+			}
 		}
 
-		for(int i = 1; i <= 77; i++)
+
+		if (errWattNum)
 		{
-			uint16_t watt = m_eep.rfWattBuff[i];
-			if(Check_ERROR((CATRIDGE_WATT_MIN <= watt && watt <CATRIDGE_WATT_MAX), IDX_CATRIGE_WATT_ERR ,ERR_DEL_1))break;
-
+			watt = m_eep.rfWattBuff[errWattNum];
+			if(Check_ERROR((CATRIDGE_WATT_MIN <= watt && watt <CATRIDGE_WATT_MAX), IDX_CATRIGE_WATT_ERR ,ERR_DEL_1)==0) errWattNum = 0;
 		}
-
+		else
+		{
+			for(int i = 1; i <= 77; i++)
+			{
+				watt = m_eep.rfWattBuff[i];
+				if(Check_ERROR((CATRIDGE_WATT_MIN <= watt && watt <CATRIDGE_WATT_MAX), IDX_CATRIGE_WATT_ERR ,ERR_DEL_1)){ errWattNum = i; break;}
+			}
+		}
 
 		if(Check_ERROR((CART_ID_MIN_H <= m_eep.catridgeIdHead && m_eep.catridgeIdHead <=CART_ID_MAX_H), IDX_CATRIGE_ID_ERR ,ERR_DEL_1)){}
 		else if(Check_ERROR((CART_ID_MIN_T <= m_eep.catridgeIdTeal && m_eep.catridgeIdTeal <=CART_ID_MAX_T), IDX_CATRIGE_ID_ERR ,ERR_DEL_1)){}
@@ -369,8 +391,8 @@ void Error_Check_RF()
 
 	m_err.rfTimeout++;
 	Tx_RF_GenStatus_Check();
-	Check_ERROR((m_err.rfTimeout< COMU_MAX_CNT), IDX_RF_COMU_ERR, 1);//E02
-//	Check_ERROR((m_err.rfStatus == 1), IDX_RF_STATUS_ERR, 1);//E14
+	if(Check_ERROR((m_err.rfTimeout< COMU_MAX_CNT), IDX_RF_COMU_ERR, ERR_DEL_1)){RF_Pulse_Signal_GPIO_Port_L();}//E02
+	Check_ERROR((m_err.rfStatus == 1), IDX_RF_STATUS_ERR, ERR_DEL_5);//E14
 #if 0
 #endif
 

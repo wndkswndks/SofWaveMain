@@ -1993,7 +1993,7 @@ uint8_t BoardB_Update_From_SD(void)
     printf("Written : %lu bytes\r\n", totalWritten);
     printf("Verify  : SUCCESS\r\n");
     printf("==============================\r\n");
-
+	BoardB_Fw_Buzz(B_FW_OK);
 
     return 1;
 }
@@ -2118,10 +2118,12 @@ uint8_t BoardB_Firmware_Update(void)
 UPDATE_FAIL:
 
     printf("Board B Update FAIL\r\n");
+	BoardB_ExitToApp();
 
     // 업데이트 실패하더라도
     // UART3 일반 통신 복구
     HAL_UART_Receive_IT(&huart2, Rx_data2, 1);
+	BoardB_Fw_Buzz(B_FW_ERROR);
 
     return 0;
 }

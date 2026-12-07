@@ -270,6 +270,7 @@ typedef enum
 	FB_MODE_START = 1,
 	FB_MODE_NOMAL = 2,
 	FB_MODE_TEST = 3,
+	FB_MODE_ENGI = 4,
 
 } LCD_NUM_E;
 
@@ -305,6 +306,7 @@ typedef struct
 	uint32_t currentShot;
 	uint32_t totaEnergy;
 	uint8_t egExpOn;
+	uint8_t egExpFb;
 	uint8_t watt;
 	uint32_t pluseEnginerHigh;
 	uint8_t treatStatus;
@@ -422,7 +424,7 @@ void HP1_Tx_Msg(uint8_t add, uint16_t data);
 void Hand_Init();
 void TX_RF_Max_Ontime_Set();
 void Tx_RF_GenStatus_Check();
-void Tx_RF_FeedBack_Check();
+void Tx_RF_FeedBack_Check(uint8_t mode);
 
 void Error_Check_Config();
 void LCD_Init();

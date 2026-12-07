@@ -1093,7 +1093,7 @@ void Rf_TD_BHA001_Table_260306()
 
 }
 
-void Rf_TD_BLS002_Table_Auto_frQ()// ���ļ� �ٲ㰡�鼭 ���� �����?���� ���ļ�
+void Rf_TD_BLS002_Table_Auto_frQ()// ���ļ� �ٲ㰡�鼭 ���� �����?���� ���ļ�
 {
 
 /*
@@ -1227,120 +1227,11 @@ void Rf_Init()
 	RF_Pwr_ON();
 	m_rf.frqQ = AUTO_FRQ_MIN;
 	m_rf.tranduEnd = 6;
-
-//	m_rf.rfFBbuff[0][0] = 472; //0.28w�� 0�� Ʈ�� ���ٸ��� ���?
-//	m_rf.rfFBbuff[0][1] = 490; //0.28w�� 6�� Ʈ�� ���ٸ��� ���?
-
-//	m_rf.rfFBbuff[1][0] = 487; //0.30w�� 0�� Ʈ�� ���ٸ��� ���?
-//	m_rf.rfFBbuff[1][1] = 421; //0.30w�� 6�� Ʈ�� ���ٸ��� ���?
-
-//	m_rf.rfFBbuff[2][0] = 495;
-//	m_rf.rfFBbuff[2][1] = 441;
-
-//	m_rf.rfFBbuff[3][0] = 501;
-//	m_rf.rfFBbuff[3][1] = 455;
-
-//	m_rf.rfFBbuff[4][0] = 509;
-//	m_rf.rfFBbuff[4][1] = 471;
-
-//	m_rf.rfFBbuff[5][0] = 516;
-//	m_rf.rfFBbuff[5][1] = 488;
-
-//	m_rf.rfFBbuff[6][0] = 528;
-//	m_rf.rfFBbuff[6][1] = 507;
-
-//	m_rf.rfFBbuff[7][0] = 534;
-//	m_rf.rfFBbuff[7][1] = 520;
-
-//	m_rf.rfFBbuff[8][0] = 539;
-//	m_rf.rfFBbuff[8][1] = 533;
-
-//	m_rf.rfFBbuff[9][0] = 544;
-//	m_rf.rfFBbuff[9][1] = 548;
-
-//	m_rf.rfFBbuff[10][0] = 550;
-//	m_rf.rfFBbuff[10][1] = 560;
-
-//	m_rf.rfFBbuff[11][0] = 560;
-//	m_rf.rfFBbuff[11][1] = 577;
-
-//	m_rf.rfFBbuff[12][0] = 566;
-//	m_rf.rfFBbuff[12][1] = 589;
-
-//	m_rf.rfFBbuff[13][0] = 573;
-//	m_rf.rfFBbuff[13][1] = 599;
-
-//	m_rf.rfFBbuff[14][0] = 579;
-//	m_rf.rfFBbuff[14][1] = 610;
-
-//	m_rf.rfFBbuff[15][0] = 585;
-//	m_rf.rfFBbuff[15][1] = 623;
-
-//	m_rf.rfFBbuff[16][0] = 595;
-//	m_rf.rfFBbuff[16][1] = 640;
-
-//	m_rf.rfFBbuff[17][0] = 602;
-//	m_rf.rfFBbuff[17][1] = 653;
-
-//	m_rf.rfFBbuff[18][0] = 606;
-//	m_rf.rfFBbuff[18][1] = 663;
-
-//	m_rf.rfFBbuff[19][0] = 612;
-//	m_rf.rfFBbuff[19][1] = 675;
-
-//	m_rf.rfFBbuff[20][0] = 618;
-//	m_rf.rfFBbuff[20][1] = 685;
-
-//	m_rf.rfFBbuff[21][0] = 628;
-//	m_rf.rfFBbuff[21][1] = 702;
-
-//	m_rf.rfFBbuff[22][0] = 632;
-//	m_rf.rfFBbuff[22][1] = 712;
-
-//	m_rf.rfFBbuff[23][0] = 634;
-//	m_rf.rfFBbuff[23][1] = 722;
-
-//	m_rf.rfFBbuff[24][0] = 639;
-//	m_rf.rfFBbuff[24][1] = 731;
-
-//	m_rf.rfFBbuff[25][0] = 644;
-//	m_rf.rfFBbuff[25][1] = 743;
-
-//	m_rf.rfFBbuff[26][0] = 650;
-//	m_rf.rfFBbuff[26][1] = 755;
-
-//	m_rf.rfFBbuff[27][0] = 653;
-//	m_rf.rfFBbuff[27][1] = 764;
-
-//	m_rf.rfFBbuff[28][0] = 657;
-//	m_rf.rfFBbuff[28][1] = 777;
-
-//	m_rf.rfFBbuff[29][0] = 662;
-//	m_rf.rfFBbuff[29][1] = 785;
-
-//	m_rf.rfFBbuff[30][0] = 667;
-//	m_rf.rfFBbuff[30][1] = 795;
-
-//	m_rf.rfFBbuff[31][0] = 673;
-//	m_rf.rfFBbuff[31][1] = 811;
-
-//	m_rf.rfFBbuff[32][0] = 673;
-//	m_rf.rfFBbuff[32][1] = 818;
-
-//	m_rf.rfFBbuff[33][0] = 677;
-//	m_rf.rfFBbuff[33][1] = 826;
-
-//	m_rf.rfFBbuff[34][0] = 678;
-//	m_rf.rfFBbuff[34][1] = 835;
-
-//	m_rf.rfFBbuff[35][0] = 677; //0.98w�� 0�� Ʈ�� ���ٸ��� ���?
-//	m_rf.rfFBbuff[35][1] = 841; //0.98w�� 6�� Ʈ�� ���ٸ��� ���?
-
-//	m_rf.rfFBbuff[36][0] = 677; //1.00w�� 0�� Ʈ�� ���ٸ��� ���?
-//	m_rf.rfFBbuff[36][1] = 859; //1.00w�� 6�� Ʈ�� ���ٸ��� ���?
-
-
-
+	for(int i =0 ;i < 7;i++)
+	{
+		m_eep.rfWattBuff[11*(i+1)] = 321 ;//1.1w not Use
+		Tx_Hand1_Msg(CMD_TRANDU1_WATT005+(11*i), 321); //�ӽ�
+	}
 
 
 
@@ -1505,10 +1396,11 @@ void Tx_RF_Version_Check()
 
 }
 
-void Tx_RF_FeedBack_Check()
+void Tx_RF_FeedBack_Check(uint8_t mode)
 {
 
 	uint8_t len = 0;
+	m_rf.rfFBmode = mode;
 
 	len = RF_NUM_FIX + 1;
 	m_rf.txBuff[RF_INDEX_STX] = STX;
@@ -1907,6 +1799,7 @@ void RF_eg_Exp_On(uint32_t expTime)
 {
 //	Debug_Printf_Value("RF_eg_Exp_On ",expTime,1);
 	m_rf.egExpOn = 1;
+	m_rf.egExpFb = 1;
 	m_rf.pluseEgTimeStamp = HAL_GetTick();
 	m_rf.pluseEnginerHigh = expTime;
 	RF_Pulse_Signal_GPIO_Port_H();
@@ -1952,7 +1845,6 @@ void Exp_Total_Log()
 
 	Debug_Printf_Value("TotEng",m_rf.totaEnergy,1);
 
-	Tx_RF_FeedBack_Check();
 	Debug_Printf(">>================================",1 );
 
 }
@@ -2058,7 +1950,12 @@ void RF_Eg_Exp_Conter()
 {
 	if(m_rf.egExpOn)
 	{
-		if(HAL_GetTick()- m_rf.pluseEgTimeStamp > m_rf.pluseEnginerHigh)
+		if(m_rf.egExpFb && (HAL_GetTick()- m_rf.pluseEgTimeStamp > (m_rf.pluseEnginerHigh/2)))
+		{
+			Tx_RF_FeedBack_Check(FB_MODE_ENGI);
+			m_rf.egExpFb = 0;
+		}
+		else if(HAL_GetTick()- m_rf.pluseEgTimeStamp > m_rf.pluseEnginerHigh)
 		{
 			RF_Pulse_Signal_GPIO_Port_L();
 			m_rf.egExpOn = 0;
@@ -2092,7 +1989,6 @@ void FB_Idel_Chk()
 {
 	uint8_t cnt1 = 0, cnt2 = 0;
 	uint32_t sum1 = 0, sum2 = 0;
-	m_rf.rfFBmode = FB_MODE_IDEL;
 #if 0
 	RF_eg_Exp_On(1000);
 	HAL_Delay(800);
@@ -2109,7 +2005,7 @@ void FB_Idel_Chk()
 	HAL_Delay(800);
 	for(int i =0 ;i < 5;i++)
 	{
-		Tx_RF_FeedBack_Check();
+		Tx_RF_FeedBack_Check(FB_MODE_IDEL);
 	}
 	for(int i =0 ;i < 2;i++)
 	{
@@ -2140,7 +2036,6 @@ void FB_Idel_Chk()
 
 	Debug_printf_str(">>[%u] [%u]\r\n", m_rf.rfFBbuff[idx][0], m_rf.rfFBbuff[idx][1]);
 
-	m_rf.rfFBmode = FB_MODE_START;
 }
 void LCD_Goto_Tret()
 {
@@ -2376,6 +2271,10 @@ void AutoCal()
 		{
 			m_rf.wattDa += 6 ;
 		}
+		else if(6 <= wattRear && wattRear <8)
+		{
+			m_rf.wattDa += 4 ;
+		}
 		else
 		{
 			m_rf.wattDa += 2 ;
@@ -2424,7 +2323,7 @@ void AutoCal_test()
 
   printf("ACal %d %d -> \r\n",m_rf.trandu, m_rf.wattDa);
 
-  if(m_rf.FeedBackCnt<5)// 10���߿� 5�� �̸��϶� ��źҷ�?
+  if(m_rf.FeedBackCnt<5)// 10���߿� 5�� �̸��϶� ��źҷ�?
   {
     m_err.autoCalStatus = 1;
     Debug_Printf("AutoCal Commu Err",1);
@@ -2664,8 +2563,9 @@ void AutoCal_Frq()
   {
 	pass = 1;
 	uint8_t add = CMD_TRANDU1_FRQ + m_rf.trandu;
-	m_eep.rfFrqBuff[m_rf.trandu] = maxFrq;
+	m_eep.rfFrqBuff[m_rf.trandu+1] = maxFrq;
 	Tx_Hand1_Msg(add, maxFrq);
+	Tx_LCD_Msg(add, maxFrq);
 	Debug_printf_str("ACal [%d]maxFrq = %d, maxWatt = %d\r\n", m_rf.trandu, maxFrq, maxWatt);
   }
 
@@ -2708,6 +2608,73 @@ void AutoCal_Frq()
 
 }
 
+
+
+
+
+
+void AutoCal_Real_Output()
+{
+	static uint8_t idxW = 2;
+	static uint8_t idxAdd = 0;
+	int watt = 0;
+	int addWatt;
+	int wattRear = 0;
+	static int preWatt = 0;
+	uint16_t add;
+	static uint8_t jump = 0;
+	if(m_rf.autoCalFlag != AUTOCAL_REAL_OUTPUT)return;
+
+	memset(m_rf.FeedBackWBuff, 0, sizeof(m_rf.FeedBackWBuff));
+	m_rf.FeedBackCnt = 0;
+
+	Tx_RF_Watt_Module(m_rf.trandu, m_eep.rfWattBuff[idxW]);
+
+	AutoCal_Tx_IP_Msg();//���̵� 0,2,4,6,8,
+	HAL_Delay(500);
+
+	RF_eg_Exp_On(2000);
+	HAL_Delay(1500);
+
+	AutoCal_Tx_IP_Msg();//��Ƽ�� 1,3,5,7,9
+	HAL_Delay(4000); // �޽�
+
+
+	printf("ACal\t%d\t%d",m_rf.trandu, m_eep.rfWattBuff[idxW]);
+	qsortBuff[0] = m_rf.FeedBackWBuff[1] +(-1*m_rf.FeedBackWBuff[0]);
+	printf("\t%d \r\n",qsortBuff[0]);
+
+
+	watt = qsortBuff[0];
+
+	addWatt = idxAdd*1000 + watt;
+
+	Tx_LCD_Msg(CMD_REAL_OUTPUT, addWatt);
+
+	if((idxW==10)||(idxW==21)||(idxW==32)||(idxW==43)||(idxW==54)||(idxW==65)) //1.0w idx
+	{
+		idxW += 3;
+		m_rf.trandu++;
+		idxAdd++;
+	}
+	else if(idxW==77)
+	{
+		Debug_Printf("AutoCal Real Output",1);
+		m_rf.trandu = 0;
+		m_rf.autoCalFlag = 0;
+		idxW = 2;
+		idxAdd = 0;
+	}
+	else
+	{
+		idxW++;
+		idxAdd++;
+	}
+
+
+}
+
+
 void FeedBack_Idel_Find()
 {
 	if(m_rf.autoCalFlag != FEED_BACK_IDEL)return;
@@ -2722,7 +2689,7 @@ void FeedBack_Idel_Find()
 	Tx_RF_Watt_ALL_Module();
 	RF_eg_Exp_On(1000);
 	HAL_Delay(500);
-	Tx_RF_FeedBack_Check();
+	Tx_RF_FeedBack_Check(FB_MODE_IDEL);
 	HAL_Delay(3000);
 	if((m_rf.rfFBavg1 != 0) && (m_rf.rfFBavg2 !=0))
 	{
@@ -2772,9 +2739,9 @@ void AutoCal_Config()
 			AutoCal_Simple_1watt();
 		break;
 
-//		case FEED_BACK_IDEL:
-//			FeedBack_Idel_Find();
-//		break;
+		case AUTOCAL_REAL_OUTPUT:
+			AutoCal_Real_Output();
+		break;
 
 		default:
 		break;
@@ -2809,7 +2776,7 @@ void RF_Borad_FeedBack_Test()
 
 			if(HAL_GetTick()-timeStamp >= 2000)
 			{
-				Tx_RF_FeedBack_Check();
+				Tx_RF_FeedBack_Check(FB_MODE_TEST);
 
 				if(m_rf.wattDa<200)
 				{
@@ -2937,6 +2904,23 @@ void RF_FeedBack_Cal_Test(uint8_t* buff)
 	}
 	printf("\r\n");
 	memcpy(fbValPre, fbVal, sizeof(fbVal));
+}
+void RF_FeedBack_Cal_Engi(uint8_t* buff)
+{
+	uint16_t fbVal[7] = {0,};
+	uint32_t addWatt;
+
+	printf("FB ");
+	for(int i =0 ;i < 7;i++)
+	{
+		fbVal[i] = (buff[4+i*2]<<8) |buff[4+i*2+1];
+		printf("%u /", fbVal[i]);
+
+		addWatt = i*1000 + fbVal[i];
+		Tx_LCD_Msg(CMD_FEEDBACK_W, addWatt);
+		HAL_Delay(10);
+	}
+	printf("\r\n");
 }
 
 void RF_FeedBack_Cal(uint8_t* buff)
@@ -3222,9 +3206,11 @@ void RF_Rx_Parssing(uint8_t rxID)
 					RF_FeedBack_Cal(rxBuffPassing);
 				break;
 
-//				case FB_MODE_TEST:
-//					RF_FeedBack_Cal_Test(rxBuffPassing);
-//				break;
+				case FB_MODE_ENGI:
+					RF_FeedBack_Cal_Engi(rxBuffPassing);
+				break;
+
+
 			}
 		break;
 		case GEN_RF_FILLTER_VOLTAGE_REQ_R:
@@ -3256,10 +3242,9 @@ uint8_t FeedBack_StartChk()
 	if(HAL_GetTick() - m_rf.fbTimeStamp >= 800)
 	{
 		m_rf.rfFBReTry = 0;
-		Tx_RF_FeedBack_Check();
-		if(m_rf.rfFBReTry)Tx_RF_FeedBack_Check();
+		Tx_RF_FeedBack_Check(FB_MODE_START);
+		if(m_rf.rfFBReTry)Tx_RF_FeedBack_Check(FB_MODE_START);
 		m_rf.rfFBReTry = 0;
-		m_rf.rfFBmode = FB_MODE_NOMAL;
 		if(m_rf.rfFBstartFail)
 		{
 			RF_Pulse_Signal_GPIO_Port_L();
@@ -3282,7 +3267,7 @@ void FeedBack_UnDetectChk()
 	{
 		if(HAL_GetTick()-timeStamp >= 50)
 		{
-			Tx_RF_FeedBack_Check();
+			Tx_RF_FeedBack_Check(FB_MODE_NOMAL);
 //			Tx_RF_FeedBack_Filter_V_Check();
 //			Tx_RF_FeedBack_Filter_Curnt_Check();
 			timeStamp = HAL_GetTick();
@@ -3384,7 +3369,6 @@ void Exp_Config()
 				m_rf.rfFBavg2 = 0;
 				m_rf.rfFBcnt = 0;
 				m_rf.rfFBLow = 0;
-				m_rf.rfFBmode = FB_MODE_NOMAL;
 				m_rf.rfFBstartFail = 0;
 				RF_Pwm_On();
 				m_rf.expStep = STEP1;
@@ -3453,7 +3437,7 @@ void Rf_Config()
 	LCD_Goto_Tret();
 	Exp_Config();
 	AutoCal_Config();
-//	ChilerTemp_Cycle();
+	RF_Eg_Exp_Conter();
 
 #else
 	RF_Borad_FeedBack_Test();

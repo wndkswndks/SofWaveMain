@@ -26,4 +26,7 @@ DRESULT SD_disk_ioctl (BYTE pdrv, BYTE cmd, void* buff);
 
 #define SPI_TIMEOUT 1000
 
+#define B_FW_OK	1
+#define B_FW_ERROR	0
+
 #endif

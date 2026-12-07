@@ -288,6 +288,7 @@ void RTC_Init(void);
 void Body_Led_Ctrl(uint8_t mode);
 void Chiller_Temperature_Read();
 void Flow_Stop_Check();
+void BoardB_Fw_Buzz(uint8_t status);
 
 
 

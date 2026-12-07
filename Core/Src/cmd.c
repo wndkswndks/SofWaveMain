@@ -103,13 +103,7 @@ void Debug_Event(uint8_t event)
 	Debug_Printf_Value("EVENT", event, 1);
 
 }
-uint8_t Divis_Printf(uint8_t cmd)
-{
-	if(m_debug.preCmd == cmd) Debug_printf_str(" /");
-	else Debug_printf_str("\r\n");
 
-	m_debug.preCmd = cmd;
-}
 void Debug_HAND_Printf(uint8_t rxtx, uint8_t cmd, int data)
 {
 	if((cmd == CMD_TEMPERATURE) ||(cmd == CMD_PWM_DUTY))return;
@@ -710,14 +704,9 @@ void Debug_Rx_Parssing(uint8_t add, int data)
 						m_rf.wattDa = 350;
 					break;
 
-//					case FEED_BACK_IDEL:
-//						Debug_Printf("FeedBack Idel",1);
-//						m_rf.rfFBcnt = 0;
-//						m_rf.rfFBmode = FB_MODE_IDEL
-//					break;
-
-
-
+					case AUTOCAL_REAL_OUTPUT:
+						m_rf.trandu = 0;
+					break;
 
 				}
 				TX_RF_Max_Ontime_Set();
@@ -764,22 +753,6 @@ void Debug_Rx_Parssing(uint8_t add, int data)
 			Tx_Hand1_Msg(CMD_HP1_ADD, data);
 		break;
 
-		case CMD_DEBUG_WATT_FEEDBACK:
-			m_rf.rfFBavg1 = 0;
-			m_rf.rfFBavg2 = 0;
-			m_rf.rfFBcnt = 0;
-			Tx_RF_FRQ_ALL_Module();
-			if(data)
-			{
-				Tx_RF_Watt_ALL_Module_Force(data);
-				RF_eg_Exp_On(5000);
-			}
-			for(int i =0 ;i < 70;i++)
-			{
-				Tx_RF_FeedBack_Check();
-				HAL_Delay(50);
-			}
-		break;
 
 		case CMD_DEBUG_FEEDBACK:
 			m_rf.energy =20;
@@ -790,7 +763,6 @@ void Debug_Rx_Parssing(uint8_t add, int data)
 			TX_RF_Max_Ontime_Set();
 			HAL_Delay(500);
 
-			m_rf.rfFBmode = FB_MODE_TEST;
 			m_rf.rfFBtestCnt = 0;
 			memset(m_rf.rfFBtestBuff, 0, sizeof(m_rf.rfFBtestBuff));
 			RF_eg_Exp_On(2000);
@@ -798,7 +770,7 @@ void Debug_Rx_Parssing(uint8_t add, int data)
 			timeS = HAL_GetTick();
 			for(int i =0 ;i < 5;i++)
 			{
-				Tx_RF_FeedBack_Check();
+				Tx_RF_FeedBack_Check(FB_MODE_TEST);
 			}
 			for(int i =0 ;i < 2;i++)
 			{
@@ -1512,6 +1484,7 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 				m_rf.trandu = 0;
 				m_rf.tranduEnd = 6;
 				m_rf.wattDa = 30;
+				memset(m_rf.autoCalFrqFlag, 1, sizeof(m_rf.autoCalFrqFlag));
 				TX_RF_Max_Ontime_Set();
 				Tx_RF_FRQ_ALL_Module();
 				Tx_RF_Watt_Zero_ALL_Module();
@@ -1528,6 +1501,11 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 				Debug_Printf("Autocal Frq",1);
 				TX_RF_Max_Ontime_Set();
 				Tx_RF_Watt_Zero_ALL_Module();
+			}
+			else if(data == AUTOCAL_REAL_OUTPUT)
+			{
+				m_rf.trandu = 0;
+				Debug_Printf("Autocal Real Output",1);
 			}
 			else Debug_Printf("Autocal End",1);
 
@@ -2214,7 +2192,8 @@ void Uart_Tx_Polling_Status()
 			Tx_Device_Status(IDX_DEBUG_CHIL_STATUS, m_io.ChillerPwrEn);
 
 			chillerTemp = m_io.chillerTemp +30;
-			if(chillerTemp<0)chillerTemp = 255;
+			if(m_io.chillerTemp == -99)chillerTemp = 77;
+			else if(chillerTemp<0)chillerTemp = 255;
 			Tx_Device_Status(IDX_DEBUG_CHILLER_TEMP, chillerTemp);
 
 			Tx_Device_Status(IDX_DEBUG_RF_COMMU, (m_err.rfTimeout%1000));
