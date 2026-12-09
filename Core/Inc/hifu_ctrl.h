@@ -398,6 +398,7 @@ typedef struct
 {
 	uint8_t pwmDuty;
 	int temprature;
+	int tempBuff[8];
 	uint32_t lastHPTxTime;
 	uint8_t liveOk;
 	uint8_t liveChkCnt;

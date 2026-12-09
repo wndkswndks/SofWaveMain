@@ -885,10 +885,10 @@ void Debug_Rx_Parssing(uint8_t add, int data)
 			Debug_printf_str("Pump\t");
 			Debug_printf_str("Ptr\t");
 			Debug_printf_str("cTemp\t");
-			Debug_printf_str("Sol\r\n");
-			Debug_printf_str("Lv\r\n");
-			Debug_printf_str("day\r\n");
-			Debug_printf_str("time\r\n");
+			Debug_printf_str("Sol\t");
+			Debug_printf_str("Lv\t");
+			Debug_printf_str("day\t");
+			Debug_printf_str("time\t");
 			Debug_printf_str("batt\r\n");
 
 		break;
@@ -1061,6 +1061,9 @@ void Debug_Rx_Parssing(uint8_t add, int data)
 			BoardB_Firmware_Update();
 		break;
 
+		case CMD_REAL_TD_TEMP:
+			Tx_Hand1_Msg(CMD_REAL_TD_TEMP, data);
+		break;
 
 
 	}
@@ -1874,9 +1877,15 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 
 void Hand_Rx_Parssing(uint8_t add, int data)
 {
+	uint8_t tNum;
+	uint16_t tValue;
+
 	if(add !=0)
 	{
-		Debug_HAND_Printf(DEBUG_RX, add, data);
+		if(add != CMD_REAL_TD_TEMP)
+		{
+			Debug_HAND_Printf(DEBUG_RX, add, data);
+		}
 		m_err.handTimeout = 0;
 
 		switch (add)
@@ -1944,7 +1953,21 @@ void Hand_Rx_Parssing(uint8_t add, int data)
 			break;
 
 			case CMD_REAL_TD_TEMP:
-				Tx_LCD_Msg(CMD_REAL_TD_TEMP, data);
+//				Tx_LCD_Msg(CMD_REAL_TD_TEMP, data);
+				tNum = data/1000;
+				tValue = data%1000;
+				if(tNum<8)
+				{
+					m_hand1.tempBuff[tNum] = tValue;
+					if(tNum==7)
+					{
+						for(int i =0 ;i < 8;i++)
+						{
+							Debug_printf_str("%d\t",m_hand1.tempBuff[i]);
+						}
+						Debug_printf_str("\r\n");
+					}
+				}
 			break;
 
 			case CMD_POWER_SPECS:
