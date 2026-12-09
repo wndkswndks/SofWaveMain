@@ -338,10 +338,9 @@ typedef struct
 	uint8_t vibeLevel;
 	uint8_t vibeOn;
 	uint8_t switchHandFoot;
-
+	uint8_t preStatus;
 	uint32_t stbyTimeStamp;
 	uint8_t readyHighPass;
-	uint8_t readyHighPassLicense;
 	uint8_t shotChkStep;
 
 	uint8_t rfAreaMode;

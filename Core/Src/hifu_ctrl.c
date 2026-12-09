@@ -1927,6 +1927,7 @@ void RF_PWM_Force_Force_Stop()
 {
 	m_rf.pluseOn = 0;
 	m_rf.treatStatus = STATUS_STNBY;
+	m_rf.preStatus = STATUS_STNBY;
 	RF_Pulse_Signal_GPIO_Port_L();
 	Pulse_Trig_TimeSave();
 	m_rf.pluseLevel = PWM_H_LEVEL;
@@ -1952,8 +1953,11 @@ void RF_Eg_Exp_Conter()
 	{
 		if(m_rf.egExpFb && (HAL_GetTick()- m_rf.pluseEgTimeStamp > (m_rf.pluseEnginerHigh/2)))
 		{
-			Tx_RF_FeedBack_Check(FB_MODE_ENGI);
-			m_rf.egExpFb = 0;
+			if(!m_rf.autoCalFlag)
+			{
+				Tx_RF_FeedBack_Check(FB_MODE_ENGI);
+				m_rf.egExpFb = 0;
+			}
 		}
 		else if(HAL_GetTick()- m_rf.pluseEgTimeStamp > m_rf.pluseEnginerHigh)
 		{
@@ -2059,11 +2063,11 @@ void LCD_Goto_Tret()
 			Body_Led_Ctrl(BODY_LED_READY);
 
 			m_rf.treatStatus = STATUS_TRET;
+			m_rf.preStatus = STATUS_TRET;
 
 			m_rf.preCooltime = 0;
 			m_err.preCoolStatus = 0;
 			m_rf.expStep = STEP0;
-			m_rf.readyHighPassLicense = 1;
 
 		}
 

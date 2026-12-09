@@ -245,17 +245,25 @@ void Debug_TempAll_View()
 		{
 			timeStamp = HAL_GetTick();
 
-			printf(">>\t%u\t%d\t%u\t%.1f\t%u\t%u\t%u\t%.1f\r\n",
+			printf(">>\t%u\t%d\t%u\t%.1f\t%u\t%u\t%u\t%.1f\t%u\t%u\t%06u\t%06u\t%.1f\r\n",
 			m_rf.treatStatus,
 			m_hand1.temprature,
 			m_hand1.pwmDuty,
 			m_io.flowSensorFrq,
-			kp,
-			ki,
-			kd,
-			m_io.chillerTemp
+			m_io.ChillerPwrEn,//f
+			m_io.waterPumpPwrEn,
+			m_io.ptrPwrOn,
+			m_io.chillerTemp,//f
+			m_io.sol1On,
+			m_io.levelStatus,
+			m_io.day,
+			m_io.hhmmss,
+			m_io.battery
 			);
 		}
+
+
+
 	}
 }
 void Tx_LCD_Msg(uint8_t add, int data)
@@ -326,6 +334,7 @@ void Ready_ON()
 void Ready_OFF(uint8_t event)
 {
 	m_rf.treatStatus = STATUS_STNBY;
+	m_rf.preStatus = STATUS_STNBY;
 	RF_Pulse_Signal_GPIO_Port_L();
 	RF_PWM_Force_Stop();
 	Tx_LCD_Msg(CMD_LCD_STATUS, STATUS_STNBY);
@@ -387,6 +396,7 @@ void PreCooling_ON()
 {
 	m_rf.preCooltime = HAL_GetTick();
 	m_rf.treatStatus = STATUS_PRECOOLING;
+	m_rf.preStatus = STATUS_PRECOOLING;
 	PELTIER_PWR_ON();
 	Tx_LCD_Msg(CMD_LCD_STATUS, STATUS_PRECOOLING);
 	if(m_io.sol1OnStatus) SOL1_ON();
@@ -867,16 +877,19 @@ void Debug_Rx_Parssing(uint8_t add, int data)
 		case CMD_DEBUG_NO_VIEW:
 			m_debug.statusView = data;
 
-
-			Debug_printf_str(">>Status\t");
-			Debug_printf_str("Dtemp\t");
+			Debug_printf_str(">>\tStatus\t");
+			Debug_printf_str("tTemp\t");
 			Debug_printf_str("Duty\t");
 			Debug_printf_str("flow\t");
-			Debug_printf_str("kp\t");
-			Debug_printf_str("ki\t");
-			Debug_printf_str("kd\t");
-			Debug_printf_str("chilTemp\r\n");
-
+			Debug_printf_str("Chill\t");
+			Debug_printf_str("Pump\t");
+			Debug_printf_str("Ptr\t");
+			Debug_printf_str("cTemp\t");
+			Debug_printf_str("Sol\r\n");
+			Debug_printf_str("Lv\r\n");
+			Debug_printf_str("day\r\n");
+			Debug_printf_str("time\r\n");
+			Debug_printf_str("batt\r\n");
 
 		break;
 
@@ -1068,7 +1081,7 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 	{
 		if((add != CMD_LCD_STATUS) && (add != CMD_DEVICE_STATUS) && (add != CMD_REAL_TD_TEMP))
 		{
-			m_rf.stbyTimeStamp = HAL_GetTick();
+			if(m_rf.preStatus == STATUS_TRET) m_rf.stbyTimeStamp = HAL_GetTick();
 			Ready_OFF(EVENT_1);
 		}
 	}
@@ -1407,7 +1420,7 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 					Pump_Ciller_Pwr_ON();
 					PreCooling_ON();
 					Tx_Hand1_Msg(CMD_LCD_STATUS, STATUS_PRECOOLING);
-					if(m_rf.stbyTimeStamp && HAL_GetTick() - m_rf.stbyTimeStamp <15000 && m_rf.readyHighPassLicense)
+					if(m_rf.stbyTimeStamp && HAL_GetTick() - m_rf.stbyTimeStamp <15000)
 					{
 						m_rf.stbyTimeStamp = 0;
 						m_rf.readyHighPass = 1;
@@ -1425,7 +1438,7 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 			else if(data == STATUS_STNBY)
 			{
 				Ready_OFF(EVENT_2);
-				m_rf.stbyTimeStamp = HAL_GetTick();
+				if(m_rf.preStatus == STATUS_TRET) m_rf.stbyTimeStamp = HAL_GetTick();
 			}
 
 
@@ -1796,6 +1809,26 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 
 		case CMD_HP_FW_DOWN:
 			BoardB_Firmware_Update();
+		break;
+
+		case CMD_DEBUG_NO_VIEW:
+			m_debug.statusView = data;
+
+			Debug_printf_str(">>\tStatus\t");
+			Debug_printf_str("tTemp\t");
+			Debug_printf_str("Duty\t");
+			Debug_printf_str("flow\t");
+			Debug_printf_str("Chill\t");
+			Debug_printf_str("Pump\t");
+			Debug_printf_str("Ptr\t");
+			Debug_printf_str("cTemp\t");
+			Debug_printf_str("Sol\t");
+			Debug_printf_str("Lv\t");
+			Debug_printf_str("day\t");
+			Debug_printf_str("time\t");
+			Debug_printf_str("batt\r\n");
+
+
 		break;
 
 		default:
@@ -2192,7 +2225,7 @@ void Uart_Tx_Polling_Status()
 			Tx_Device_Status(IDX_DEBUG_CHIL_STATUS, m_io.ChillerPwrEn);
 
 			chillerTemp = m_io.chillerTemp +30;
-			if(m_io.chillerTemp == -99)chillerTemp = 77;
+			if(m_io.chillerTemp == -99)chillerTemp = 99;
 			else if(chillerTemp<0)chillerTemp = 255;
 			Tx_Device_Status(IDX_DEBUG_CHILLER_TEMP, chillerTemp);
 

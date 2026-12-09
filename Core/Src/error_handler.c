@@ -354,6 +354,7 @@ void Error_Check_HP()
 		{
 			for(int i = 1; i <= 77; i++)
 			{
+				if((i==11)||(i==22)||(i==33)||(i==44)||(i==55)||(i==66)||(i==77))continue;
 				watt = m_eep.rfWattBuff[i];
 				if(Check_ERROR((CATRIDGE_WATT_MIN <= watt && watt <CATRIDGE_WATT_MAX), IDX_CATRIGE_WATT_ERR ,ERR_DEL_1)){ errWattNum = i; break;}
 			}
