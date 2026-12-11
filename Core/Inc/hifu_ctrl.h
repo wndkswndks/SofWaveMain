@@ -390,6 +390,7 @@ typedef struct
 	uint8_t cartDataMoving;
 	uint8_t catridgeChk;
 	uint16_t ntcUse[4];
+	uint8_t saveFlag;
 } EEPROM_T;
 
 
@@ -399,6 +400,7 @@ typedef struct
 	uint8_t pwmDuty;
 	int temprature;
 	int tempBuff[8];
+	int tempView;
 	uint32_t lastHPTxTime;
 	uint8_t liveOk;
 	uint8_t liveChkCnt;
@@ -435,6 +437,8 @@ void Test_Init();
 void Tx_RF_Watt_Zero_ALL_Module();
 void Tx_RF_Watt_Module(uint8_t ch, uint16_t watt);
 void RF_eg_Exp_On(uint32_t expTime);
+void RF_eg_LCD_Exp_On(uint32_t expTime);
+
 void Tx_RF_FRQ_Module(uint8_t ch, uint16_t frequency);
 void RF_PWM_Force_Stop();
 void RF_PWM_Force_Force_Stop();

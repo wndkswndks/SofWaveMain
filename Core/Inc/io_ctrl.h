@@ -87,7 +87,7 @@
 #define RF_PWR_EN_H()            		HAL_GPIO_WritePin(RF_PWR_EN_GPIO_Port, RF_PWR_EN_Pin, GPIO_PIN_SET)
 #define RF_PWR_EN_L()             		HAL_GPIO_WritePin(RF_PWR_EN_GPIO_Port, RF_PWR_EN_Pin, GPIO_PIN_RESET)
 
-#define BUZZER_H()               		HAL_GPIO_WritePin(BUZZER_GPIO_Port, BUZZER_Pin, GPIO_PIN_SET)
+#define BUZZER_H()               		HAL_GPIO_WritePin(BUZZER_GPIO_Port, BUZZER_Pin, GPIO_PIN_SET)//
 #define BUZZER_L()                		HAL_GPIO_WritePin(BUZZER_GPIO_Port, BUZZER_Pin, GPIO_PIN_RESET)
 
 #define BAT_CHG_ON_H()           		HAL_GPIO_WritePin(BAT_CHG_ON_GPIO_Port, BAT_CHG_ON_Pin, GPIO_PIN_SET)

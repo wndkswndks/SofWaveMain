@@ -1273,6 +1273,7 @@ void LCD_Init()
 	m_rf.preCooltimeOut = PRECOOL_TIMEOUT;
 	m_rf.vibeOn = 1;
 	m_rf.vibeLevel = 2;
+	m_eep.saveFlag = 1;
 
 }
 
@@ -1799,6 +1800,15 @@ void RF_eg_Exp_On(uint32_t expTime)
 {
 //	Debug_Printf_Value("RF_eg_Exp_On ",expTime,1);
 	m_rf.egExpOn = 1;
+
+	m_rf.pluseEgTimeStamp = HAL_GetTick();
+	m_rf.pluseEnginerHigh = expTime;
+	RF_Pulse_Signal_GPIO_Port_H();
+}
+void RF_eg_LCD_Exp_On(uint32_t expTime)
+{
+//	Debug_Printf_Value("RF_eg_Exp_On ",expTime,1);
+	m_rf.egExpOn = 1;
 	m_rf.egExpFb = 1;
 	m_rf.pluseEgTimeStamp = HAL_GetTick();
 	m_rf.pluseEnginerHigh = expTime;
@@ -1947,19 +1957,24 @@ void RF_PWM_Force_Force_Stop()
 	m_rf.stbyTimeStamp = HAL_GetTick();
 }
 
-void RF_Eg_Exp_Conter()
+void RF_Eg_FB_Chk()
 {
 	if(m_rf.egExpOn)
 	{
 		if(m_rf.egExpFb && (HAL_GetTick()- m_rf.pluseEgTimeStamp > (m_rf.pluseEnginerHigh/2)))
 		{
-			if(!m_rf.autoCalFlag)
-			{
-				Tx_RF_FeedBack_Check(FB_MODE_ENGI);
-				m_rf.egExpFb = 0;
-			}
+
+			Tx_RF_FeedBack_Check(FB_MODE_ENGI);
+			m_rf.egExpFb = 0;
 		}
-		else if(HAL_GetTick()- m_rf.pluseEgTimeStamp > m_rf.pluseEnginerHigh)
+	}
+
+}
+void RF_Eg_Exp_Conter()
+{
+	if(m_rf.egExpOn)
+	{
+		if(HAL_GetTick()- m_rf.pluseEgTimeStamp > m_rf.pluseEnginerHigh)
 		{
 			RF_Pulse_Signal_GPIO_Port_L();
 			m_rf.egExpOn = 0;
@@ -2054,7 +2069,6 @@ void LCD_Goto_Tret()
 		{
 			m_rf.readyHighPass = 0;
 			Ready_ON();
-//			m_rf.rfFBmode = FB_MODE_START;
 
 			Tx_LCD_Msg(CMD_LCD_STATUS, STATUS_TRET);
 			totalTime = m_rf.pulseDuration*TIME_100MS + m_rf.postCooling*TIME_100MS + m_rf.interval*TIME_100MS;
@@ -2105,7 +2119,7 @@ void LCD_Goto_Tret()
 		{
 			m_rf.readyStayCnt = 0;
 		}
-
+#if 1
 		if(m_rf.exhibition==0)
 		{
 			m_rf.noTouchStayCnt++;
@@ -2118,6 +2132,7 @@ void LCD_Goto_Tret()
 				Tx_LCD_Msg(CMD_COOL_ON_OFF, 0);
 			}
 		}
+#endif
 
 		timeStamp = HAL_GetTick();
 	}
@@ -2241,7 +2256,7 @@ void AutoCal()
 	{
 		add = (CMD_TRANDU_WATT_BASE + m_rf.trandu*11 +m_rf.autoCalWattLevel+1);
 		Tx_LCD_Msg(add, m_rf.wattDa);
-		Tx_Hand1_Msg(add, m_rf.wattDa);
+		if(m_eep.saveFlag)Tx_Hand1_Msg(add, m_rf.wattDa);
 		m_rf.wattDa += 12;
 		jump = 1;
 		m_rf.autoCalWattLevel++;
@@ -2568,7 +2583,7 @@ void AutoCal_Frq()
 	pass = 1;
 	uint8_t add = CMD_TRANDU1_FRQ + m_rf.trandu;
 	m_eep.rfFrqBuff[m_rf.trandu+1] = maxFrq;
-	Tx_Hand1_Msg(add, maxFrq);
+	if(m_eep.saveFlag)Tx_Hand1_Msg(add, maxFrq);
 	Tx_LCD_Msg(add, maxFrq);
 	Debug_printf_str("ACal [%d]maxFrq = %d, maxWatt = %d\r\n", m_rf.trandu, maxFrq, maxWatt);
   }
@@ -2659,9 +2674,10 @@ void AutoCal_Real_Output()
 	{
 		idxW += 3;
 		m_rf.trandu++;
+		Tx_RF_Watt_Zero_ALL_Module();
 		idxAdd++;
 	}
-	else if(idxW==77)
+	else if(idxW==76)
 	{
 		Debug_Printf("AutoCal Real Output",1);
 		m_rf.trandu = 0;
@@ -3127,7 +3143,7 @@ void RF_Rx_Parssing(uint8_t rxID)
 	uint32_t timeStamp;
 	uint8_t rxCallBackCmd;
 	uint8_t rxBuffPassing[30];
-
+	uint8_t rxLen = 0;
 
 
 	if(rxID == RF_RX_CALLBACK)
@@ -3154,22 +3170,32 @@ void RF_Rx_Parssing(uint8_t rxID)
 	memset(m_rf.rxBuff, 0, 30);
 
 	rxCallBackCmd = rxBuffPassing[RF_INDEX_CMD];
-	if((rxCallBackCmd != GEN_STATUS_CHECK_R)
-	&& (rxCallBackCmd != GEN_RF_VOLTAGE_REQ_R)
+	if(
+	(rxCallBackCmd != GEN_STATUS_CHECK_R)
+	&&(rxCallBackCmd != GEN_RF_VOLTAGE_REQ_R)
 	&& (rxCallBackCmd != GEN_RF_FILLTER_VOLTAGE_REQ_R)
 	&& (rxCallBackCmd != GEN_RF_FILLTER_CURRNT_REQ_R))
 	{
 		Debug_Rx_RF_Printf(rxBuffPassing, m_rf.rxCnt);
 	}
+	rxLen = m_rf.rxCnt;
 	m_rf.rxCnt = 0;
 	switch (rxCallBackCmd)
 	{
 		case GEN_STATUS_CHECK_R:
-			m_err.rfTimeout = 0;
-			m_err.rfComuErr = 0;
-			m_err.rfStatus= rxBuffPassing[RF_INDEX_ERR_STATUS];
-			m_err.rfStatusTemp = rxBuffPassing[RF_INDEX_TEMP];
-			m_err.rfStatusErrNo = rxBuffPassing[RF_INDEX_ERR_NO];
+			if((rxBuffPassing[RF_INDEX_STX]==STX) &&
+			  (rxBuffPassing[RF_INDEX_LEN]==11) &&
+			  (rxBuffPassing[10]==ETX) &&
+			  (rxLen== 11))
+			{
+				m_err.rfTimeout = 0;
+				m_err.rfComuErr = 0;
+				m_err.rfStatus= rxBuffPassing[RF_INDEX_ERR_STATUS];
+				m_err.rfStatusTemp = rxBuffPassing[RF_INDEX_TEMP];
+				m_err.rfStatusErrNo = rxBuffPassing[RF_INDEX_ERR_NO];
+//				Debug_Printf("Good_GEN_STATUS_CHECK_R",1);
+			}
+			else Debug_Printf("Data_Fiall_GEN_STATUS_CHECK_R",1);
 
 		break;
 
@@ -3441,7 +3467,8 @@ void Rf_Config()
 	LCD_Goto_Tret();
 	Exp_Config();
 	AutoCal_Config();
-	RF_Eg_Exp_Conter();
+	RF_Eg_FB_Chk();
+
 
 #else
 	RF_Borad_FeedBack_Test();

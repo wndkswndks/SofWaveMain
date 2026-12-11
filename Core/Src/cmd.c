@@ -396,7 +396,9 @@ void PreCooling_ON()
 {
 	m_rf.preCooltime = HAL_GetTick();
 	m_rf.treatStatus = STATUS_PRECOOLING;
-	m_rf.preStatus = STATUS_PRECOOLING;
+//	m_rf.preStatus = STATUS_PRECOOLING; юс╫ц
+	m_rf.preStatus = STATUS_TRET;
+
 	PELTIER_PWR_ON();
 	Tx_LCD_Msg(CMD_LCD_STATUS, STATUS_PRECOOLING);
 	if(m_io.sol1OnStatus) SOL1_ON();
@@ -628,14 +630,21 @@ uint8_t dBlue = 140;
 void Debug_Rx_Parssing(uint8_t add, int data)
 {
 	uint32_t timeS;
+	uint8_t wattidx;
 	if(add==0)return;
 	switch (add)
 	{
 		case CMD_TEST_DEBUG:
-//			Debug_Printf_Value("CMD_GET_ALL_CART_END : ", data, 1);
-//			Tx_LCD_Msg(CMD_GET_ALL_CART_END, data);
-			Tx_Hand1_Msg(CMD_TEST_DEBUG, data);
+			Tx_RF_FRQ_ALL_Module();
+			TX_RF_Max_Ontime_Set();
+			for (int i = 0; i < 7; i++)
+			{
+				wattidx = data + (i * 11);
+				Tx_RF_Watt_Module(RF_WATT_CH0, m_eep.rfWattBuff[wattidx]);
+				HAL_Delay(50);
+			}
 
+			wattidx = (data-1)*11+data
 		break;
 
 		case CMD_TEST_PULSE:
@@ -1063,6 +1072,7 @@ void Debug_Rx_Parssing(uint8_t add, int data)
 
 		case CMD_REAL_TD_TEMP:
 			Tx_Hand1_Msg(CMD_REAL_TD_TEMP, data);
+			m_hand1.tempView = 2;
 		break;
 
 
@@ -1084,7 +1094,8 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 	{
 		if((add != CMD_LCD_STATUS) && (add != CMD_DEVICE_STATUS) && (add != CMD_REAL_TD_TEMP))
 		{
-			if(m_rf.preStatus == STATUS_TRET) m_rf.stbyTimeStamp = HAL_GetTick();
+			//if(m_rf.preStatus == STATUS_TRET)
+			m_rf.stbyTimeStamp = HAL_GetTick();
 			Ready_OFF(EVENT_1);
 		}
 	}
@@ -1210,6 +1221,7 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 
 		case CMD_REAL_TD_TEMP:
 			Tx_Hand1_Msg(CMD_REAL_TD_TEMP, data);
+			m_hand1.tempView = 1;
 		break;
 
 
@@ -1273,7 +1285,8 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 
 			TX_RF_Max_Ontime_Set();
 			Tx_RF_FRQ_ALL_Module();
-			RF_eg_Exp_On(data*100);
+			RF_eg_LCD_Exp_On(data*100);
+
 
 //			Tx_Hand1_Msg(CMD_VIBE_LEVEL, 2);
 //			Tx_Hand1_Msg(CMD_DEBUG_VIBE, 1);
@@ -1441,7 +1454,8 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 			else if(data == STATUS_STNBY)
 			{
 				Ready_OFF(EVENT_2);
-				if(m_rf.preStatus == STATUS_TRET) m_rf.stbyTimeStamp = HAL_GetTick();
+				//if(m_rf.preStatus == STATUS_TRET)
+				m_rf.stbyTimeStamp = HAL_GetTick();
 			}
 
 
@@ -1830,9 +1844,21 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 			Debug_printf_str("day\t");
 			Debug_printf_str("time\t");
 			Debug_printf_str("batt\r\n");
-
-
 		break;
+
+		case CMD_EEPSAVE:
+			if (m_eep.saveFlag)
+			{
+				m_eep.saveFlag = 0;
+				Tx_LCD_Msg(CMD_EEPSAVE, 0);
+			}
+			else
+			{
+				m_eep.saveFlag = 1;
+				Tx_LCD_Msg(CMD_EEPSAVE, 1);
+			}
+		break;
+
 
 		default:
 			uint16_t reqAdd, reqData;
@@ -1953,19 +1979,25 @@ void Hand_Rx_Parssing(uint8_t add, int data)
 			break;
 
 			case CMD_REAL_TD_TEMP:
-//				Tx_LCD_Msg(CMD_REAL_TD_TEMP, data);
 				tNum = data/1000;
 				tValue = data%1000;
-				if(tNum<8)
+				if(m_hand1.tempView == 1)
 				{
-					m_hand1.tempBuff[tNum] = tValue;
-					if(tNum==7)
+					Tx_LCD_Msg(CMD_REAL_TD_TEMP, data);
+				}
+				else if(m_hand1.tempView == 2)
+				{
+					if(tNum<8)
 					{
-						for(int i =0 ;i < 8;i++)
+						m_hand1.tempBuff[tNum] = tValue;
+						if(tNum==7)
 						{
-							Debug_printf_str("%d\t",m_hand1.tempBuff[i]);
+							for(int i =0 ;i < 8;i++)
+							{
+								Debug_printf_str("%d\t",m_hand1.tempBuff[i]);
+							}
+							Debug_printf_str("\r\n");
 						}
-						Debug_printf_str("\r\n");
 					}
 				}
 			break;

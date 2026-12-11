@@ -302,8 +302,8 @@ void Error_Check_Main()
 	Check_Time_ERROR(m_io.hour, m_io.min, m_io.sec, IDX_RTC_ERR);
 #endif
 
-	Check_ERROR((m_err.chillerCurrnt==0), IDX_CHILER_OC, ERR_DEL_3);
-	Check_ERROR((m_err.pelCurrnt==0), IDX_PELTIER_OC, ERR_DEL_3);
+//	Check_ERROR((m_err.chillerCurrnt==0), IDX_CHILER_OC, ERR_DEL_3);
+//	Check_ERROR((m_err.pelCurrnt==0), IDX_PELTIER_OC, ERR_DEL_3);
 
 }
 

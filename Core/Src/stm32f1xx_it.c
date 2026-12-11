@@ -209,6 +209,8 @@ void SysTick_Handler(void)
   /* USER CODE BEGIN SysTick_IRQn 1 */
 
   Buzzer_OFF_Config();
+  RF_Eg_Exp_Conter();
+
 
   /* USER CODE END SysTick_IRQn 1 */
 }
