@@ -1401,7 +1401,7 @@ void Tx_RF_FeedBack_Check(uint8_t mode)
 {
 
 	uint8_t len = 0;
-	m_rf.rfFBmode = mode;
+	m_rf.FBmode = mode;
 
 	len = RF_NUM_FIX + 1;
 	m_rf.txBuff[RF_INDEX_STX] = STX;
@@ -1887,8 +1887,9 @@ void RF_Pwm_Conter_Common(uint8_t pulseNum)
 			break;
 
 			case PWM_L_LEVEL:
-				m_rf.rfFBcnt = 0;
-				m_rf.rfFBLow = 1;
+				m_rf.FBcnt = 0;
+				m_rf.FBLow = 1;
+				m_rf.FBstart = 1;
 				if(m_rf.interval != 0)RF_Pulse_Signal_GPIO_Port_L();
 				if(HAL_GetTick() - m_rf.pluseTimeStamp >= m_rf.interval*TIME_100MS)
 				{
@@ -1896,6 +1897,7 @@ void RF_Pwm_Conter_Common(uint8_t pulseNum)
 					m_rf.pluseTimeStamp = HAL_GetTick();
 
 					m_rf.pluseLevel = PWM_H_LEVEL;
+//					m_rf.FBstart = 0;
 				}
 			break;
 
@@ -2011,15 +2013,15 @@ void FB_Idel_Chk()
 #if 0
 	RF_eg_Exp_On(1000);
 	HAL_Delay(800);
-	m_rf.rfFBReTry = 0;
+	m_rf.FBReTry = 0;
 	Tx_RF_FeedBack_Check();
-	if(m_rf.rfFBReTry)Tx_RF_FeedBack_Check();
-	m_rf.rfFBReTry = 0;
+	if(m_rf.FBReTry)Tx_RF_FeedBack_Check();
+	m_rf.FBReTry = 0;
 #endif
 
 
-	m_rf.rfFBtestCnt = 0;
-	memset(m_rf.rfFBtestBuff, 0, sizeof(m_rf.rfFBtestBuff));
+	m_rf.FBtestCnt = 0;
+	memset(m_rf.FBtestBuff, 0, sizeof(m_rf.FBtestBuff));
 	RF_eg_Exp_On(1000);
 	HAL_Delay(800);
 	for(int i =0 ;i < 5;i++)
@@ -2031,29 +2033,29 @@ void FB_Idel_Chk()
 		Debug_printf_str("<%d> : ",i);
 		for(int j =0 ;j < 5;j++)
 		{
-			Debug_printf_str("%u /", m_rf.rfFBtestBuff[j][i]);
+			Debug_printf_str("%u /", m_rf.FBtestBuff[j][i]);
 		}
 		Debug_printf_str("\r\n");
 	}
 
 	for(int i =0 ;i < 5;i++)
 	{
-		if(m_rf.rfFBtestBuff[i][0])
+		if(m_rf.FBtestBuff[i][0])
 		{
 			cnt1++;
-			sum1 += m_rf.rfFBtestBuff[i][0];
+			sum1 += m_rf.FBtestBuff[i][0];
 		}
-		if(m_rf.rfFBtestBuff[i][1])
+		if(m_rf.FBtestBuff[i][1])
 		{
 			cnt2++;
-			sum2 += m_rf.rfFBtestBuff[i][1];
+			sum2 += m_rf.FBtestBuff[i][1];
 		}
 	}
 	int idx = (m_rf.watt - 28) / 2;
-	m_rf.rfFBbuff[idx][0] = (sum1/cnt1);
-	m_rf.rfFBbuff[idx][1] = (sum2/cnt2);
+	m_rf.FBbuff[idx][0] = (sum1/cnt1);
+	m_rf.FBbuff[idx][1] = (sum2/cnt2);
 
-	Debug_printf_str(">>[%u] [%u]\r\n", m_rf.rfFBbuff[idx][0], m_rf.rfFBbuff[idx][1]);
+	Debug_printf_str(">>[%u] [%u]\r\n", m_rf.FBbuff[idx][0], m_rf.FBbuff[idx][1]);
 
 }
 void LCD_Goto_Tret()
@@ -2065,7 +2067,7 @@ void LCD_Goto_Tret()
 	if(m_rf.pluseOn) return;
 	if(m_rf.treatStatus == STATUS_PRECOOLING)
 	{
-		if(m_hand1.temprature <80 ||m_rf.readyHighPass)
+		if(m_hand1.temprature <90 ||m_rf.readyHighPass)
 		{
 			m_rf.readyHighPass = 0;
 			Ready_ON();
@@ -2119,7 +2121,7 @@ void LCD_Goto_Tret()
 		{
 			m_rf.readyStayCnt = 0;
 		}
-#if 1
+#if 0
 		if(m_rf.exhibition==0)
 		{
 			m_rf.noTouchStayCnt++;
@@ -2700,8 +2702,8 @@ void FeedBack_Idel_Find()
 	if(m_rf.autoCalFlag != FEED_BACK_IDEL)return;
 	static int wattFB = 28;
 	float wattFBf;
-	m_rf.rfFBavg1 = 0;
-	m_rf.rfFBavg2 = 0;
+	m_rf.FBavg1 = 0;
+	m_rf.FBavg2 = 0;
 
 	wattFBf = (float)wattFB/100;
 	Debug_printf_str("wattFB = %.2f\r\n", wattFBf);
@@ -2711,22 +2713,22 @@ void FeedBack_Idel_Find()
 	HAL_Delay(500);
 	Tx_RF_FeedBack_Check(FB_MODE_IDEL);
 	HAL_Delay(3000);
-	if((m_rf.rfFBavg1 != 0) && (m_rf.rfFBavg2 !=0))
+	if((m_rf.FBavg1 != 0) && (m_rf.FBavg2 !=0))
 	{
-		m_rf.rfFBbuff[m_rf.rfFBcnt][0] = m_rf.rfFBavg1;
-		m_rf.rfFBbuff[m_rf.rfFBcnt][1] = m_rf.rfFBavg2;
-		if(m_rf.rfFBcnt<49) m_rf.rfFBcnt++;
+		m_rf.FBbuff[m_rf.FBcnt][0] = m_rf.FBavg1;
+		m_rf.FBbuff[m_rf.FBcnt][1] = m_rf.FBavg2;
+		if(m_rf.FBcnt<49) m_rf.FBcnt++;
 		wattFB += 2;
 	}
 
 	if(wattFB==102)
 	{
 		m_rf.autoCalFlag = 0;
-		m_rf.rfFBcnt = 0;
+		m_rf.FBcnt = 0;
 		wattFB = 28;
 		for(int i =0 ;i < 50;i++)
 		{
-			Debug_printf_str("%u, %u\r\n", m_rf.rfFBbuff[i][0], m_rf.rfFBbuff[i][1]);
+			Debug_printf_str("%u, %u\r\n", m_rf.FBbuff[i][0], m_rf.FBbuff[i][1]);
 		}
 	}
 
@@ -2827,58 +2829,6 @@ void RF_Borad_FeedBack_Test()
 
 }
 
-void RF_FeedBack_Cal_org(uint8_t* buff)
-{
-	uint16_t fbVal[7] = {0,};
-	uint32_t sum1 = 0, sum2 = 0;
-	uint32_t avg1, avg2;
-	uint32_t over1,over2;
-	uint32_t overVal = 7;
-	uint8_t fail = 0;
-
-	printf("FB ");
-	for(int i =0 ;i < 7;i++)
-	{
-		fbVal[i] = (buff[4+i*2]<<8) |buff[4+i*2+1];
-		printf("%u /", fbVal[i]);
-
-		if(0 <= i && i <3) sum1 += fbVal[i];
-		else if(4 <= i && i <7) sum2 += fbVal[i];
-
-		if(fbVal[i]==0) fail = 1;
-	}
-	avg1 = sum1/3;
-	avg2 = sum2/3;
-	printf("(%u)(%u)\r\n",(unsigned int)avg1, (unsigned int)avg2);
-
-	over1 = m_rf.rfFBavg1+overVal;
-	over2 = m_rf.rfFBavg2+overVal;
-
-	if((fail==0)&&(m_rf.rfFBcnt>2))
-	{
-		if (m_rf.rfAreaMode == IDX_RF_AREA_ALL)
-		{
-			if((avg1 > over1) && (avg2 > over2))
-			{
-				Buzzer_ON();
-				RF_PWM_Force_Force_Stop();
-			}
-		}
-		else
-		{
-			if(avg1 > over1)
-			{
-				Buzzer_ON();
-				RF_PWM_Force_Force_Stop();
-			}
-		}
-
-	}
-	m_rf.rfFBavg1 = avg1;
-	m_rf.rfFBavg2 = avg2;
-	m_rf.rfFBcnt++;
-}
-
 
 void RF_FeedBack_FilterCurnt_Cal(uint8_t* buff)
 {
@@ -2943,7 +2893,7 @@ void RF_FeedBack_Cal_Engi(uint8_t* buff)
 	printf("\r\n");
 }
 
-void RF_FeedBack_Cal(uint8_t* buff)
+void RF_FeedBack_Cal_org(uint8_t* buff)
 {
 	uint16_t fbVal[7] = {0,};
 	uint32_t over1,over2;
@@ -2984,16 +2934,16 @@ void RF_FeedBack_Cal(uint8_t* buff)
 
 	printf("(%u)(%u)\r\n",(unsigned int)fbVal[0], (unsigned int)fbVal[6]);
 
-	over1 = m_rf.rfFBavg1+overVal;
-	over2 = m_rf.rfFBavg2+overVal;
+	over1 = m_rf.FBavg1+overVal;
+	over2 = m_rf.FBavg2+overVal;
 
-	if(m_rf.rfFBcnt>=3)
+	if(m_rf.FBcnt>=3)
 	{
 		if (m_rf.rfAreaMode == IDX_RF_AREA_ALL)
 		{
 			if((fbVal[0] > over1) || (fbVal[6] > over2))
 			{
-				#if 1//�켱 �Ϻ��� ������ ����
+				#if 0//�켱 �Ϻ��� ������ ����
 				Buzzer_ON();
 				Tx_LCD_Msg(CMD_CONTECT_CHK, 1);
 				RF_Pulse_Signal_GPIO_Port_L();
@@ -3008,7 +2958,7 @@ void RF_FeedBack_Cal(uint8_t* buff)
 		{
 			if(fbVal[6] > over2)
 			{
-			#if 1//�켱 �Ϻ��� ������ ����
+			#if 0//�켱 �Ϻ��� ������ ����
 				Buzzer_ON();
 				Tx_LCD_Msg(CMD_CONTECT_CHK, 1);
 				RF_Pulse_Signal_GPIO_Port_L();
@@ -3022,13 +2972,77 @@ void RF_FeedBack_Cal(uint8_t* buff)
 
 	}
 
-	if(!m_rf.rfFBLow)
+	if(!m_rf.FBLow)
 	{
-		m_rf.rfFBavg1 = fbVal[0];
-		m_rf.rfFBavg2 = fbVal[6];
+		m_rf.FBavg1 = fbVal[0];
+		m_rf.FBavg2 = fbVal[6];
 	}
 
-	m_rf.rfFBcnt++;
+	m_rf.FBcnt++;
+}
+
+uint32_t ttt1, ttt2, ttt3, ttt4;
+
+void RF_FeedBack_Cal(uint8_t* buff)
+{
+	int fbVal[7] = {0,};
+	static int fbValPre[7] = {0,};
+	int overCnt = 0;
+	uint32_t overVal = 15 +(m_rf.watt/5);
+
+	printf("FB ");
+	for(int i =0 ;i < 7;i++)
+	{
+		fbVal[i] = (buff[4+i*2]<<8) |buff[4+i*2+1];
+		printf("%u /", fbVal[i]);
+		if(fbVal[i] > fbValPre[i])
+		{
+			if(fbVal[i]-fbValPre[i] >overVal)
+			{
+				overCnt++;
+			}
+		}
+	}
+	printf("\r\n");
+	if(m_rf.FBcnt >= 5)
+	{
+		if(overCnt >= 2)
+		{
+			if(!m_rf.FBdelCnt)ttt3 = HAL_GetTick();
+
+			m_rf.FBstart = 1;
+			m_rf.FBdelCnt++;
+			if(m_rf.FBdelCnt >= 10)
+			{
+#if 1
+				ttt4 = HAL_GetTick() - ttt3;
+				m_rf.FBdelCnt = 0;
+				Buzzer_ON();
+				Tx_LCD_Msg(CMD_CONTECT_CHK, 1);
+				RF_Pulse_Signal_GPIO_Port_L();
+				m_rf.expStep = STEP3;
+				m_rf.expEndFlag = 1;
+				m_rf.pluseOn = 0;
+#endif
+				printf("FB Over t: %u\r\n", ttt4);
+			}
+		}
+		else
+		{
+			if(m_rf.FBdelCnt)
+			{
+				printf("FBdelCnt : %u\r\n", m_rf.FBdelCnt);
+			}
+			m_rf.FBdelCnt = 0;
+			m_rf.FBstart = 0;
+		}
+
+	}
+	if(!m_rf.FBstart) memcpy(fbValPre, fbVal, sizeof(fbValPre));
+
+	m_rf.FBcnt++;
+	ttt2 = HAL_GetTick() - ttt1;
+	ttt1 = HAL_GetTick();
 }
 
 
@@ -3047,8 +3061,8 @@ void RF_FeedBack_Cal_Start(uint8_t* buff)
 	}
 	int idx = (m_rf.watt - 28) / 2;
 
-	over1 = m_rf.rfFBbuff[idx][0];
-	over2 = m_rf.rfFBbuff[idx][1];
+	over1 = m_rf.FBbuff[idx][0];
+	over2 = m_rf.FBbuff[idx][1];
 	maginVal1 = fbVal[0]+overMagin;
 	maginVal2 = fbVal[6]+overMagin;
 
@@ -3059,7 +3073,7 @@ void RF_FeedBack_Cal_Start(uint8_t* buff)
 		printf("FB Zero Err\r\n");
 		Buzzer_ON();
 //		RF_PWM_Force_Force_Stop();
-		m_rf.rfFBReTry = 1;
+		m_rf.FBReTry = 1;
 		return;
 	}
 
@@ -3073,7 +3087,7 @@ void RF_FeedBack_Cal_Start(uint8_t* buff)
 			Buzzer_ON();
 //			RF_PWM_Force_Force_Stop();
 			printf("FB Idel Chk Fail\r\n");
-			m_rf.rfFBstartFail = 1;
+			m_rf.FBstartFail = 1;
 			return;
 		}
 	}
@@ -3084,11 +3098,11 @@ void RF_FeedBack_Cal_Start(uint8_t* buff)
 			Buzzer_ON();
 //			RF_PWM_Force_Force_Stop();
 			printf("FB Idel Chk Fail\r\n");
-			m_rf.rfFBstartFail = 1;
+			m_rf.FBstartFail = 1;
 			return;
 		}
 	}
-	m_rf.rfFBstartFail = 0;
+	m_rf.FBstartFail = 0;
 
 	printf("FB Idel Chk PASS\r\n");
 
@@ -3109,12 +3123,12 @@ void RF_FeedBack_Cal_Idle_org(uint8_t* buff)
 	int idx = (m_rf.watt - 28) / 2;
 	if(fbVal[0] && fbVal[6])
 	{
-		m_rf.rfFBbuff[idx][0] = fbVal[0];
-		m_rf.rfFBbuff[idx][1] = fbVal[6];
+		m_rf.FBbuff[idx][0] = fbVal[0];
+		m_rf.FBbuff[idx][1] = fbVal[6];
 	}
 	else
 	{
-		m_rf.rfFBReTry = 1;
+		m_rf.FBReTry = 1;
 	}
 
 
@@ -3131,11 +3145,11 @@ void RF_FeedBack_Cal_Idle(uint8_t* buff)
 		printf("%u /", fbVal[i]);
 	}
 	printf("(%u)(%u)\r\n",fbVal[0], fbVal[6]);
-	m_rf.rfFBtestBuff[m_rf.rfFBtestCnt][0] = fbVal[0];
-	m_rf.rfFBtestBuff[m_rf.rfFBtestCnt][1] = fbVal[6];
+	m_rf.FBtestBuff[m_rf.FBtestCnt][0] = fbVal[0];
+	m_rf.FBtestBuff[m_rf.FBtestCnt][1] = fbVal[6];
 
-	m_rf.rfFBtestCnt++;
-	m_rf.rfFBtestCnt %= 5;
+	m_rf.FBtestCnt++;
+	m_rf.FBtestCnt %= 5;
 }
 
 void RF_Rx_Parssing(uint8_t rxID)
@@ -3222,7 +3236,7 @@ void RF_Rx_Parssing(uint8_t rxID)
 
 		case GEN_RF_VOLTAGE_REQ_R:
 //			Debug_Printf("[RX_RF] GEN_RF_VOLTAGE_REQ_R",1);
-			switch (m_rf.rfFBmode)
+			switch (m_rf.FBmode)
 			{
 				case FB_MODE_IDEL:
 					RF_FeedBack_Cal_Idle(rxBuffPassing);
@@ -3271,11 +3285,11 @@ uint8_t FeedBack_StartChk()
 
 	if(HAL_GetTick() - m_rf.fbTimeStamp >= 800)
 	{
-		m_rf.rfFBReTry = 0;
+		m_rf.FBReTry = 0;
 		Tx_RF_FeedBack_Check(FB_MODE_START);
-		if(m_rf.rfFBReTry)Tx_RF_FeedBack_Check(FB_MODE_START);
-		m_rf.rfFBReTry = 0;
-		if(m_rf.rfFBstartFail)
+		if(m_rf.FBReTry)Tx_RF_FeedBack_Check(FB_MODE_START);
+		m_rf.FBReTry = 0;
+		if(m_rf.FBstartFail)
 		{
 			RF_Pulse_Signal_GPIO_Port_L();
 			m_rf.expStep = STEP0;
@@ -3395,11 +3409,13 @@ void Exp_Config()
 				testExpFlag = 0;
 				m_rf.pulseCnt = 0;
 				m_rf.expEndFlag = 0;
-				m_rf.rfFBavg1 = 0;
-				m_rf.rfFBavg2 = 0;
-				m_rf.rfFBcnt = 0;
-				m_rf.rfFBLow = 0;
-				m_rf.rfFBstartFail = 0;
+				m_rf.FBavg1 = 0;
+				m_rf.FBavg2 = 0;
+				m_rf.FBcnt = 0;
+				m_rf.FBLow = 0;
+				m_rf.FBstartFail = 0;
+				m_rf.FBdelCnt = 0;
+				m_rf.FBstart = 0;
 				RF_Pwm_On();
 				m_rf.expStep = STEP1;
 			}

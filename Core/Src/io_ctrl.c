@@ -678,11 +678,14 @@ void WDT_LED_Config()
 }
 void Currnt_Chk()
 {
-	if(IS_PEL_OC()) m_err.pelCurrnt = 1;
-	else m_err.pelCurrnt = 0;
+	if(IS_PEL_OC()) m_err.pelOcCur = 1;
+	else m_err.pelOcCur = 0;
 
-	if(IS_CHILLER_OC()) m_err.chillerCurrnt = 1;
-	else m_err.chillerCurrnt = 0;
+	if(IS_PEL_NOR_CUR()) m_err.pelLowCur = 1;
+	else m_err.pelLowCur = 0;
+
+	if(IS_CHILLER_OC()) m_err.chillerOcCur = 1;
+	else m_err.chillerOcCur = 0;
 }
 void BoardB_Fw_Buzz(uint8_t status)
 {
@@ -717,6 +720,7 @@ void IO_Config()
 	Chiller_Temperature_Read();
  	Foot_Insert_Chk();
  	PowerSpecs_Chk();
+ 	Currnt_Chk();
 
 
  }

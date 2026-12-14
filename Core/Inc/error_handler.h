@@ -129,7 +129,8 @@ typedef enum
 	IDX_SKIN_CONTECT_LOST = 21,
 	IDX_CHILER_OC = 22,
 	IDX_PELTIER_OC = 23,
-    IDX_MAIN_EVENT_END = 23, //~~~~~
+	IDX_PELTIER_LC = 24,
+    IDX_MAIN_EVENT_END = 24, //~~~~~
 
     //------------------------------
 	IDX_HP_EVENT_START = 25,
@@ -196,8 +197,9 @@ typedef struct
 	uint8_t statusTx;
 	uint8_t txEn;
 	uint32_t errLedViewTime;
-	uint8_t pelCurrnt;
-	uint8_t chillerCurrnt;
+	uint8_t pelOcCur;
+	uint8_t pelLowCur;
+	uint8_t chillerOcCur;
 } ERROR_T;
 
 /*  			stuct end  				*/

@@ -61,21 +61,21 @@ void Uart_Clear_Rx_Ring(UART_T* uart, uint8_t idx)
 
 void Debug_printf_str(const char *format, ...)
 {
-	char buffer[128]; // º¯È¯µÈ ¹®ÀÚ¿­À» ´ãÀ» ÀÓ½Ã ¹öÆÛ (Å©±â´Â ½Ã½ºÅÛ¿¡ ¸Â°Ô Á¶Àý)
-	va_list args; // °¡º¯ ÀÎÀÚ ¸ñ·ÏÀ» ÀúÀåÇÒ º¯¼ö
+	char buffer[128]; // ï¿½ï¿½È¯ï¿½ï¿½ ï¿½ï¿½ï¿½Ú¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ó½ï¿½ ï¿½ï¿½ï¿½ï¿½ (Å©ï¿½ï¿½ï¿?ï¿½Ã½ï¿½ï¿½Û¿ï¿½ ï¿½Â°ï¿½ ï¿½ï¿½ï¿½ï¿½)
+	va_list args; // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿?ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 
-	// 1. °¡º¯ ÀÎÀÚ Ã³¸® ½ÃÀÛ (format ÀÌÈÄÀÇ ÀÎÀÚµéÀ» args¿¡ ¹­À½)
+	// 1. ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Ã³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ (format ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Úµï¿½ï¿½ï¿½ argsï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½)
 	va_start(args, format);
 
-	// 2. °¡º¯ ÀÎÀÚµéÀ» »ç¿ëÇØ Çü½Ä¿¡ ¸Â°Ô ¹®ÀÚ¿­À» ¸¸µé¾î buffer¿¡ ÀúÀå
-	// vsnprintf´Â ¹öÆÛ Å©±â(sizeof)¸¦ ³ÑÁö ¾Ê°Ô ¸·¾ÆÁÖ¾î ¾ÈÀüÇØ!
+	// 2. ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Úµï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿?ï¿½ï¿½ï¿½Ä¿ï¿½ ï¿½Â°ï¿½ ï¿½ï¿½ï¿½Ú¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿?bufferï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+	// vsnprintfï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Å©ï¿½ï¿½(sizeof)ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê°ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ö¾ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½!
 	vsnprintf(buffer, sizeof(buffer), format, args);
 
-	// 3. °¡º¯ ÀÎÀÚ Ã³¸® Á¾·á
+	// 3. ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Ã³ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 	va_end(args);
 
-	// 4. ¿Ï¼ºµÈ ÅØ½ºÆ®(buffer)¸¦ ½ÇÁ¦ UART·Î Àü¼Û (ÀÌ ºÎºÐÀ» DMA³ª ÀÎÅÍ·´Æ® ÇÔ¼ö·Î ¿¬°á)
-	// ¿¹: HAL_UART_Transmit_DMA(&huart1, (uint8_t*)buffer, strlen(buffer));
+	// 4. ï¿½Ï¼ï¿½ï¿½ï¿½ ï¿½Ø½ï¿½Æ®(buffer)ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ UARTï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ (ï¿½ï¿½ ï¿½Îºï¿½ï¿½ï¿½ DMAï¿½ï¿½ ï¿½ï¿½ï¿½Í·ï¿½Æ® ï¿½Ô¼ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½)
+	// ï¿½ï¿½: HAL_UART_Transmit_DMA(&huart1, (uint8_t*)buffer, strlen(buffer));
 	HAL_UART_Transmit(&huart1, (uint8_t*)buffer, strlen(buffer), 100);
 }
 
@@ -245,7 +245,7 @@ void Debug_TempAll_View()
 		{
 			timeStamp = HAL_GetTick();
 
-			printf(">>\t%u\t%d\t%u\t%.1f\t%u\t%u\t%u\t%.1f\t%u\t%u\t%06u\t%06u\t%.1f\r\n",
+			printf(">>\t%u\t%d\t%u\t%.1f\t%u\t%u\t%u\t%.1f\t%u\t%u\t%06u\t%06u\t%.1f\t%u\t%u\t%u\r\n",
 			m_rf.treatStatus,
 			m_hand1.temprature,
 			m_hand1.pwmDuty,
@@ -258,7 +258,10 @@ void Debug_TempAll_View()
 			m_io.levelStatus,
 			m_io.day,
 			m_io.hhmmss,
-			m_io.battery
+			m_io.battery,
+			m_err.chillerOcCur,
+			m_err.pelOcCur,
+			m_err.pelLowCur
 			);
 		}
 
@@ -396,8 +399,7 @@ void PreCooling_ON()
 {
 	m_rf.preCooltime = HAL_GetTick();
 	m_rf.treatStatus = STATUS_PRECOOLING;
-//	m_rf.preStatus = STATUS_PRECOOLING; ÀÓ½Ã
-	m_rf.preStatus = STATUS_TRET;
+	m_rf.preStatus = STATUS_PRECOOLING;
 
 	PELTIER_PWR_ON();
 	Tx_LCD_Msg(CMD_LCD_STATUS, STATUS_PRECOOLING);
@@ -606,7 +608,7 @@ void Check_Cart_Req_Config()
 			Debug_Printf("CartAll Chk Complite",1);
 			m_eep.catridgeChk = 0;
 		}
-		//¿Âµµ ¿ÀÇÁ¼ÂÀº 0ÀÏ¼öµµÀÖ¾î¼­ ±¸ºÐÀÌ ¾ÈµÇ¼­ ¿©±â¼­ ¸øº¸³¿
+		//ï¿½Âµï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 0ï¿½Ï¼ï¿½ï¿½ï¿½ï¿½Ö¾î¼­ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ÈµÇ¼ï¿½ ï¿½ï¿½ï¿½â¼­ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 
 		txOver++;
@@ -622,7 +624,16 @@ void Check_Cart_Req_Config()
 
 }
 
-
+void VerSion_Cartridge_Printf()
+{
+	uint8_t yy,mm,td;
+	uint16_t num;
+	yy = m_eep.catridgeIdHead/100;
+	mm = m_eep.catridgeIdHead%100;
+	td = m_eep.catridgeIdTeal/10000;
+	num = m_eep.catridgeIdTeal%10000;
+	Debug_printf_str("Cartridge No : %02u%c-%c-%04u\r\n",yy, ('A'+mm), ('A'+td), num);
+}
 
 uint8_t dRed = 255;
 uint8_t dGreen = 70;
@@ -644,7 +655,7 @@ void Debug_Rx_Parssing(uint8_t add, int data)
 				HAL_Delay(50);
 			}
 
-			wattidx = (data-1)*11+data
+			wattidx = (data-1)*11+data;
 		break;
 
 		case CMD_TEST_PULSE:
@@ -782,8 +793,8 @@ void Debug_Rx_Parssing(uint8_t add, int data)
 			TX_RF_Max_Ontime_Set();
 			HAL_Delay(500);
 
-			m_rf.rfFBtestCnt = 0;
-			memset(m_rf.rfFBtestBuff, 0, sizeof(m_rf.rfFBtestBuff));
+			m_rf.FBtestCnt = 0;
+			memset(m_rf.FBtestBuff, 0, sizeof(m_rf.FBtestBuff));
 			RF_eg_Exp_On(2000);
 			HAL_Delay(500);
 			timeS = HAL_GetTick();
@@ -796,7 +807,7 @@ void Debug_Rx_Parssing(uint8_t add, int data)
 				Debug_printf_str("<%d> : ",i);
 				for(int j =0 ;j < 5;j++)
 				{
-					Debug_printf_str("%u /", m_rf.rfFBtestBuff[j][i]);
+					Debug_printf_str("%u /", m_rf.FBtestBuff[j][i]);
 				}
 				Debug_printf_str("\r\n");
 			}
@@ -884,7 +895,11 @@ void Debug_Rx_Parssing(uint8_t add, int data)
 		break;
 
 		case CMD_DEBUG_NO_VIEW:
+
+
 			m_debug.statusView = data;
+			VerSion_Cartridge_Printf();
+
 
 			Debug_printf_str(">>\tStatus\t");
 			Debug_printf_str("tTemp\t");
@@ -898,7 +913,11 @@ void Debug_Rx_Parssing(uint8_t add, int data)
 			Debug_printf_str("Lv\t");
 			Debug_printf_str("day\t");
 			Debug_printf_str("time\t");
-			Debug_printf_str("batt\r\n");
+			Debug_printf_str("batt\t");
+			Debug_printf_str("cOc\t");
+			Debug_printf_str("pOc\t");
+			Debug_printf_str("pLow\r\n");
+
 
 		break;
 
@@ -1094,7 +1113,7 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 	{
 		if((add != CMD_LCD_STATUS) && (add != CMD_DEVICE_STATUS) && (add != CMD_REAL_TD_TEMP))
 		{
-			//if(m_rf.preStatus == STATUS_TRET)
+			if(m_rf.preStatus == STATUS_TRET)
 			m_rf.stbyTimeStamp = HAL_GetTick();
 			Ready_OFF(EVENT_1);
 		}
@@ -1426,6 +1445,7 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 			Body_Led_Ctrl(BODY_LED_STANDBY);
 			Tx_Hand1_Msg(CMD_SYS_CHK, 1);
 			LCD_Init();
+			VerSion_Cartridge_Printf();
 		break;
 
 		case CMD_LCD_STATUS:
@@ -1454,7 +1474,7 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 			else if(data == STATUS_STNBY)
 			{
 				Ready_OFF(EVENT_2);
-				//if(m_rf.preStatus == STATUS_TRET)
+				if(m_rf.preStatus == STATUS_TRET)
 				m_rf.stbyTimeStamp = HAL_GetTick();
 			}
 
@@ -1830,6 +1850,7 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 
 		case CMD_DEBUG_NO_VIEW:
 			m_debug.statusView = data;
+			VerSion_Cartridge_Printf();
 
 			Debug_printf_str(">>\tStatus\t");
 			Debug_printf_str("tTemp\t");
@@ -1843,7 +1864,10 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 			Debug_printf_str("Lv\t");
 			Debug_printf_str("day\t");
 			Debug_printf_str("time\t");
-			Debug_printf_str("batt\r\n");
+			Debug_printf_str("batt\t");
+			Debug_printf_str("cOc\t");
+			Debug_printf_str("pOc\t");
+			Debug_printf_str("pLow\r\n");
 		break;
 
 		case CMD_EEPSAVE:
@@ -2437,113 +2461,113 @@ void Uart_Simple_Rx_Passing(UART_T* uart, uint8_t rxData)
 
 static void UART1_RxRestart(void)
 {
-    // 1) ¼ö½Å Áß´Ü/»óÅÂ ÃÊ±âÈ­
+    // 1) ï¿½ï¿½ï¿½ï¿½ ï¿½ß´ï¿½/ï¿½ï¿½ï¿½ï¿½ ï¿½Ê±ï¿½È­
     (void)HAL_UART_AbortReceive_IT(&huart1);
 
-    // 2) ¿¡·¯ ÇÃ·¡±× Á¤¸® (ORE/FE/NE/PE µî)
+    // 2) ï¿½ï¿½ï¿½ï¿½ ï¿½Ã·ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ (ORE/FE/NE/PE ï¿½ï¿½)
     __HAL_UART_CLEAR_OREFLAG(&huart1);
     __HAL_UART_CLEAR_FEFLAG(&huart1);
     __HAL_UART_CLEAR_NEFLAG(&huart1);
     __HAL_UART_CLEAR_PEFLAG(&huart1);
 
-    // 3) IDLE µî ¶óÀÎ »óÅÂµµ Á¤¸®(¼±ÅÃ)
+    // 3) IDLE ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Âµï¿½ ï¿½ï¿½ï¿½ï¿½(ï¿½ï¿½ï¿½ï¿½)
     __HAL_UART_CLEAR_IDLEFLAG(&huart1);
 
-    // 4) RX ÀÎÅÍ·´Æ® Àç°¡µ¿
+    // 4) RX ï¿½ï¿½ï¿½Í·ï¿½Æ® ï¿½ç°¡ï¿½ï¿½
     __HAL_UART_ENABLE_IT(&huart1, UART_IT_RXNE);
     __HAL_UART_ENABLE_IT(&huart1, UART_IT_ERR);
 
-    // 5) ¼ö½Å Àç½ÃÀÛ
+    // 5) ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿?
     (void)HAL_UART_Receive_IT(&huart1, Rx_data1, 1);
 }
 
 static void UART2_RxRestart(void)
 {
-    // 1) ¼ö½Å Áß´Ü/»óÅÂ ÃÊ±âÈ­
+    // 1) ï¿½ï¿½ï¿½ï¿½ ï¿½ß´ï¿½/ï¿½ï¿½ï¿½ï¿½ ï¿½Ê±ï¿½È­
     (void)HAL_UART_AbortReceive_IT(&huart2);
 
-    // 2) ¿¡·¯ ÇÃ·¡±× Á¤¸® (ORE/FE/NE/PE µî)
+    // 2) ï¿½ï¿½ï¿½ï¿½ ï¿½Ã·ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ (ORE/FE/NE/PE ï¿½ï¿½)
     __HAL_UART_CLEAR_OREFLAG(&huart2);
     __HAL_UART_CLEAR_FEFLAG(&huart2);
     __HAL_UART_CLEAR_NEFLAG(&huart2);
     __HAL_UART_CLEAR_PEFLAG(&huart2);
 
-    // 3) IDLE µî ¶óÀÎ »óÅÂµµ Á¤¸®(¼±ÅÃ)
+    // 3) IDLE ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Âµï¿½ ï¿½ï¿½ï¿½ï¿½(ï¿½ï¿½ï¿½ï¿½)
     __HAL_UART_CLEAR_IDLEFLAG(&huart2);
 
-    // 4) RX ÀÎÅÍ·´Æ® Àç°¡µ¿
+    // 4) RX ï¿½ï¿½ï¿½Í·ï¿½Æ® ï¿½ç°¡ï¿½ï¿½
     __HAL_UART_ENABLE_IT(&huart2, UART_IT_RXNE);
     __HAL_UART_ENABLE_IT(&huart2, UART_IT_ERR);
 
-    // 5) ¼ö½Å Àç½ÃÀÛ
+    // 5) ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿?
     (void)HAL_UART_Receive_IT(&huart2, Rx_data2, 1);
 }
 
 static void UART3_RxRestart(void)
 {
-    // 1) ¼ö½Å Áß´Ü/»óÅÂ ÃÊ±âÈ­
+    // 1) ï¿½ï¿½ï¿½ï¿½ ï¿½ß´ï¿½/ï¿½ï¿½ï¿½ï¿½ ï¿½Ê±ï¿½È­
     (void)HAL_UART_AbortReceive_IT(&huart3);
 
-    // 2) ¿¡·¯ ÇÃ·¡±× Á¤¸® (ORE/FE/NE/PE µî)
+    // 2) ï¿½ï¿½ï¿½ï¿½ ï¿½Ã·ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ (ORE/FE/NE/PE ï¿½ï¿½)
     __HAL_UART_CLEAR_OREFLAG(&huart3);
     __HAL_UART_CLEAR_FEFLAG(&huart3);
     __HAL_UART_CLEAR_NEFLAG(&huart3);
     __HAL_UART_CLEAR_PEFLAG(&huart3);
 
-    // 3) IDLE µî ¶óÀÎ »óÅÂµµ Á¤¸®(¼±ÅÃ)
+    // 3) IDLE ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Âµï¿½ ï¿½ï¿½ï¿½ï¿½(ï¿½ï¿½ï¿½ï¿½)
     __HAL_UART_CLEAR_IDLEFLAG(&huart3);
 
-    // 4) RX ÀÎÅÍ·´Æ® Àç°¡µ¿
+    // 4) RX ï¿½ï¿½ï¿½Í·ï¿½Æ® ï¿½ç°¡ï¿½ï¿½
     __HAL_UART_ENABLE_IT(&huart3, UART_IT_RXNE);
     __HAL_UART_ENABLE_IT(&huart3, UART_IT_ERR);
 
-    // 5) ¼ö½Å Àç½ÃÀÛ
+    // 5) ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿?
     (void)HAL_UART_Receive_IT(&huart3, Rx_data3, 1);
 }
 
 
 static void UART4_RxRestart(void)
 {
-    // 1) ¼ö½Å Áß´Ü/»óÅÂ ÃÊ±âÈ­
+    // 1) ï¿½ï¿½ï¿½ï¿½ ï¿½ß´ï¿½/ï¿½ï¿½ï¿½ï¿½ ï¿½Ê±ï¿½È­
     (void)HAL_UART_AbortReceive_IT(&huart4);
 
-    // 2) ¿¡·¯ ÇÃ·¡±× Á¤¸® (ORE/FE/NE/PE µî)
+    // 2) ï¿½ï¿½ï¿½ï¿½ ï¿½Ã·ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ (ORE/FE/NE/PE ï¿½ï¿½)
     __HAL_UART_CLEAR_OREFLAG(&huart4);
     __HAL_UART_CLEAR_FEFLAG(&huart4);
     __HAL_UART_CLEAR_NEFLAG(&huart4);
     __HAL_UART_CLEAR_PEFLAG(&huart4);
 
-    // 3) IDLE µî ¶óÀÎ »óÅÂµµ Á¤¸®(¼±ÅÃ)
+    // 3) IDLE ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Âµï¿½ ï¿½ï¿½ï¿½ï¿½(ï¿½ï¿½ï¿½ï¿½)
     __HAL_UART_CLEAR_IDLEFLAG(&huart4);
 
-    // 4) RX ÀÎÅÍ·´Æ® Àç°¡µ¿
+    // 4) RX ï¿½ï¿½ï¿½Í·ï¿½Æ® ï¿½ç°¡ï¿½ï¿½
     __HAL_UART_ENABLE_IT(&huart4, UART_IT_RXNE);
     __HAL_UART_ENABLE_IT(&huart4, UART_IT_ERR);
 
-    // 5) ¼ö½Å Àç½ÃÀÛ
+    // 5) ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿?
     (void)HAL_UART_Receive_IT(&huart4, Rx_data4, 1);
 }
 
 
 static void UART5_RxRestart(void)
 {
-    // 1) ¼ö½Å Áß´Ü/»óÅÂ ÃÊ±âÈ­
+    // 1) ï¿½ï¿½ï¿½ï¿½ ï¿½ß´ï¿½/ï¿½ï¿½ï¿½ï¿½ ï¿½Ê±ï¿½È­
     (void)HAL_UART_AbortReceive_IT(&huart5);
 
-    // 2) ¿¡·¯ ÇÃ·¡±× Á¤¸® (ORE/FE/NE/PE µî)
+    // 2) ï¿½ï¿½ï¿½ï¿½ ï¿½Ã·ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ (ORE/FE/NE/PE ï¿½ï¿½)
     __HAL_UART_CLEAR_OREFLAG(&huart5);
     __HAL_UART_CLEAR_FEFLAG(&huart5);
     __HAL_UART_CLEAR_NEFLAG(&huart5);
     __HAL_UART_CLEAR_PEFLAG(&huart5);
 
-    // 3) IDLE µî ¶óÀÎ »óÅÂµµ Á¤¸®(¼±ÅÃ)
+    // 3) IDLE ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Âµï¿½ ï¿½ï¿½ï¿½ï¿½(ï¿½ï¿½ï¿½ï¿½)
     __HAL_UART_CLEAR_IDLEFLAG(&huart5);
 
-    // 4) RX ÀÎÅÍ·´Æ® Àç°¡µ¿
+    // 4) RX ï¿½ï¿½ï¿½Í·ï¿½Æ® ï¿½ç°¡ï¿½ï¿½
     __HAL_UART_ENABLE_IT(&huart5, UART_IT_RXNE);
     __HAL_UART_ENABLE_IT(&huart5, UART_IT_ERR);
 
-    // 5) ¼ö½Å Àç½ÃÀÛ
+    // 5) ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿?
     (void)HAL_UART_Receive_IT(&huart5, Rx_data5, 1);
 }
 
