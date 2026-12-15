@@ -3158,7 +3158,7 @@ void RF_Rx_Parssing(uint8_t rxID)
 	uint8_t rxCallBackCmd;
 	uint8_t rxBuffPassing[30];
 	uint8_t rxLen = 0;
-
+	uint8_t crc = 0;
 
 	if(rxID == RF_RX_CALLBACK)
 	{
@@ -3173,7 +3173,7 @@ void RF_Rx_Parssing(uint8_t rxID)
 		}
 		if(m_rf.lastTimeStamp == 0)
 		{
-			Debug_Printf("[RF_CALL BACK ERR]",1);
+			Debug_Printf("C_Gen",1);
 			return;
 		}
 	}
@@ -3185,10 +3185,10 @@ void RF_Rx_Parssing(uint8_t rxID)
 
 	rxCallBackCmd = rxBuffPassing[RF_INDEX_CMD];
 	if(
-	(rxCallBackCmd != GEN_STATUS_CHECK_R)
-	&&(rxCallBackCmd != GEN_RF_VOLTAGE_REQ_R)
-	&& (rxCallBackCmd != GEN_RF_FILLTER_VOLTAGE_REQ_R)
-	&& (rxCallBackCmd != GEN_RF_FILLTER_CURRNT_REQ_R))
+	/*(rxCallBackCmd != GEN_STATUS_CHECK_R) &&*/
+	(rxCallBackCmd != GEN_RF_VOLTAGE_REQ_R) &&
+	(rxCallBackCmd != GEN_RF_FILLTER_VOLTAGE_REQ_R) &&
+	(rxCallBackCmd != GEN_RF_FILLTER_CURRNT_REQ_R))
 	{
 		Debug_Rx_RF_Printf(rxBuffPassing, m_rf.rxCnt);
 	}
@@ -3197,19 +3197,22 @@ void RF_Rx_Parssing(uint8_t rxID)
 	switch (rxCallBackCmd)
 	{
 		case GEN_STATUS_CHECK_R:
+			for(int i =0 ;i < 9;i++) crc ^= rxBuffPassing[i];
+
 			if((rxBuffPassing[RF_INDEX_STX]==STX) &&
 			  (rxBuffPassing[RF_INDEX_LEN]==11) &&
 			  (rxBuffPassing[10]==ETX) &&
-			  (rxLen== 11))
+			  (rxLen== 11) &&
+			  (rxBuffPassing[9]==crc))
 			{
 				m_err.rfTimeout = 0;
 				m_err.rfComuErr = 0;
 				m_err.rfStatus= rxBuffPassing[RF_INDEX_ERR_STATUS];
 				m_err.rfStatusTemp = rxBuffPassing[RF_INDEX_TEMP];
 				m_err.rfStatusErrNo = rxBuffPassing[RF_INDEX_ERR_NO];
-//				Debug_Printf("Good_GEN_STATUS_CHECK_R",1);
+				Debug_Printf("G_Gen",1);
 			}
-			else Debug_Printf("Data_Fiall_GEN_STATUS_CHECK_R",1);
+			else Debug_Printf("F_Gen",1);
 
 		break;
 
