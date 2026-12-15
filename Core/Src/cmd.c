@@ -624,7 +624,7 @@ void Check_Cart_Req_Config()
 
 }
 
-void VerSion_Cartridge_Printf()
+void Cartridge_SerialNo_Printf()
 {
 	uint8_t yy,mm,td;
 	uint16_t num;
@@ -898,7 +898,7 @@ void Debug_Rx_Parssing(uint8_t add, int data)
 
 
 			m_debug.statusView = data;
-			VerSion_Cartridge_Printf();
+			Cartridge_SerialNo_Printf();
 
 
 			Debug_printf_str(">>\tStatus\t");
@@ -1445,7 +1445,7 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 			Body_Led_Ctrl(BODY_LED_STANDBY);
 			Tx_Hand1_Msg(CMD_SYS_CHK, 1);
 			LCD_Init();
-			VerSion_Cartridge_Printf();
+			Cartridge_SerialNo_Printf();
 		break;
 
 		case CMD_LCD_STATUS:
@@ -1850,7 +1850,7 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 
 		case CMD_DEBUG_NO_VIEW:
 			m_debug.statusView = data;
-			VerSion_Cartridge_Printf();
+			Cartridge_SerialNo_Printf();
 
 			Debug_printf_str(">>\tStatus\t");
 			Debug_printf_str("tTemp\t");

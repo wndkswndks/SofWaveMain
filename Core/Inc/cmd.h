@@ -439,7 +439,7 @@ void Debug_printf_str(const char *format, ...);
 void SD_Read_All_Binary(const char* filename);
 uint8_t BoardB_Firmware_Update(void);
 void Peltier_Ctrl_Stop();
-void VerSion_Cartridge_Printf();
+void Cartridge_SerialNo_Printf();
 
 
 /*  			extern start  			*/
