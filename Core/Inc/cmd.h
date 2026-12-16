@@ -431,10 +431,9 @@ void Debug_Printf_Value(char* str, int data, uint8_t cr);
 
 void Ready_ON();
 void Ready_OFF(uint8_t event);
-void Debug_Event(uint8_t event);
 void SD_Init(void);
 void SD_Write_Record(char* dirName, uint32_t yymmdd, uint16_t hhmm, const uint8_t* data, uint16_t len);
-void Debug_printf_str(const char *format, ...);
+void Debug_View(const char *format, ...);
 void SD_Read_All_Binary(const char* filename);
 uint8_t BoardB_Firmware_Update(void);
 void Peltier_Ctrl_Stop();

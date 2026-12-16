@@ -1390,7 +1390,7 @@ void Tx_RF_Version_Check()
 	}
 
 	m_rf.txBuff[RF_INDEX_DATA+2] = ETX;
-	Debug_printf_str("[TX_RF] Version Check\r\n");
+	Debug_View("[TX_RF] Version Check\r\n");
 	Tx_RF_Msg(m_rf.txBuff, len);
 	memset(m_rf.txBuff, 0, 30);
 
@@ -1638,7 +1638,7 @@ void Tx_RF_Watt_ALL_Module_Force(uint16_t da)
 		m_rf.txBuff[RF_INDEX_DATA+16] ^= m_rf.txBuff[i];
 	}
 	m_rf.txBuff[RF_INDEX_DATA+17] = ETX;
-	Debug_printf_str("Common Watt : %u\r\n",da);
+	Debug_View("Common Watt : %u\r\n",da);
 	Tx_RF_Msg(m_rf.txBuff, len);
 	memset(m_rf.txBuff, 0, 30);
 	ddTimeEnd1(); //wndksdebug
@@ -1896,14 +1896,14 @@ void Exp_Total_Log()
 
 	Debug_Printf(">>================================",1 );
 	Debug_Printf_Value("Watt",m_rf.watt,1);
-	Debug_printf_str("Sec");
+	Debug_View("Sec");
 
 	if(m_rf.trigCnt>=2)
 	{
 		for(int i =0 ;i < m_rf.trigCnt-1;i++)
 		{
 			timeGap = m_rf.trigTemeStamp[i+1] -m_rf.trigTemeStamp[i];
-			Debug_printf_str("%d /", timeGap);
+			Debug_View("%d /", timeGap);
 
 
 		}
@@ -2097,12 +2097,12 @@ void FB_Idel_Chk()
 	}
 	for(int i =0 ;i < 2;i++)
 	{
-		Debug_printf_str("<%d> : ",i);
+		Debug_View("<%d> : ",i);
 		for(int j =0 ;j < 5;j++)
 		{
-			Debug_printf_str("%u /", m_rf.FBtestBuff[j][i]);
+			Debug_View("%u /", m_rf.FBtestBuff[j][i]);
 		}
-		Debug_printf_str("\r\n");
+		Debug_View("\r\n");
 	}
 
 	for(int i =0 ;i < 5;i++)
@@ -2122,7 +2122,7 @@ void FB_Idel_Chk()
 	m_rf.FBbuff[idx][0] = (sum1/cnt1);
 	m_rf.FBbuff[idx][1] = (sum2/cnt2);
 
-	Debug_printf_str(">>[%u] [%u]\r\n", m_rf.FBbuff[idx][0], m_rf.FBbuff[idx][1]);
+	Debug_View(">>[%u] [%u]\r\n", m_rf.FBbuff[idx][0], m_rf.FBbuff[idx][1]);
 
 }
 void LCD_Goto_Tret()
@@ -2654,7 +2654,7 @@ void AutoCal_Frq()
 	m_eep.rfFrqBuff[m_rf.trandu+1] = maxFrq;
 	if(m_eep.saveFlag)Tx_Hand1_Msg(add, maxFrq);
 	Tx_LCD_Msg(add, maxFrq);
-	Debug_printf_str("ACal [%d]maxFrq = %d, maxWatt = %d\r\n", m_rf.trandu, maxFrq, maxWatt);
+	Debug_View("ACal [%d]maxFrq = %d, maxWatt = %d\r\n", m_rf.trandu, maxFrq, maxWatt);
   }
 
   if(pass ||(m_rf.frqQ > AUTO_FRQ_MAX))
@@ -2667,7 +2667,7 @@ void AutoCal_Frq()
 	  else
 	  {
 		m_rf.autoCalFrqFlag[m_rf.trandu] = 0;
-		Debug_printf_str("ACal [%d] Fail\r\n", m_rf.trandu);
+		Debug_View("ACal [%d] Fail\r\n", m_rf.trandu);
 	  }
 
   	  Tx_RF_Watt_Zero_ALL_Module();
@@ -2773,7 +2773,7 @@ void FeedBack_Idel_Find()
 	m_rf.FBavg2 = 0;
 
 	wattFBf = (float)wattFB/100;
-	Debug_printf_str("wattFB = %.2f\r\n", wattFBf);
+	Debug_View("wattFB = %.2f\r\n", wattFBf);
 	RF_Watt_Fix_Calculate(wattFB);
 	Tx_RF_Watt_ALL_Module();
 	RF_eg_Exp_On(1000);
@@ -2795,7 +2795,7 @@ void FeedBack_Idel_Find()
 		wattFB = 28;
 		for(int i =0 ;i < 50;i++)
 		{
-			Debug_printf_str("%u, %u\r\n", m_rf.FBbuff[i][0], m_rf.FBbuff[i][1]);
+			Debug_View("%u, %u\r\n", m_rf.FBbuff[i][0], m_rf.FBbuff[i][1]);
 		}
 	}
 
@@ -3261,7 +3261,7 @@ void RF_Rx_Parssing()
 			m_io.infoRfFw += (rxBuffPassing[RF_INDEX_VER_MAJOR]*10000);
 			m_io.infoRfFw += (rxBuffPassing[RF_INDEX_VER_MINOR]*100);
 			m_io.infoRfFw += (rxBuffPassing[RF_INDEX_VER_PATCH]);
-			Debug_printf_str("Rf Fw Version : %u\r\n",m_io.infoRfFw);
+			Debug_View("Rf Fw Version : %u\r\n",m_io.infoRfFw);
 		break;
 
 		case GEN_FREQ_SET_R:

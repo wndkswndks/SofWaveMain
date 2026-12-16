@@ -489,7 +489,7 @@ void IO_Init()
 
 	if(IS_AC_INPUT_STATE()) m_io.powerSpecs = POWER_AC_KOREA;
 	else m_io.powerSpecs = POWER_AC_OTHER;
-	Debug_printf_str("m_io.powerSpecs : %u\r\n", m_io.powerSpecs);
+	Debug_View("m_io.powerSpecs : %u\r\n", m_io.powerSpecs);
 
 	HP1_PELT_ON();
 	PELTIER_PWR_OFF();
@@ -546,7 +546,7 @@ void RTC_Init(void)
 	m_io.hhmmss = m_io.hour*10000 + m_io.min*100 + m_io.sec;
 	m_io.hhmm = m_io.hour*100 + m_io.min;
 
-	Debug_printf_str("day: %06u, time: %06u\r\n",m_io.day, m_io.hhmmss);
+	Debug_View("day: %06u, time: %06u\r\n",m_io.day, m_io.hhmmss);
 }
 
 void RTC_Config(void)

@@ -59,7 +59,7 @@ void Uart_Clear_Rx_Ring(UART_T* uart, uint8_t idx)
 }
 
 
-void Debug_printf_str(const char *format, ...)
+void Debug_View(const char *format, ...)
 {
 	char buffer[128]; // ��ȯ�� ���ڿ��� ���� �ӽ� ���� (ũ���?�ý��ۿ� �°� ����)
 	va_list args; // ���� ���� �����?������ ����
@@ -96,11 +96,6 @@ void Debug_Printf_Value(char* str, int data, uint8_t cr)
 	printf("%d",data);
 	if(cr)printf("\r\n");
 #endif
-
-}
-void Debug_Event(uint8_t event)
-{
-	Debug_Printf_Value("EVENT", event, 1);
 
 }
 
@@ -338,7 +333,7 @@ void Ready_OFF(uint8_t event)
 	m_rf.readyFlag = READY_OFF;
 	Body_Led_Ctrl(BODY_LED_STANDBY);
 	Debug_Printf("READY_OFF",1);
-	Debug_Event(event);
+	Debug_Printf_Value("EVENT", event, 1);
 
 }
 
@@ -352,7 +347,7 @@ uint8_t Ready_Enter_Chk()
 
 	if(m_err.errSkip)
 	{
-		Debug_printf_str("Ready ERROR Skip\r\n");
+		Debug_View("Ready ERROR Skip\r\n");
 		return 1;
 	}
 	for(int i =0 ;i < 50;i++)
@@ -366,7 +361,7 @@ uint8_t Ready_Enter_Chk()
 
 		if(m_err.errDataBuff[i])
 		{
-			Debug_printf_str("Ready Err errCode [%u]\r\n", i);
+			Debug_View("Ready Err errCode [%u]\r\n", i);
 			Tx_LCD_Msg(CMD_ERR, m_err.errDataBuff[i]);
 			HAL_Delay(1000);
 			bool4 = 0;
@@ -381,9 +376,9 @@ uint8_t Ready_Enter_Chk()
 		return 1;
 	}
 
-	if(!bool1) Debug_printf_str("Ready Err catridgeDetect\r\n");
-	if(!bool2) Debug_printf_str("Ready Err HP1_Insert\r\n");
-	if(!bool3) Debug_printf_str("Ready Err catridgeStatus\r\n");
+	if(!bool1) Debug_View("Ready Err catridgeDetect\r\n");
+	if(!bool2) Debug_View("Ready Err HP1_Insert\r\n");
+	if(!bool3) Debug_View("Ready Err catridgeStatus\r\n");
 
 	return 0;
 }
@@ -626,7 +621,7 @@ void Cartridge_SerialNo_Printf()
 	mm = m_eep.catridgeIdHead%100;
 	td = m_eep.catridgeIdTeal/10000;
 	num = m_eep.catridgeIdTeal%10000;
-	Debug_printf_str("Cartridge No : %02u%c-%c-%04u\r\n",yy, ('A'+mm), ('A'+td), num);
+	Debug_View("Cartridge No : %02u%c-%c-%04u\r\n",yy, ('A'+mm), ('A'+td), num);
 }
 
 uint8_t dRed = 255;
@@ -798,14 +793,14 @@ void Debug_Rx_Parssing(uint8_t add, int data)
 			}
 			for(int i =0 ;i < 2;i++)
 			{
-				Debug_printf_str("<%d> : ",i);
+				Debug_View("<%d> : ",i);
 				for(int j =0 ;j < 5;j++)
 				{
-					Debug_printf_str("%u /", m_rf.FBtestBuff[j][i]);
+					Debug_View("%u /", m_rf.FBtestBuff[j][i]);
 				}
-				Debug_printf_str("\r\n");
+				Debug_View("\r\n");
 			}
-			Debug_printf_str("T:%u\r\n",(HAL_GetTick()-timeS));
+			Debug_View("T:%u\r\n",(HAL_GetTick()-timeS));
 
 		break;
 
@@ -843,12 +838,12 @@ void Debug_Rx_Parssing(uint8_t add, int data)
 			if (data)
 			{
 				m_err.errSkip = 1;
-				Debug_printf_str("ERROR Skip");
+				Debug_View("ERROR Skip");
 			}
 			else
 			{
 				m_err.errSkip = 0;
-				Debug_printf_str("ERROR Check");
+				Debug_View("ERROR Check");
 			}
 
 		break;
@@ -895,22 +890,22 @@ void Debug_Rx_Parssing(uint8_t add, int data)
 			Cartridge_SerialNo_Printf();
 
 
-			Debug_printf_str(">>\tStatus\t");
-			Debug_printf_str("tTemp\t");
-			Debug_printf_str("Duty\t");
-			Debug_printf_str("flow\t");
-			Debug_printf_str("Chill\t");
-			Debug_printf_str("Pump\t");
-			Debug_printf_str("Ptr\t");
-			Debug_printf_str("cTemp\t");
-			Debug_printf_str("Sol\t");
-			Debug_printf_str("Lv\t");
-			Debug_printf_str("day\t");
-			Debug_printf_str("time\t");
-			Debug_printf_str("batt\t");
-			Debug_printf_str("cOc\t");
-			Debug_printf_str("pOc\t");
-			Debug_printf_str("pLow\r\n");
+			Debug_View(">>\tStatus\t");
+			Debug_View("tTemp\t");
+			Debug_View("Duty\t");
+			Debug_View("flow\t");
+			Debug_View("Chill\t");
+			Debug_View("Pump\t");
+			Debug_View("Ptr\t");
+			Debug_View("cTemp\t");
+			Debug_View("Sol\t");
+			Debug_View("Lv\t");
+			Debug_View("day\t");
+			Debug_View("time\t");
+			Debug_View("batt\t");
+			Debug_View("cOc\t");
+			Debug_View("pOc\t");
+			Debug_View("pLow\r\n");
 
 
 		break;
@@ -1690,12 +1685,12 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 			if (data)
 			{
 				m_err.errSkip = 1;
-				Debug_printf_str("ERROR Skip");
+				Debug_View("ERROR Skip");
 			}
 			else
 			{
 				m_err.errSkip = 0;
-				Debug_printf_str("ERROR Check");
+				Debug_View("ERROR Check");
 			}
 
 		break;
@@ -1846,22 +1841,22 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 			m_debug.statusView = data;
 			Cartridge_SerialNo_Printf();
 
-			Debug_printf_str(">>\tStatus\t");
-			Debug_printf_str("tTemp\t");
-			Debug_printf_str("Duty\t");
-			Debug_printf_str("flow\t");
-			Debug_printf_str("Chill\t");
-			Debug_printf_str("Pump\t");
-			Debug_printf_str("Ptr\t");
-			Debug_printf_str("cTemp\t");
-			Debug_printf_str("Sol\t");
-			Debug_printf_str("Lv\t");
-			Debug_printf_str("day\t");
-			Debug_printf_str("time\t");
-			Debug_printf_str("batt\t");
-			Debug_printf_str("cOc\t");
-			Debug_printf_str("pOc\t");
-			Debug_printf_str("pLow\r\n");
+			Debug_View(">>\tStatus\t");
+			Debug_View("tTemp\t");
+			Debug_View("Duty\t");
+			Debug_View("flow\t");
+			Debug_View("Chill\t");
+			Debug_View("Pump\t");
+			Debug_View("Ptr\t");
+			Debug_View("cTemp\t");
+			Debug_View("Sol\t");
+			Debug_View("Lv\t");
+			Debug_View("day\t");
+			Debug_View("time\t");
+			Debug_View("batt\t");
+			Debug_View("cOc\t");
+			Debug_View("pOc\t");
+			Debug_View("pLow\r\n");
 		break;
 
 		case CMD_EEPSAVE:
@@ -2012,9 +2007,9 @@ void Hand_Rx_Parssing(uint8_t add, int data)
 						{
 							for(int i =0 ;i < 8;i++)
 							{
-								Debug_printf_str("%d\t",m_hand1.tempBuff[i]);
+								Debug_View("%d\t",m_hand1.tempBuff[i]);
 							}
-							Debug_printf_str("\r\n");
+							Debug_View("\r\n");
 						}
 					}
 				}
