@@ -428,7 +428,7 @@ void Rx_RF_Get(uint8_t getData);
 void Rf_Init();
 
 
-void RF_Rx_Parssing(uint8_t rxID);
+void RF_Rx_Parssing();
 
 void HP1_Tx_Msg(uint8_t add, uint16_t data);
 void Hand_Init();

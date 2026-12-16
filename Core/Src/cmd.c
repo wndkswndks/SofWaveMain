@@ -2239,12 +2239,6 @@ void UartRx2DataProcess()
 
 void UartRx4DataProcess()
 {
-#if 0
-	if(m_rf.lastTimeStamp && HAL_GetTick() - m_rf.lastTimeStamp>10)
-	{
-		RF_Rx_Parssing(RF_RX_COMMON);
-	}
-#endif
 	if(m_rf.rxErrCnt)
 	{
 		Debug_Printf("E_Gen",1);
@@ -2256,7 +2250,7 @@ void UartRx4DataProcess()
 	{
 		m_rf.rxStart = 0;
 		m_rf.rxEnd = 0;
-		RF_Rx_Parssing(RF_RX_COMMON);
+		RF_Rx_Parssing();
 	}
 
 

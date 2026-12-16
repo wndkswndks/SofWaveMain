@@ -3218,34 +3218,12 @@ void RF_FeedBack_Cal_Idle(uint8_t* buff)
 	m_rf.FBtestCnt %= 5;
 }
 
-void RF_Rx_Parssing(uint8_t rxID)
+void RF_Rx_Parssing()
 {
-	uint32_t timeStamp;
 	uint8_t rxCallBackCmd;
 	uint8_t rxBuffPassing[30];
 	uint8_t rxLen = 0;
 
-#if 0
-	if(rxID == RF_RX_CALLBACK)
-	{
-		m_rf.lastTimeStamp = 0;
-		timeStamp = HAL_GetTick();
-		while (HAL_GetTick() -timeStamp< 100 )
-		{
-			if(m_rf.lastTimeStamp)
-			{
-				if(HAL_GetTick() - m_rf.lastTimeStamp>10)break;
-			}
-		}
-		if(m_rf.lastTimeStamp == 0)
-		{
-			Debug_Printf("[RF_CALL BACK ERR]",1);
-			return;
-		}
-	}
-
-	m_rf.lastTimeStamp = 0;
-#endif
 	if(RF_Buff_Chk()) return;
 
 	memcpy(rxBuffPassing, m_rf.cpyRxBuff, m_rf.cpyRxCnt);
