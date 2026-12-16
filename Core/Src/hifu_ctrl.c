@@ -1818,6 +1818,7 @@ void Rx_RF_Get(uint8_t getData) // HAL_UART_RxCpltCallback ȣ��
 		m_rf.cpyRxCnt = m_rf.rxCnt;
 		memset(m_rf.rxBuff, 0, sizeof(m_rf.rxBuff));
 		m_rf.rxCnt = 0;
+		m_rf.lastTimeStamp = 0;
 	}
 
 	//m_rf.lastTimeStamp = HAL_GetTick();
@@ -3221,7 +3222,7 @@ void RF_FeedBack_Cal_Idle(uint8_t* buff)
 void RF_Rx_Parssing()
 {
 	uint8_t rxCallBackCmd;
-	uint8_t rxBuffPassing[30];
+	uint8_t rxBuffPassing[50];
 	uint8_t rxLen = 0;
 
 	if(RF_Buff_Chk()) return;

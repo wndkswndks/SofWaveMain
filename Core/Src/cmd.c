@@ -296,7 +296,7 @@ void Tx_RF_Msg(uint8_t* buff, uint8_t len)
 	Debug_Tx_RF_Printf(buff, len);
 	HAL_UART_Transmit(&huart4,buff, len,100);
 	m_rf.lastRfGenTxTime = HAL_GetTick();
-//	RF_Rx_Parssing(RF_RX_CALLBACK);
+	m_rf.lastTimeStamp = HAL_GetTick();
 
 }
 
@@ -2245,7 +2245,16 @@ void UartRx4DataProcess()
 		Debug_Rx_RF_Printf(m_rf.rxErrBuff, m_rf.rxErrCnt);
 		m_rf.rxErrCnt = 0;
 	}
-
+	if(m_rf.lastTimeStamp && (HAL_GetTick() - m_rf.lastTimeStamp>= 2000))
+	{
+		Debug_Printf("C_Gen",1);
+		Debug_Rx_RF_Printf(m_rf.rxBuff, m_rf.rxCnt);
+		m_rf.rxStart = 0;
+		m_rf.rxEnd = 0;
+		memset(m_rf.rxBuff, 0, sizeof(m_rf.rxBuff));
+		m_rf.rxCnt = 0;
+		m_rf.lastTimeStamp = 0;
+	}
 	if(m_rf.rxStart && m_rf.rxEnd)
 	{
 		m_rf.rxStart = 0;
@@ -2341,9 +2350,14 @@ void Uart_Tx_Polling_Status()
 		}
 	}
 }
+uint32_t ott1, ott2, ott3, ott4;
 
 void UartRxDataProcess()
 {
+
+ott2 = HAL_GetTick() - ott1;
+ott1 = HAL_GetTick();
+
 //	if(m_rf.pluseOn) return;
 	UartRx1DataProcess();
 	UartRx2DataProcess();//hp
