@@ -286,7 +286,13 @@ typedef struct
 	char cmd;
 	uint8_t txBuff[30];
 	uint8_t rxBuff[50];
+	uint8_t cpyRxBuff[50];
+	uint8_t rxErrBuff[50];
 	uint8_t rxCnt;
+	uint8_t cpyRxCnt;
+	uint8_t rxErrCnt;
+	uint8_t rxStart;
+	uint8_t rxEnd;
 
 	uint32_t lastTimeStamp;
 
@@ -447,6 +453,7 @@ void RF_PWM_Force_Force_Stop();
 void Rf_TD_BHB004_Table_260212();
 void Pulse_Trig_TimeSave();
 void Tx_RF_Watt_ALL_Module_Force(uint16_t da);
+uint8_t RF_Buff_Chk();
 
 
 /*  			function end  			*/

@@ -1230,7 +1230,7 @@ void Rf_Init()
 	for(int i =0 ;i < 7;i++)
 	{
 		m_eep.rfWattBuff[11*(i+1)] = 321 ;//1.1w not Use
-		Tx_Hand1_Msg(CMD_TRANDU1_WATT005+(11*i), 321); //�ӽ�
+		Tx_Hand1_Msg(CMD_TRANDU1_WATT005+(11*i), 321); //�ӽ�
 	}
 
 
@@ -1366,7 +1366,6 @@ void Tx_RF_GenStatus_Check()
 	}
 
 	m_rf.txBuff[RF_INDEX_DATA+2] = ETX;
-	Debug_Tx_GenStatus_Check_Printf();
 	Tx_RF_Msg(m_rf.txBuff, len);
 	memset(m_rf.txBuff, 0, 30);
 
@@ -1775,13 +1774,80 @@ void Tx_RF_Watt_Zero_ALL_Module( )
 }
 
 
-void Rx_RF_Get(uint8_t getData)
+void Rx_RF_Get(uint8_t getData) // HAL_UART_RxCpltCallback ȣ��
 {
+	if(getData == STX)
+	{
+		if(m_rf.rxStart)
+		{
+			memcpy(m_rf.rxErrBuff, m_rf.rxBuff, m_rf.rxCnt);
+			m_rf.rxErrCnt = m_rf.rxCnt;
+		}
+		m_rf.rxCnt = 0;
+		m_rf.rxStart = 1;
+		memset(m_rf.rxBuff, 0, sizeof(m_rf.rxBuff));
+	}
+	else if(getData == ETX)
+	{
+		if((m_rf.rxCnt>=5) && m_rf.rxStart)// ������ rx�����ʹ� �ּ� 5����Ʈ �̻��� ����
+		{
+			m_rf.rxEnd = 1;
+		}
+		else
+		{
+			m_rf.rxBuff[m_rf.rxCnt] = getData;
+    		m_rf.rxCnt++;
+			memcpy(m_rf.rxErrBuff, m_rf.rxBuff, m_rf.rxCnt);
+			m_rf.rxErrCnt = m_rf.rxCnt;
+			m_rf.rxCnt = 0;
+			m_rf.rxStart = 0;
+			m_rf.rxEnd = 0;
+			memset(m_rf.rxBuff, 0, sizeof(m_rf.rxBuff));
+			return;
+		}
+	}
+
 	m_rf.rxBuff[m_rf.rxCnt] = getData;
 	m_rf.rxCnt++;
-	m_rf.rxCnt %= 50;
+	m_rf.rxCnt %= 50;// �ִ� rx���̴� 30�� ���������� 50�س���
+	m_rf.liveChkCnt++;
 
-	m_rf.lastTimeStamp = HAL_GetTick();
+	if(m_rf.rxStart && m_rf.rxEnd)
+	{
+		memcpy(m_rf.cpyRxBuff, m_rf.rxBuff, sizeof(m_rf.cpyRxBuff));
+		m_rf.cpyRxCnt = m_rf.rxCnt;
+		memset(m_rf.rxBuff, 0, sizeof(m_rf.rxBuff));
+		m_rf.rxCnt = 0;
+	}
+
+	//m_rf.lastTimeStamp = HAL_GetTick();
+}
+
+uint8_t RF_Buff_Chk() //mainȣ��
+{
+	uint8_t crc = 0;
+	uint8_t len = m_rf.cpyRxCnt;
+	for(int i =0 ;i < (len -2);i++) crc ^= m_rf.cpyRxBuff[i];
+
+	if((m_rf.cpyRxBuff[RF_INDEX_STX] == STX) &&
+	  (m_rf.cpyRxBuff[RF_INDEX_LEN] == len) &&
+	  (m_rf.cpyRxBuff[RF_INDEX_ADDR] == 'b') &&
+	  (m_rf.cpyRxBuff[len-2] == crc) &&
+	  (m_rf.cpyRxBuff[len-1] == ETX)
+	)
+	{
+		//	m_rf.cpyRxBuff m_rf.cpyRxCnt �Ľ�
+		//�Ľ��� ������
+		return 0;
+	}
+	else
+	{
+		Debug_Printf("Rf_DataErr",1);
+		Debug_Rx_RF_Printf(m_rf.cpyRxBuff, m_rf.cpyRxCnt);
+		return 1;
+	}
+
+
 }
 
 
@@ -3159,7 +3225,7 @@ void RF_Rx_Parssing(uint8_t rxID)
 	uint8_t rxBuffPassing[30];
 	uint8_t rxLen = 0;
 
-
+#if 0
 	if(rxID == RF_RX_CALLBACK)
 	{
 		m_rf.lastTimeStamp = 0;
@@ -3179,42 +3245,39 @@ void RF_Rx_Parssing(uint8_t rxID)
 	}
 
 	m_rf.lastTimeStamp = 0;
+#endif
+	if(RF_Buff_Chk()) return;
 
-	memcpy(rxBuffPassing, m_rf.rxBuff, 30);
-	memset(m_rf.rxBuff, 0, 30);
+	memcpy(rxBuffPassing, m_rf.cpyRxBuff, m_rf.cpyRxCnt);
+	memset(m_rf.cpyRxBuff, 0, sizeof(m_rf.cpyRxBuff));
+	rxLen = m_rf.cpyRxCnt;
+	m_rf.cpyRxCnt = 0;
+
 
 	rxCallBackCmd = rxBuffPassing[RF_INDEX_CMD];
 	if(
-	(rxCallBackCmd != GEN_STATUS_CHECK_R)
-	&&(rxCallBackCmd != GEN_RF_VOLTAGE_REQ_R)
-	&& (rxCallBackCmd != GEN_RF_FILLTER_VOLTAGE_REQ_R)
-	&& (rxCallBackCmd != GEN_RF_FILLTER_CURRNT_REQ_R))
+	/*(rxCallBackCmd != GEN_STATUS_CHECK_R) &&*/
+	(rxCallBackCmd != GEN_RF_VOLTAGE_REQ_R) &&
+	(rxCallBackCmd != GEN_RF_FILLTER_VOLTAGE_REQ_R) &&
+	(rxCallBackCmd != GEN_RF_FILLTER_CURRNT_REQ_R)
+	)
 	{
-		Debug_Rx_RF_Printf(rxBuffPassing, m_rf.rxCnt);
+		Debug_Rx_RF_Printf(rxBuffPassing, rxLen);
 	}
-	rxLen = m_rf.rxCnt;
-	m_rf.rxCnt = 0;
 	switch (rxCallBackCmd)
 	{
 		case GEN_STATUS_CHECK_R:
-			if((rxBuffPassing[RF_INDEX_STX]==STX) &&
-			  (rxBuffPassing[RF_INDEX_LEN]==11) &&
-			  (rxBuffPassing[10]==ETX) &&
-			  (rxLen== 11))
-			{
-				m_err.rfTimeout = 0;
-				m_err.rfComuErr = 0;
-				m_err.rfStatus= rxBuffPassing[RF_INDEX_ERR_STATUS];
-				m_err.rfStatusTemp = rxBuffPassing[RF_INDEX_TEMP];
-				m_err.rfStatusErrNo = rxBuffPassing[RF_INDEX_ERR_NO];
-//				Debug_Printf("Good_GEN_STATUS_CHECK_R",1);
-			}
-			else Debug_Printf("Data_Fiall_GEN_STATUS_CHECK_R",1);
+			m_err.rfTimeout = 0;
+			m_err.rfComuErr = 0;
+			m_err.rfStatus= rxBuffPassing[RF_INDEX_ERR_STATUS];
+			m_err.rfStatusTemp = rxBuffPassing[RF_INDEX_TEMP];
+			m_err.rfStatusErrNo = rxBuffPassing[RF_INDEX_ERR_NO];
+			Debug_Printf("G_Gen",1);
 
 		break;
 
 		case GEN_GET_VERSION_R:
-			m_rf.liveChkCnt++;
+
 			m_io.infoRfFw = 0;
 			m_io.infoRfFw += (rxBuffPassing[RF_INDEX_VER_MAJOR]*10000);
 			m_io.infoRfFw += (rxBuffPassing[RF_INDEX_VER_MINOR]*100);

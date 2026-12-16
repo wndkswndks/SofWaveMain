@@ -405,7 +405,6 @@ void Debug_HAND_Printf(uint8_t rxtx, uint8_t cmd, int data);
 void Debug_Tx_RF_All_Watt_Printf();
 void Debug_Tx_RF_All_Frq_Printf();
 void Debug_Tx_RF_MaxOntime_Printf();
-void Debug_Tx_GenStatus_Check_Printf();
 
 void Tx_Hand1_Msg(uint8_t add, int data);
 void Tx_LCD_Msg(uint8_t add, int data);

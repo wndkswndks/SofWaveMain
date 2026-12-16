@@ -140,7 +140,7 @@ void Debug_Rx_RF_Printf(uint8_t* buff, uint8_t cnt)
 void Debug_Tx_RF_Printf(uint8_t* buff,uint8_t len)
 {
 #if 1
-	printf("Rf Tx :");
+	printf("[TX_RF] ");
 	for(int i =0 ;i < len;i++)
 	{
 		printf("%02X ",buff[i]);
@@ -219,14 +219,7 @@ void Debug_Tx_RF_MaxOntime_Printf()
 	printf(">MaxOntime = %u\r\n", MAX_ONTIME);
 #endif
 }
-void Debug_Tx_GenStatus_Check_Printf()
-{
-#if 0
-	if(m_debug.statusView) return;
-	printf("[TX_RF] ");
-	printf("GenStatus_Check\r\n");
-#endif
-}
+
 void Debug_Tx_FeedBack_Check_Printf()
 {
 #if 1
@@ -300,10 +293,10 @@ void Tx_Hand1_Msg(uint8_t add, int data)
 void Tx_RF_Msg(uint8_t* buff, uint8_t len)
 {
 	while(HAL_GetTick() -m_rf.lastRfGenTxTime<50);
+	Debug_Tx_RF_Printf(buff, len);
 	HAL_UART_Transmit(&huart4,buff, len,100);
-	//Debug_Tx_RF_Printf(buff, len);
 	m_rf.lastRfGenTxTime = HAL_GetTick();
-	RF_Rx_Parssing(RF_RX_CALLBACK);
+//	RF_Rx_Parssing(RF_RX_CALLBACK);
 
 }
 
@@ -459,10 +452,11 @@ void CMD_Is_All_Live(uint8_t who)
 			for(int i =0 ;i < 10;i++)
 			{
 				Tx_RF_Version_Check();
+				HAL_Delay(100);
 				if(m_rf.liveChkCnt)break;
-				else HAL_Delay(200);
+				else HAL_Delay(100);
 			}
-			if(m_rf.liveChkCnt >= 1)
+			if(m_rf.liveChkCnt)
 			{
 				m_rf.liveOk = 1;
 				Tx_LCD_Msg(CMD_DO_ALL_LIVE, LIVE_RF);
@@ -2245,10 +2239,29 @@ void UartRx2DataProcess()
 
 void UartRx4DataProcess()
 {
+#if 0
 	if(m_rf.lastTimeStamp && HAL_GetTick() - m_rf.lastTimeStamp>10)
 	{
 		RF_Rx_Parssing(RF_RX_COMMON);
 	}
+#endif
+	if(m_rf.rxErrCnt)
+	{
+		Debug_Printf("E_Gen",1);
+		Debug_Rx_RF_Printf(m_rf.rxErrBuff, m_rf.rxErrCnt);
+		m_rf.rxErrCnt = 0;
+	}
+
+	if(m_rf.rxStart && m_rf.rxEnd)
+	{
+		m_rf.rxStart = 0;
+		m_rf.rxEnd = 0;
+		RF_Rx_Parssing(RF_RX_COMMON);
+	}
+
+
+
+
 }
 void UartRx5DataProcess()
 {
