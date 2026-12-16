@@ -1230,7 +1230,7 @@ void Rf_Init()
 	for(int i =0 ;i < 7;i++)
 	{
 		m_eep.rfWattBuff[11*(i+1)] = 321 ;//1.1w not Use
-		Tx_Hand1_Msg(CMD_TRANDU1_WATT005+(11*i), 321); //임시
+		Tx_Hand1_Msg(CMD_TRANDU1_WATT005+(11*i), 321); //占쌈쏙옙
 	}
 
 
@@ -1775,15 +1775,74 @@ void Tx_RF_Watt_Zero_ALL_Module( )
 }
 
 
-void Rx_RF_Get(uint8_t getData)
+void Rx_RF_Get(uint8_t getData) // HAL_UART_RxCpltCallback 호출
 {
+	if(getData == STX)
+	{
+		if(m_rf.rxStart)
+		{
+			memcpy(m_rf.rxErrBuff, m_rf.rxBuff, m_rf.rxCnt);
+			m_rf.rxErrCnt = m_rf.rxCnt;
+		}
+		m_rf.rxCnt = 0;
+		m_rf.rxStart = 1;
+		memset(m_rf.rxBuff, 0, sizeof(m_rf.rxBuff));
+	}
+	else if(getData == ETX)
+	{
+		if((m_rf.rxCnt>=5) && m_rf.rxStart)// 무조건 rx데이터는 최소 5바이트 이상은 들어옴
+		{
+			m_rf.rxEnd = 1;
+		}
+		else
+		{
+			m_rf.rxBuff[m_rf.rxCnt] = getData;
+    		m_rf.rxCnt++;
+			memcpy(m_rf.rxErrBuff, m_rf.rxBuff, m_rf.rxCnt);
+			m_rf.rxErrCnt = m_rf.rxCnt;
+			m_rf.rxCnt = 0;
+			m_rf.rxStart = 0;
+			m_rf.rxEnd = 0;
+			memset(m_rf.rxBuff, 0, sizeof(m_rf.rxBuff));
+			return;
+		}
+	}
+
 	m_rf.rxBuff[m_rf.rxCnt] = getData;
 	m_rf.rxCnt++;
-	m_rf.rxCnt %= 50;
+	m_rf.rxCnt %= 50;// 최대 rx길이는 30임 안전빵으로 50해놓음
 
-	m_rf.lastTimeStamp = HAL_GetTick();
+	if(m_rf.rxStart && m_rf.rxEnd)
+	{
+		memcpy(m_rf.cpyRxBuff, m_rf.rxBuff, sizeof(m_rf.cpyRxBuff));
+		m_rf.cpyRxCnt = m_rf.rxCnt;
+		memset(m_rf.rxBuff, 0, sizeof(m_rf.rxBuff));
+		m_rf.rxCnt = 0;
+	}
+
+	//m_rf.lastTimeStamp = HAL_GetTick();
 }
 
+void RF_Buff_Chk() //main호출
+{
+
+	if(m_rf.rxStart && m_rf.rxEnd)
+	{
+		m_rf.rxStart = 0;
+		m_rf.rxEnd = 0;
+		//	m_rf.cpyRxBuff m_rf.cpyRxCnt 파싱
+
+		//파싱후 값리셋
+		memset(m_rf.cpyRxBuff, 0, sizeof(m_rf.cpyRxBuff));
+		m_rf.cpyRxCnt = 0;
+	}
+	if(m_rf.rxErrCnt)
+	{
+		HAL_UART_Transmit(&huart1,m_rf.rxErrBuff, m_rf.rxErrCnt,100);
+		m_rf.rxErrCnt = 0;
+	}
+
+}
 
 void RF_Pwm_On()
 {
