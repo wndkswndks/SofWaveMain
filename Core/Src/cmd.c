@@ -1057,7 +1057,7 @@ void Debug_Rx_Parssing(uint8_t add, int data)
 		break;
 
 		case CMD_SDCARD_READ:
-			SD_Read_All_Binary("ERROR_LOG/error_log.txt");
+			SD_Read_All_Binary("ERR_LOG/error_log.txt");
 		break;
 
 		case CMD_GET_ALL_CART:
@@ -1174,37 +1174,40 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 			Tx_LCD_Msg(CMD_POST_COOLING, m_rf.postCooling);
 		break;
 
-		case CMD_INTERVAL:
-			if(m_rf.PulseOption == 1)
+		case CMD_PRE_COOLING:
+
+			if(data == BUTTON_UP&& m_rf.preCooling<MAX_PRE_COOLING)
+				m_rf.preCooling += 5;
+			else if(data == BUTTON_DN&& m_rf.preCooling>MIN_PRE_COOLING)
+				m_rf.preCooling -= 5;
+			Tx_LCD_Msg(CMD_PRE_COOLING, m_rf.preCooling);
+		break;
+
+
+		case CMD_INTERVAL_AUTO:
+
+			if(data == BUTTON_UP) //0, 0.5, 1.0, 2.0, 3.0
 			{
-				m_rf.interval = 0;
-			}
-			else
-			{
-				if(data == BUTTON_UP) //0, 0.5, 1.0, 2.0, 3.0
+				switch (m_rf.intervalAuto)
 				{
-					switch (m_rf.interval)
-					{
-						case 0:	  m_rf.interval = 5;	break;
-						case 5:	  m_rf.interval = 10;	break;
-						case 10:  m_rf.interval = 20;	break;
-						case 20:  m_rf.interval = 30;	break;
-						case 30:  m_rf.interval = 5;	break;
-					}
+					case 0:	  m_rf.intervalAuto = 5;	break;
+					case 5:	  m_rf.intervalAuto = 10;	break;
+					case 10:  m_rf.intervalAuto = 20;	break;
+					case 20:  m_rf.intervalAuto = 0;	break;
 				}
-				else if(data == BUTTON_DN&& m_rf.interval > MIN_INTERVAL) //0, 0.5, 1.0, 2.0, 3.0
+			}
+			else if(data == BUTTON_DN&& m_rf.intervalAuto > MIN_INTERVAL) //0, 0.5, 1.0, 2.0, 3.0
+			{
+				switch (m_rf.intervalAuto)
 				{
-					switch (m_rf.interval)
-					{
-						case 5:	  m_rf.interval = 30;	break;
-						case 10:  m_rf.interval = 5;	break;
-						case 20:  m_rf.interval = 10;	break;
-						case 30:  m_rf.interval = 20;	break;
-					}
+					case 0:   m_rf.intervalAuto = 20;	break;
+					case 5:	  m_rf.intervalAuto = 0;	break;
+					case 10:  m_rf.intervalAuto = 5;	break;
+					case 20:  m_rf.intervalAuto = 10;	break;
 				}
 			}
 
-			Tx_LCD_Msg(CMD_INTERVAL, m_rf.interval);
+			Tx_LCD_Msg(CMD_INTERVAL_AUTO, m_rf.intervalAuto);
 		break;
 
 		case CMD_CURRENT_SHOT:
@@ -1220,6 +1223,14 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 			{
 				m_rf.totaEnergy = 0;
 				Tx_LCD_Msg(CMD_TOTAL_JOULE, m_rf.totaEnergy);
+			}
+		break;
+
+		case CMD_TOTAL_JOULE_TD:
+			if(data==0)
+			{
+				m_rf.totaEnergyTd = 0;
+				Tx_LCD_Msg(CMD_TOTAL_JOULE_TD, m_rf.totaEnergyTd);
 			}
 		break;
 
@@ -1594,13 +1605,11 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 			if(m_rf.PulseOption == 1)
 			{
 				m_rf.interval = 0;
-				Tx_LCD_Msg(CMD_INTERVAL, m_rf.interval);
 
 			}
-			else if(m_rf.PulseOption == 2)
+			else
 			{
 				m_rf.interval = 5;
-				Tx_LCD_Msg(CMD_INTERVAL, m_rf.interval);
 			}
 
 

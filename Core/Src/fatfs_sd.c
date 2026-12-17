@@ -654,12 +654,20 @@ uint8_t SD_CheckFreeSpace(void)
 uint8_t sdExist;
 void SD_Init(void)
 {
+  sdExist = 0;
   if(SD_Error_Chk(f_mount(&fs, "", 0), "f_mount"))return;
   if(SD_CheckFreeSpace())return;
 
     /* 5ï¿½ï¿½ ï¿½ï¿½É¾ï¿?ï¿½ï¿½ï¿½Í¸ï¿½, ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ (ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ FR_EXIST, ï¿½ï¿½ï¿½ï¿½) */
 
-    f_mkdir("ERROR_LOG");
+	// ERROR_LOG Æú´õ »ý¼º (ÀÌ¹Ì ÀÖÀ¸¸é FR_EXIST ¡æ Á¤»ó)
+	FRESULT r = f_mkdir("ERR_LOG");
+	if (r != FR_OK && r != FR_EXIST)
+	{
+	  SD_Error_Chk(r, "f_mkdir");
+	  return;
+	}
+
 
   printf("SD_Init Done\r\n");
   sdExist = 1;
@@ -791,7 +799,7 @@ typedef struct {
   // ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½(lenï¿½ï¿½ï¿½ï¿½Æ®)ï¿½ï¿½ ï¿½Ì¾ï¿½ï¿½ï¿½
 } RecordHeader;
 
-void SD_Write_Record(char* dirName, uint32_t yymmdd, uint16_t hhmm, const uint8_t* data, uint16_t len)
+void SD_Write_Record(char* fileName, uint32_t yymmdd, uint16_t hhmm, const uint8_t* data, uint16_t len)
 {
   char filename[24];
   char header[20];
@@ -801,7 +809,7 @@ void SD_Write_Record(char* dirName, uint32_t yymmdd, uint16_t hhmm, const uint8_
   uint32_t YYMMDDhhmm = yymmdd*10000UL + hhmm;
 
 
-  sprintf(filename, "%s/error_log.txt", dirName);  // "TNOH/260621.txt"
+  sprintf(filename, "ERR_LOG/%s", fileName);  // "TNOH/260621.txt"
 
   // ½Ã°£À» ÅØ½ºÆ®·Î º¯È¯ (¿¹: "0900,0008,")
   sprintf(header, "%06lu/%04u,", yymmdd, hhmm);
@@ -1962,6 +1970,7 @@ uint8_t BoardB_Update_From_SD(void)
         printf("Progress : %lu / %lu bytes\r\n",
                totalWritten,
                fileSize);
+        Board_Down_Ing_Buzz();
     }
 
 
@@ -2038,6 +2047,7 @@ uint8_t BoardB_Firmware_Update(void)
 {
     uint8_t tx = 0x7F;
     uint8_t rx = 0;
+	uint8_t result;
 
 
     printf("\r\n");
@@ -2089,8 +2099,10 @@ uint8_t BoardB_Firmware_Update(void)
     // =========================================
     // 4. ½ÇÁ¦ SD ¡æ Bº¸µå Update
     // =========================================
+	result = BoardB_Update_From_SD();
+	SD_Init();
 
-    if (BoardB_Update_From_SD() == 0)
+    if (result == 0)
     {
         printf("BOARD B UPDATE FAILED\r\n");
         goto UPDATE_FAIL;

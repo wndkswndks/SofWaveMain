@@ -89,8 +89,8 @@ uint8_t Check_ERROR(uint8_t nomal, uint8_t cmd, uint8_t delay)
 				if(m_err.txEn)Tx_LCD_Msg(CMD_ERR, cmd);
 				Debug_Printf_Value("[ERR Event] ",cmd,1);
 
-				sprintf(str,"[ERR_EVENT_%02u]\r\n",cmd);
-				SD_Error_Save(m_io.day,m_io.hhmm, str);
+				SD_Error_NUM_Save(m_io.day,m_io.hhmm, cmd);
+				SD_Error_Status_Save(m_io.day, m_io.hhmm);
 			}
 		}
 		clrCntBuff[cmd] = 0;
@@ -451,14 +451,45 @@ void Error_Check_RF()
 
 }
 extern uint8_t sdExist;
-void SD_Error_Save(uint32_t YYMMDD, uint32_t hhmm, uint8_t* logData)
+void SD_Error_NUM_Save(uint32_t YYMMDD, uint32_t hhmm, uint8_t cmd)
 {
-	uint8_t timeStr[11] ={0,};
+	uint8_t logData[20];
 	if(!sdExist)return;
 
-	if (logData == NULL) return;
+	sprintf(logData,"[ERR_EVENT_%02u]\r\n",cmd);
 	int len = strlen((char*)logData);
-	SD_Write_Record("ERROR_LOG",YYMMDD, hhmm, logData, len);
+	SD_Write_Record("error_log.txt",YYMMDD, hhmm, logData, len);
+}
+void SD_Error_Status_Save(uint32_t YYMMDD, uint32_t hhmm)
+{
+	static uint8_t logData[200];
+	if(!sdExist)return;
+
+	int len = snprintf(logData, sizeof(logData), ">> Status:%u, tTemp:%d, Duty:%u, flow:%.1f, Chill:%u, Pump:%u, Ptr:%u, cTemp:%.1f, Sol:%u, Lv:%u, batt:%.1f, cOc:%u, pOc:%u, pLow:%u, rfS:%u, rfT:%u, rfN%u\r\n",
+	m_rf.treatStatus,
+	m_hand1.temprature,
+	m_hand1.pwmDuty,
+	m_io.flowSensorFrq,
+	m_io.ChillerPwrEn,//f
+	m_io.waterPumpPwrEn,
+	m_io.ptrPwrOn,
+	m_io.chillerTemp,//f
+	m_io.sol1On,
+	m_io.levelStatus,
+	m_io.battery,
+	m_err.chillerOcCur,
+	m_err.pelOcCur,
+	m_err.pelLowCur,
+	m_err.rfStatus,
+	m_err.rfStatusTemp,
+	m_err.rfStatusErrNo
+	);
+
+	if (len < 0) return;
+	if (len >= sizeof(logData)) len = sizeof(logData) - 1;   // 잘렸으면 있는 만큼만
+
+	SD_Write_Record("status_log.txt",YYMMDD, hhmm, logData, len);
+
 }
 
 uint32_t tt1,tt2;
@@ -472,7 +503,7 @@ void SD_Test()
 
 		timeStamp = HAL_GetTick();
 		tt1 = timeStamp;
-		SD_Error_Save(m_io.day,m_io.hhmm,"test");
+		SD_Error_NUM_Save(m_io.day,m_io.hhmm,"test");
 		printf("%08lu\r\n",timeStamp);
 		tt2= HAL_GetTick() -tt1;
 	}

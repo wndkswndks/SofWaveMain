@@ -102,6 +102,7 @@ typedef enum
 	PWM_H_LEVEL = 0,
 	PWM_L_LEVEL = 1,
 	PWM_POST_LEVEL = 2,
+	PWM_PRE_LEVEL = 3,
 
 
 	RF_FRQ_CH0 = 0,
@@ -235,8 +236,10 @@ typedef enum
 	MIN_ENERGY = 20,
 	MAX_PULSE_DURATION = 70,
 	MIN_PULSE_DURATION = 40,
-	MAX_POST_COOLING = 30,
+	MAX_POST_COOLING = 10,
 	MIN_POST_COOLING = 0,
+	MAX_PRE_COOLING = 10,
+	MIN_PRE_COOLING = 0,
 	MAX_INTERVAL = 30,
 	MIN_INTERVAL = 0,
 	MAX_WATT_IDX = 11,
@@ -308,9 +311,12 @@ typedef struct
 	uint8_t energy;
 	uint32_t pulseDuration;
 	uint32_t postCooling;
+	uint32_t preCooling;
 	uint32_t interval;
+	uint32_t intervalAuto;
 	uint32_t currentShot;
 	uint32_t totaEnergy;
+	uint32_t totaEnergyTd;
 	uint8_t egExpOn;
 	uint8_t egExpFb;
 	uint8_t watt;

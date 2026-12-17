@@ -213,7 +213,7 @@ void Error_Check_RF();
 void Error_Buff_Main_Tx();
 void Error_Buff_HP_Tx();
 void Error_Buff_Rf_Tx();
-void SD_Error_Save(uint32_t YYMMDD, uint32_t hhmm, uint8_t* logData);
+void SD_Error_NUM_Save(uint32_t YYMMDD, uint32_t hhmm, uint8_t cmd);
 
 
 /*  			function end  			*/

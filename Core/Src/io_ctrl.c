@@ -707,6 +707,18 @@ void BoardB_Fw_Buzz(uint8_t status)
 	}
 
 }
+
+void Board_Down_Ing_Buzz()
+{
+	static uint32_t timeStamp;
+
+	if(HAL_GetTick()-timeStamp >= 1000)
+	{
+
+		Buzzer_ON();
+		timeStamp = HAL_GetTick();
+	}
+}
 void IO_Config()
 {
 

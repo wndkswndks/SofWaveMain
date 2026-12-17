@@ -126,7 +126,7 @@ void Rf_Init()
 {
 //	HP1_Pwr_ON();
 	m_rf.pluseOn = 0;
-	m_rf.pluseLevel = PWM_H_LEVEL;
+	m_rf.pluseLevel = PWM_PRE_LEVEL;
 	RF_Pulse_Signal_GPIO_Port_L();
 	HAL_Delay(1500);
 	RF_Pwr_ON();
@@ -154,19 +154,24 @@ void LCD_Init()
 	m_rf.energy = 30;
 	m_rf.pulseDuration = 50;
 	m_rf.postCooling = 5;
+	m_rf.preCooling = 5;
 	m_rf.PulseOption = 2;
-	m_rf.interval = 10;
+	m_rf.interval = 5;
 	m_rf.currentShot = 0;
 	m_rf.totaEnergy = 0;
+	m_rf.totaEnergyTd = 0;
+	m_rf.intervalAuto = 5;
 
 	Tx_LCD_Msg(CMD_ENERGY, m_rf.energy);
 	Tx_LCD_Msg(CMD_PULSE_DURATION, m_rf.pulseDuration);
 	Tx_LCD_Msg(CMD_POST_COOLING, m_rf.postCooling);
+	Tx_LCD_Msg(CMD_PRE_COOLING, m_rf.preCooling);
 	Tx_LCD_Msg(CMD_TEST_PULSE, m_rf.PulseOption);
-	Tx_LCD_Msg(CMD_INTERVAL, m_rf.interval);
+	Tx_LCD_Msg(CMD_INTERVAL_AUTO, m_rf.intervalAuto);
 
 	Tx_LCD_Msg(CMD_CURRENT_SHOT, m_rf.currentShot);
 	Tx_LCD_Msg(CMD_TOTAL_JOULE, m_rf.totaEnergy);
+	Tx_LCD_Msg(CMD_TOTAL_JOULE_TD, m_rf.totaEnergyTd);
 	Tx_LCD_Msg(CMD_HAND_FOOT, m_rf.switchHandFoot);
 	Tx_LCD_Msg(CMD_REMIND_SHOT, m_eep.remainingShotNum);
 	Tx_LCD_Msg(CMD_LCD_STATUS, STATUS_STNBY);
@@ -763,7 +768,7 @@ void RF_Pwm_On()
 	m_rf.pluseTimeStamp = HAL_GetTick();
 	m_rf.fbTimeStamp = m_rf.pluseTimeStamp;
 	Pulse_Trig_TimeSave();
-	m_rf.pluseLevel = PWM_H_LEVEL;
+	m_rf.pluseLevel = PWM_PRE_LEVEL;
 	RF_Pulse_Signal_GPIO_Port_H();
 
 }
@@ -826,6 +831,7 @@ void Exp_Total_Log()
 #endif
 
 	Debug_Printf_Value("TotEng",m_rf.totaEnergy,1);
+	Debug_Printf_Value("TotEngTd",m_rf.totaEnergyTd,1);
 
 	Debug_Printf(">>================================",1 );
 
@@ -838,6 +844,16 @@ void RF_Pwm_Conter_Common(uint8_t pulseNum)
 	{
 		switch (m_rf.pluseLevel)
 		{
+			case PWM_PRE_LEVEL:
+				RF_Pulse_Signal_GPIO_Port_L();
+				if(HAL_GetTick() - m_rf.pluseTimeStamp >= (m_rf.preCooling *TIME_100MS))
+				{
+					Pulse_Trig_TimeSave();
+					m_rf.pluseTimeStamp = HAL_GetTick();
+					m_rf.pluseLevel = PWM_H_LEVEL;
+				}
+			break;
+
 			case PWM_H_LEVEL:
 				RF_Pulse_Signal_GPIO_Port_H();
 				if(HAL_GetTick() - m_rf.pluseTimeStamp >= ((float)m_rf.pulseDuration/pulseNum *TIME_100MS))
@@ -896,7 +912,7 @@ void RF_PWM_Force_Stop()
 	{
 		m_rf.pluseOn = 0;
 		Pulse_Trig_TimeSave();
-		m_rf.pluseLevel = PWM_H_LEVEL;
+		m_rf.pluseLevel = PWM_PRE_LEVEL;
 		m_rf.readyFlag = READY_OFF;
 		m_rf.expEndFlag = 0;
 		m_rf.expStep = STEP0;
@@ -914,7 +930,7 @@ void RF_PWM_Force_Force_Stop()
 	m_rf.preStatus = STATUS_STNBY;
 	RF_Pulse_Signal_GPIO_Port_L();
 	Pulse_Trig_TimeSave();
-	m_rf.pluseLevel = PWM_H_LEVEL;
+	m_rf.pluseLevel = PWM_PRE_LEVEL;
 	m_rf.readyFlag = READY_OFF;
 	m_rf.expEndFlag = 0;
 	m_rf.expStep = STEP0;
@@ -1044,7 +1060,8 @@ void LCD_Goto_Tret()
 			Ready_ON();
 
 			Tx_LCD_Msg(CMD_LCD_STATUS, STATUS_TRET);
-			totalTime = m_rf.pulseDuration*TIME_100MS + m_rf.postCooling*TIME_100MS + m_rf.interval*TIME_100MS;
+			totalTime = m_rf.pulseDuration*TIME_100MS + (m_rf.postCooling*TIME_100MS)
+			+ (m_rf.preCooling*TIME_100MS)+ m_rf.interval*TIME_100MS;
 			Tx_Hand1_Msg(CMD_PULSE_DURATION, totalTime);
 			Tx_Hand1_Msg(CMD_LCD_STATUS, STATUS_TRET);
 			Body_Led_Ctrl(BODY_LED_READY);
@@ -2191,7 +2208,7 @@ void RF_Rx_Parssing()
 				break;
 
 				case FB_MODE_NOMAL:
-					//RF_FeedBack_Cal(rxBuffPassing);
+					RF_FeedBack_Cal(rxBuffPassing);
 				break;
 
 				case FB_MODE_ENGI:
@@ -2251,15 +2268,11 @@ void FeedBack_UnDetectChk()
 {
 	static uint32_t timeStamp;
 
-//	if(m_rf.pluseLevel == PWM_H_LEVEL)
+	if(HAL_GetTick()-timeStamp >= 50)
 	{
-		if(HAL_GetTick()-timeStamp >= 50)
-		{
-			Tx_RF_FeedBack_Check(FB_MODE_NOMAL);
-//			Tx_RF_FeedBack_Filter_V_Check();
-//			Tx_RF_FeedBack_Filter_Curnt_Check();
-			timeStamp = HAL_GetTick();
-		}
+		Tx_RF_FeedBack_Check(FB_MODE_NOMAL);
+
+		timeStamp = HAL_GetTick();
 	}
 }
 
@@ -2292,6 +2305,7 @@ uint8_t Exp_Shot_Chk()
 	return 0;
 
 }
+
 
 void Exp_Shot_Chk_Stop()
 {
@@ -2331,12 +2345,28 @@ void Exp_Shot_Chk_Stop()
 }
 
 
+void Exp_Init()
+{
+	testExpFlag = 0;
+	m_rf.pulseCnt = 0;
+	m_rf.expEndFlag = 0;
+	m_rf.FBavg1 = 0;
+	m_rf.FBavg2 = 0;
+	m_rf.FBcnt = 0;
+	m_rf.FBLow = 0;
+	m_rf.FBstartFail = 0;
+	m_rf.FBdelCnt = 0;
+	m_rf.FBstart = 0;
+
+}
 
 void Exp_Config()
 {
-	uint16_t totalEenerge;
 	static uint32_t timeStamp;
+	static uint32_t timeStamp2;
 
+
+	static uint8_t intervalAutoRel;
 	if(m_rf.readyFlag != READY_ON)
 	{
 		if(testExpFlag)testExpFlag = 0;
@@ -2344,22 +2374,18 @@ void Exp_Config()
 		return;
 	}
 
+	if(intervalAutoRel)
+	{
+		if(!Exp_Shot_Chk())intervalAutoRel = 0;
+		else return;
+	}
 
 	switch (m_rf.expStep)
 	{
 		case STEP0:
 			if(testExpFlag || Exp_Shot_Chk())
 			{
-				testExpFlag = 0;
-				m_rf.pulseCnt = 0;
-				m_rf.expEndFlag = 0;
-				m_rf.FBavg1 = 0;
-				m_rf.FBavg2 = 0;
-				m_rf.FBcnt = 0;
-				m_rf.FBLow = 0;
-				m_rf.FBstartFail = 0;
-				m_rf.FBdelCnt = 0;
-				m_rf.FBstart = 0;
+				Exp_Init();
 				RF_Pwm_On();
 				m_rf.expStep = STEP1;
 			}
@@ -2370,9 +2396,19 @@ void Exp_Config()
 			 {
 			 	 m_rf.readyStayCnt = 0;
 				 m_rf.shotChkStep = STEP0;
-				 m_rf.totaEnergy = m_rf.totaEnergy + m_rf.energy;
-				 totalEenerge = m_rf.totaEnergy;
-				 Tx_LCD_Msg(CMD_TOTAL_JOULE, totalEenerge);
+				 m_rf.totaEnergy += m_rf.energy;
+				Tx_LCD_Msg(CMD_TOTAL_JOULE, m_rf.totaEnergy);
+
+				if((m_rf.rfAreaMode == IDX_RF_AREA_3) || (m_rf.rfAreaMode == IDX_RF_AREA_3_FIX))
+				{
+					m_rf.totaEnergyTd += (m_rf.energy*3);
+				}
+				else
+				{
+					m_rf.totaEnergyTd += (m_rf.energy*7);
+				}
+				Tx_LCD_Msg(CMD_TOTAL_JOULE_TD, m_rf.totaEnergyTd);
+
 
 				 m_rf.currentShot++;
 				 Tx_LCD_Msg(CMD_CURRENT_SHOT, m_rf.currentShot);
@@ -2397,7 +2433,7 @@ void Exp_Config()
 			RF_Pwm_Conter_Common(m_rf.PulseOption);
 			if(m_rf.expEndFlag) m_rf.expStep = STEP3;
 			Exp_Shot_Chk_Stop();
-			FeedBack_UnDetectChk();
+//			FeedBack_UnDetectChk();
 		break;
 
 		case STEP3:
@@ -2412,25 +2448,40 @@ void Exp_Config()
 				Body_Led_Ctrl(BODY_LED_READY);
 //				HP_Reset(GREEN_COLOR);
 
-				if(Exp_Shot_Chk()) m_rf.expStep = STEP4;
-				m_rf.expStep = STEP0;
-//				else
-//				timeStamp = HAL_GetTick();
+				if(Exp_Shot_Chk())
+				{
+					if(m_rf.intervalAuto ==0)
+					{
+						intervalAutoRel = 1;
+						m_rf.expStep = STEP0;
+					}
+					else
+					{
+						m_rf.expStep = STEP4;
+						timeStamp = HAL_GetTick();
+					}
+
+				}
+				else m_rf.expStep = STEP0;
 			}
 		break;
 
-//		case STEP4:
+		case STEP4:
+			if(HAL_GetTick()-timeStamp2 >= 500)
+			{
+				Debug_View("AutoInterval\r\n");
+				timeStamp2 = HAL_GetTick();
+			}
+			if(HAL_GetTick()-timeStamp >= (m_rf.intervalAuto*TIME_100MS))
+			{
+				m_rf.expStep = STEP0;
+			}
 
-//			if(HAL_GetTick()-timeStamp >= 2000)
-//			{
-//				m_rf.expStep = STEP0;
-//			}
-//			if(!Exp_Shot_Chk())
-//			{
-//				m_rf.expStep = STEP0;
-//			}
-
-//		break;
+			if(!Exp_Shot_Chk())
+			{
+				m_rf.expStep = STEP0;
+			}
+		break;
 
 
 
