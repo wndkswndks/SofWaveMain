@@ -308,10 +308,10 @@ void Error_Check_Main()
 		if(!cliOc)
 		{
 			cliOc = 1;
-			Ready_OFF(EVENT_10);
-			PELTIER_PWR_OFF();
-			Pump_Ciller_Pwr_OFF();
-			SOL1_OFF();
+//			Ready_OFF(EVENT_10);
+//			PELTIER_PWR_OFF();
+//			Pump_Ciller_Pwr_OFF();
+//			SOL1_OFF();
 		}
 	}
 	else
@@ -324,9 +324,9 @@ void Error_Check_Main()
 		if(!pelOc)
 		{
 			pelOc = 1;
-			Ready_OFF(EVENT_10);
-			PELTIER_PWR_OFF();
-			SOL1_OFF();
+//			Ready_OFF(EVENT_10);
+//			PELTIER_PWR_OFF();
+//			SOL1_OFF();
 		}
 	}
 	else
@@ -343,9 +343,9 @@ void Error_Check_Main()
 			if(!pelLc)
 			{
 				pelLc = 1;
-				Ready_OFF(EVENT_10);
-				PELTIER_PWR_OFF();
-				SOL1_OFF();
+//				Ready_OFF(EVENT_10);
+//				PELTIER_PWR_OFF();
+//				SOL1_OFF();
 			}
 		}
 		else

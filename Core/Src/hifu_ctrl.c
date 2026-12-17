@@ -1035,7 +1035,6 @@ void LCD_Goto_Tret()
 	static uint32_t timeStamp;
 	int totalTime;
 
-
 	if(m_rf.pluseOn) return;
 	if(m_rf.treatStatus == STATUS_PRECOOLING)
 	{
@@ -2192,7 +2191,7 @@ void RF_Rx_Parssing()
 				break;
 
 				case FB_MODE_NOMAL:
-					RF_FeedBack_Cal(rxBuffPassing);
+					//RF_FeedBack_Cal(rxBuffPassing);
 				break;
 
 				case FB_MODE_ENGI:
@@ -2336,7 +2335,7 @@ void Exp_Shot_Chk_Stop()
 void Exp_Config()
 {
 	uint16_t totalEenerge;
-
+	static uint32_t timeStamp;
 
 	if(m_rf.readyFlag != READY_ON)
 	{
@@ -2412,9 +2411,28 @@ void Exp_Config()
 				Exp_Total_Log();
 				Body_Led_Ctrl(BODY_LED_READY);
 //				HP_Reset(GREEN_COLOR);
+
+				if(Exp_Shot_Chk()) m_rf.expStep = STEP4;
 				m_rf.expStep = STEP0;
+//				else
+//				timeStamp = HAL_GetTick();
 			}
 		break;
+
+//		case STEP4:
+
+//			if(HAL_GetTick()-timeStamp >= 2000)
+//			{
+//				m_rf.expStep = STEP0;
+//			}
+//			if(!Exp_Shot_Chk())
+//			{
+//				m_rf.expStep = STEP0;
+//			}
+
+//		break;
+
+
 
 	}
 

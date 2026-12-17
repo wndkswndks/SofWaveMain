@@ -713,6 +713,7 @@ void IO_Config()
 	Level_Check();
 	HP_Connect_Config();
  	WDT_LED_Config();
+ 	Currnt_Chk();
 
 	if(m_rf.pluseOn) return;
 	Battery_Read();
@@ -720,7 +721,6 @@ void IO_Config()
 	Chiller_Temperature_Read();
  	Foot_Insert_Chk();
  	PowerSpecs_Chk();
- 	Currnt_Chk();
 
 
  }
