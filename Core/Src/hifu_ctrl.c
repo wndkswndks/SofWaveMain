@@ -2138,7 +2138,7 @@ void RF_Rx_Parssing()
 
 	rxCallBackCmd = rxBuffPassing[RF_INDEX_CMD];
 	if(
-	/*(rxCallBackCmd != GEN_STATUS_CHECK_R) &&*/
+	(rxCallBackCmd != GEN_STATUS_CHECK_R) &&
 	(rxCallBackCmd != GEN_RF_VOLTAGE_REQ_R) &&
 	(rxCallBackCmd != GEN_RF_FILLTER_VOLTAGE_REQ_R) &&
 	(rxCallBackCmd != GEN_RF_FILLTER_CURRNT_REQ_R)
@@ -2154,7 +2154,7 @@ void RF_Rx_Parssing()
 			m_err.rfStatus= rxBuffPassing[RF_INDEX_ERR_STATUS];
 			m_err.rfStatusTemp = rxBuffPassing[RF_INDEX_TEMP];
 			m_err.rfStatusErrNo = rxBuffPassing[RF_INDEX_ERR_NO];
-			Debug_Printf("G_Gen",1);
+//			Debug_Printf("G_Gen",1);
 
 		break;
 

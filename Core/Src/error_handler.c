@@ -246,6 +246,7 @@ m_err.errDataBuff[IDX_CATRIGE_NEW]
 void Error_Check_Main()
 {
 	static uint8_t flowChkFlag1, flowChkFlag2, LvFlag;
+	static uint8_t pelOc, pelLc, cliOc;
 //=============================================
 	if(Check_ERROR((m_io.levelStatus != WATER_LV_EMPTY), IDX_LEVEL_LIMIT, ERR_DEL_3))
 	{
@@ -302,13 +303,57 @@ void Error_Check_Main()
 	Check_Time_ERROR(m_io.hour, m_io.min, m_io.sec, IDX_RTC_ERR);
 #endif
 
-	Check_ERROR((m_err.chillerOcCur==0), IDX_CHILER_OC, ERR_DEL_3);
-	Check_ERROR((m_err.pelOcCur==0), IDX_PELTIER_OC, ERR_DEL_3);
+	if(Check_ERROR((m_err.chillerOcCur==0), IDX_CHILER_OC, ERR_DEL_3))
+	{
+		if(!cliOc)
+		{
+			cliOc = 1;
+			Ready_OFF(EVENT_10);
+			PELTIER_PWR_OFF();
+			Pump_Ciller_Pwr_OFF();
+			SOL1_OFF();
+		}
+	}
+	else
+	{
+		cliOc = 0;
+	}
+
+	if(Check_ERROR((m_err.pelOcCur==0), IDX_PELTIER_OC, ERR_DEL_3))
+	{
+		if(!pelOc)
+		{
+			pelOc = 1;
+			Ready_OFF(EVENT_10);
+			PELTIER_PWR_OFF();
+			SOL1_OFF();
+		}
+	}
+	else
+	{
+		pelOc = 0;
+	}
+
+
 
 	if(m_hand1.pwmDuty == 100)
 	{
-		Check_ERROR((m_err.pelLowCur==1), IDX_PELTIER_LC, ERR_DEL_3);
+		if(Check_ERROR((m_err.pelLowCur==1), IDX_PELTIER_LC, ERR_DEL_3))
+		{
+			if(!pelLc)
+			{
+				pelLc = 1;
+				Ready_OFF(EVENT_10);
+				PELTIER_PWR_OFF();
+				SOL1_OFF();
+			}
+		}
+		else
+		{
+			pelLc = 0;
+		}
 	}
+
 
 }
 
