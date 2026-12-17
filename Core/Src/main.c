@@ -128,7 +128,7 @@ int main(void)
 #if 1
   IO_Config();//
   UartRxDataProcess();
-  Rf_Config();
+  RF_Config();
   Error_Check_Config();
 //  SD_Test();
 

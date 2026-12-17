@@ -445,16 +445,10 @@ void Error_Check_Config()
 	{
 		Error_Check_Main();
 		Error_Check_HP();
+		Error_Check_RF();
 		Error_Led_View();
 
 		timeStamp = HAL_GetTick();
-	}
-	static uint32_t timeStamp2;
-
-	if(HAL_GetTick()-timeStamp2 >= 200)
-	{
-		Error_Check_RF();
-		timeStamp2 = HAL_GetTick();
 	}
 }
 

@@ -84,17 +84,17 @@ void Debug_Printf(char* str, uint8_t cr)
 {
 #ifdef DEBUG_PRINT
 
-	printf("%s",str);
-	if(cr)printf("\r\n");
+	Debug_View("%s",str);
+	if(cr)Debug_View("\r\n");
 #endif
 
 }
 void Debug_Printf_Value(char* str, int data, uint8_t cr)
 {
 #ifdef DEBUG_PRINT
-	printf("%s",str);
-	printf("%d",data);
-	if(cr)printf("\r\n");
+	Debug_View("%s",str);
+	Debug_View("%d",data);
+	if(cr)Debug_View("\r\n");
 #endif
 
 }
@@ -105,7 +105,7 @@ void Debug_HAND_Printf(uint8_t rxtx, uint8_t cmd, int data)
 	if(rxtx != DEBUG_RX && rxtx != DEBUG_TX) return;
 	char rxtxStr[2][3] = {"Rx","Tx"};
 
-	printf("[%s_HAND] [%u,%d]\r\n",rxtxStr[rxtx], cmd, data);
+	Debug_View("[%s_HAND] [%u,%d]\r\n",rxtxStr[rxtx], cmd, data);
 
 }
 
@@ -114,19 +114,19 @@ void Debug_LCD_Printf(uint8_t rxtx, uint8_t cmd, int data)
 	if(rxtx != DEBUG_RX && rxtx != DEBUG_TX) return;
 	char rxtxStr[2][3] = {"Rx","Tx"};
 
-	printf("[%s_LCD] [%u,%d]\r\n",rxtxStr[rxtx], cmd, data);
+	Debug_View("[%s_LCD] [%u,%d]\r\n",rxtxStr[rxtx], cmd, data);
 }
 
 
 void Debug_Rx_RF_Printf(uint8_t* buff, uint8_t cnt)
 {
 #if 1
-	printf("[RX_RF] ");
+	Debug_View("[RX_RF] ");
 	for(int i =0 ;i < cnt;i++)
 	{
-		printf("%02X ", buff[i]);
+		Debug_View("%02X ", buff[i]);
 	}
-	printf("\r\n");
+	Debug_View("\r\n");
 
 	//printf("%02X %02X %02X %02X %02X %02X %02X\r\n",buff[0], buff[1], buff[2], buff[3], buff[4], buff[5], buff[6] );
 #endif
@@ -135,13 +135,13 @@ void Debug_Rx_RF_Printf(uint8_t* buff, uint8_t cnt)
 void Debug_Tx_RF_Printf(uint8_t* buff,uint8_t len)
 {
 #if 1
-	printf("[TX_RF] ");
+	Debug_View("[TX_RF] ");
 	for(int i =0 ;i < len;i++)
 	{
-		printf("%02X ",buff[i]);
+		Debug_View("%02X ",buff[i]);
 
 	}
-	printf("\r\n");
+	Debug_View("\r\n");
 #endif
 
 }
@@ -149,8 +149,8 @@ void Debug_Tx_RF_Printf(uint8_t* buff,uint8_t len)
 void Debug_Tx_RF_Watt_Printf(uint8_t ch, uint16_t watt)
 {
 #if 1
-	printf("[TX_RF] ");
-	printf("Ch[%u] Watt[%u] \r\n",ch, watt);
+	Debug_View("[TX_RF] ");
+	Debug_View("Ch[%u] Watt[%u] \r\n",ch, watt);
 
 #endif
 
@@ -158,8 +158,8 @@ void Debug_Tx_RF_Watt_Printf(uint8_t ch, uint16_t watt)
 void Debug_Tx_RF_Frq_Printf(uint8_t ch, uint16_t frq)
 {
 #if 1
-	printf("[TX_RF] ");
-	printf("Ch[%u] Frq[%u] \r\n",ch, frq);
+	Debug_View("[TX_RF] ");
+	Debug_View("Ch[%u] Frq[%u] \r\n",ch, frq);
 #endif
 
 }
@@ -168,27 +168,27 @@ void Debug_Tx_RF_Frq_Printf(uint8_t ch, uint16_t frq)
 void Debug_Tx_RF_All_Watt_Printf()
 {
 #if 1
-	printf("[TX_RF] ");
-	printf("> %u Watt \r\n", m_rf.watt);
+	Debug_View("[TX_RF] ");
+	Debug_View("> %u Watt \r\n", m_rf.watt);
 	for(int i =0 ;i < 7;i++)
 	{
-		printf("[%d] %u\r\n", i, (unsigned int)m_rf.rfwattBuff[i]);
+		Debug_View("[%d] %u\r\n", i, (unsigned int)m_rf.rfwattBuff[i]);
 
 	}
-	printf("\r\n");
+	Debug_View("\r\n");
 #endif
 
 }
 void Debug_Tx_RF_All_Zero_Watt_Printf()
 {
 #if 1
-	printf("[TX_RF] ");
-	printf(">Watt Zero Da\r\n");
+	Debug_View("[TX_RF] ");
+	Debug_View(">Watt Zero Da\r\n");
 	for(int i =0 ;i < 7;i++)
 	{
-		printf("[%d] 0\r\n", i);
+		Debug_View("[%d] 0\r\n", i);
 	}
-	printf("\r\n");
+	Debug_View("\r\n");
 #endif
 
 }
@@ -196,30 +196,30 @@ void Debug_Tx_RF_All_Zero_Watt_Printf()
 void Debug_Tx_RF_All_Frq_Printf()
 {
 #if 1
-	printf("[TX_RF] ");
-	printf(">Frq\r\n");
+	Debug_View("[TX_RF] ");
+	Debug_View(">Frq\r\n");
 	for(int i =0 ;i < 7;i++)
 	{
-		printf("[%d] %u \r\n", i, (unsigned int)m_rf.rfFrqBuff[i]);
+		Debug_View("[%d] %u \r\n", i, (unsigned int)m_rf.rfFrqBuff[i]);
 
 	}
-	printf("\r\n");
+	Debug_View("\r\n");
 #endif
 
 }
 void Debug_Tx_RF_MaxOntime_Printf()
 {
 #if 1
-	printf("[TX_RF] ");
-	printf(">MaxOntime = %u\r\n", MAX_ONTIME);
+	Debug_View("[TX_RF] ");
+	Debug_View(">MaxOntime = %u\r\n", MAX_ONTIME);
 #endif
 }
 
 void Debug_Tx_FeedBack_Check_Printf()
 {
 #if 1
-	printf("[TX_RF] ");
-	printf("FeedBack_Check\r\n");
+	Debug_View("[TX_RF] ");
+	Debug_View("FeedBack_Check\r\n");
 #endif
 }
 

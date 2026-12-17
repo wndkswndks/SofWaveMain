@@ -24,11 +24,6 @@ int AutoWattDefulteTable[78] =
 uint8_t AutoDaDefulteTable[78];
 
 
-uint32_t watt[5] ={10,100,5,20,30};
-void Test_Init()
-{
-//	AutoCal_Avg();
-}
 
 void Rf_TD_BLS001_Table_2511()
 {
@@ -2240,7 +2235,7 @@ int AutoCal_Avg()// ������������ ����
 	avg = (float)(sum)/5;
 	avg +=0.5;
 	avgInt = avg;
-	printf("avg : %d \r\n",avgInt);
+	Debug_View("avg : %d \r\n",avgInt);
 	memset(qsortBuff, 0, sizeof(qsortBuff));
 
 	return avg;
@@ -2259,7 +2254,7 @@ int AutoCal_10_Avg()// ������������ ����
 	}
 
 	avg = (float)(sum)/6;
-	printf(">>avg : %d %.2f \r\n", m_rf.trandu, avg);
+	Debug_View(">>avg : %d %.2f \r\n", m_rf.trandu, avg);
 	memset(qsort10Buff, 0, sizeof(qsort10Buff));
 
 	return avg;
@@ -2295,9 +2290,9 @@ void AutoCal()
 	HAL_Delay(4000); // �޽�
 
 
-	printf("ACal\t%d\t%d",m_rf.trandu, m_rf.wattDa);
+	Debug_View("ACal\t%d\t%d",m_rf.trandu, m_rf.wattDa);
 	qsortBuff[0] = m_rf.FeedBackWBuff[1] +(-1*m_rf.FeedBackWBuff[0]);
-	printf("\t%d \r\n",qsortBuff[0]);
+	Debug_View("\t%d \r\n",qsortBuff[0]);
 #if 0
 	qsortBuff[1] = m_rf.FeedBackWBuff[3] +(-1*m_rf.FeedBackWBuff[2]);
 	printf("%d ",qsortBuff[1]);
@@ -2409,7 +2404,7 @@ void AutoCal_test()
 
   }
 
-  printf("ACal %d %d -> \r\n",m_rf.trandu, m_rf.wattDa);
+  Debug_View("ACal %d %d -> \r\n",m_rf.trandu, m_rf.wattDa);
 
   if(m_rf.FeedBackCnt<5)// 10���߿� 5�� �̸��϶� ��źҷ�?
   {
@@ -2422,19 +2417,19 @@ void AutoCal_test()
   }
 
   qsortBuff[0] = m_rf.FeedBackWBuff[1] +(-1*m_rf.FeedBackWBuff[0]);
-  printf(">>> %d\r\n",qsortBuff[0]);
+  Debug_View(">>> %d\r\n",qsortBuff[0]);
 
   qsortBuff[1] = m_rf.FeedBackWBuff[3] +(-1*m_rf.FeedBackWBuff[2]);
-  printf(">>> %d\r\n",qsortBuff[1]);
+  Debug_View(">>> %d\r\n",qsortBuff[1]);
 
   qsortBuff[2] = m_rf.FeedBackWBuff[5] +(-1*m_rf.FeedBackWBuff[4]);
-  printf(">>> %d\r\n",qsortBuff[2]);
+  Debug_View(">>> %d\r\n",qsortBuff[2]);
 
   qsortBuff[3] = m_rf.FeedBackWBuff[7] +(-1*m_rf.FeedBackWBuff[6]);
-  printf(">>> %d\r\n",qsortBuff[3]);
+  Debug_View(">>> %d\r\n",qsortBuff[3]);
 
   qsortBuff[4] = m_rf.FeedBackWBuff[9] +(-1*m_rf.FeedBackWBuff[8]);
-  printf(">>> %d\r\n",qsortBuff[4]);
+  Debug_View(">>> %d\r\n",qsortBuff[4]);
 
   AutoCal_Avg();
 
@@ -2484,7 +2479,7 @@ void AutoCal_100ms()// 100ms  ���� �д�
   }
   HAL_Delay(4000); // �޽�
 
-  printf("ACal %d %d -> \r\n",m_rf.trandu, m_rf.wattDa);
+  Debug_View("ACal %d %d -> \r\n",m_rf.trandu, m_rf.wattDa);
 
 
 
@@ -2492,7 +2487,7 @@ void AutoCal_100ms()// 100ms  ���� �д�
 	{
 		wattLongBuff[i] = m_rf.FeedBackWBuff[i] +(-1*m_rf.FeedBackWBuff[0]);
 
-		printf(">>%d %d\r\n", m_rf.trandu, wattLongBuff[i]);
+		Debug_View(">>%d %d\r\n", m_rf.trandu, wattLongBuff[i]);
 		if(25<=i && i<35)
 		{
 			qsort10Buff[i-25]= wattLongBuff[i];
@@ -2527,22 +2522,22 @@ void AutoCal_Simple_1watt()
 
 	}
 
-	printf("ACal %d %d -> ",m_rf.trandu, m_rf.wattDa);
+	Debug_View("ACal %d %d -> ",m_rf.trandu, m_rf.wattDa);
 
 
 	qsortBuff[0] = m_rf.FeedBackWBuff[1] +(-1*m_rf.FeedBackWBuff[0]);
-	printf("%d\r\n",qsortBuff[0]);
+	Debug_View("%d\r\n",qsortBuff[0]);
 
 	Tx_RF_Watt_Zero_ALL_Module();
 	if(m_rf.trandu<tranduOut)
 	{
-		printf("NEXT !!\r\n");
+		Debug_View("NEXT !!\r\n");
 		m_rf.trandu++;
 		m_rf.wattDa = 280;
 	}
 	else
 	{
-		printf("OUT TD !!\r\n");
+		Debug_View("OUT TD !!\r\n");
 		m_rf.autoCalFlag = 0;
 	}
 
@@ -2580,11 +2575,11 @@ void AutoCal_FindOnly_1watt()
 
 	}
 
-	printf("ACal %d %d -> ",m_rf.trandu, m_rf.wattDa);
+	Debug_View("ACal %d %d -> ",m_rf.trandu, m_rf.wattDa);
 
 
 	qsortBuff[0] = m_rf.FeedBackWBuff[1] +(-1*m_rf.FeedBackWBuff[0]);
-	printf("%d\r\n",qsortBuff[0]);
+	Debug_View("%d\r\n",qsortBuff[0]);
 
 
 	avg = qsortBuff[0];
@@ -2594,13 +2589,13 @@ void AutoCal_FindOnly_1watt()
 		Tx_RF_Watt_Zero_ALL_Module();
 		if(m_rf.trandu<tranduOut)
 		{
-			printf("NEXT !!\r\n");
+			Debug_View("NEXT !!\r\n");
 			m_rf.trandu++;
 			m_rf.wattDa = 280;
 		}
 		else
 		{
-			printf("OUT TD !!\r\n");
+			Debug_View("OUT TD !!\r\n");
 			m_rf.autoCalFlag = 0;
 		}
 
@@ -2621,7 +2616,7 @@ void AutoCal_Frq()
   Tx_RF_FRQ_Module(m_rf.trandu, m_rf.frqQ);
   Tx_RF_Watt_Module(m_rf.trandu, m_rf.wattDa);
 
-  printf("ACal\t%d\t%d\t->",m_rf.trandu, m_rf.frqQ);
+  Debug_View("ACal\t%d\t%d\t->",m_rf.trandu, m_rf.frqQ);
 
   for(int i =0 ;i < 1;i++)
   {
@@ -2637,7 +2632,7 @@ void AutoCal_Frq()
   }
 
   qsortBuff[0] = m_rf.FeedBackWBuff[1] +(-1*m_rf.FeedBackWBuff[0]);
-  printf(">>>\t%d\r\n",qsortBuff[0]);
+  Debug_View(">>>\t%d\r\n",qsortBuff[0]);
 
   static int maxWatt;
   static int maxFrq;
@@ -2728,9 +2723,9 @@ void AutoCal_Real_Output()
 	HAL_Delay(4000); // �޽�
 
 
-	printf("ACal\t%d\t%d",m_rf.trandu, m_eep.rfWattBuff[idxW]);
+	Debug_View("ACal\t%d\t%d",m_rf.trandu, m_eep.rfWattBuff[idxW]);
 	qsortBuff[0] = m_rf.FeedBackWBuff[1] +(-1*m_rf.FeedBackWBuff[0]);
-	printf("\t%d \r\n",qsortBuff[0]);
+	Debug_View("\t%d \r\n",qsortBuff[0]);
 
 
 	watt = qsortBuff[0];
@@ -2901,13 +2896,13 @@ void RF_FeedBack_FilterCurnt_Cal(uint8_t* buff)
 {
 	uint16_t fbVal[7] = {0,};
 
-	printf("FtC ");
+	Debug_View("FtC ");
 	for(int i =0 ;i < 7;i++)
 	{
 		fbVal[i] = (buff[4+i*2]<<8) |buff[4+i*2+1];
-		printf("%u /", fbVal[i]);
+		Debug_View("%u /", fbVal[i]);
 	}
-	printf("(%u)(%u)\r\n",(unsigned int)fbVal[0], (unsigned int)fbVal[6]);
+	Debug_View("(%u)(%u)\r\n",(unsigned int)fbVal[0], (unsigned int)fbVal[6]);
 
 }
 
@@ -2915,13 +2910,13 @@ void RF_FeedBack_FilterCurnt_Cal(uint8_t* buff)
 void RF_FeedBack_FilterV_Cal(uint8_t* buff)
 {
 	uint16_t fbVal[7] = {0,};
-	printf("FtV ");
+	Debug_View("FtV ");
 	for(int i =0 ;i < 7;i++)
 	{
 		fbVal[i] = (buff[4+i*2]<<8) |buff[4+i*2+1];
-		printf("%u /", fbVal[i]);
+		Debug_View("%u /", fbVal[i]);
 	}
-	printf("(%u)(%u)\r\n",(unsigned int)fbVal[0], (unsigned int)fbVal[6]);
+	Debug_View("(%u)(%u)\r\n",(unsigned int)fbVal[0], (unsigned int)fbVal[6]);
 }
 
 
@@ -2932,14 +2927,14 @@ void RF_FeedBack_Cal_Test(uint8_t* buff)
 	static uint16_t fbValPre[7] = {0,};
 	float diff[7] = {0,};
 
-	printf("FB ");
+	Debug_View("FB ");
 	for(int i =0 ;i < 7;i++)
 	{
 		fbVal[i] = (buff[4+i*2]<<8) |buff[4+i*2+1];
 		diff[i] = ((float)(fbVal[i] -fbValPre[i])/fbValPre[i])*100.0;
-		printf("%u(%.1f) /", fbVal[i], diff[i]);
+		Debug_View("%u(%.1f) /", fbVal[i], diff[i]);
 	}
-	printf("\r\n");
+	Debug_View("\r\n");
 	memcpy(fbValPre, fbVal, sizeof(fbVal));
 }
 void RF_FeedBack_Cal_Engi(uint8_t* buff)
@@ -2947,17 +2942,17 @@ void RF_FeedBack_Cal_Engi(uint8_t* buff)
 	uint16_t fbVal[7] = {0,};
 	uint32_t addWatt;
 
-	printf("FB ");
+	Debug_View("FB ");
 	for(int i =0 ;i < 7;i++)
 	{
 		fbVal[i] = (buff[4+i*2]<<8) |buff[4+i*2+1];
-		printf("%u /", fbVal[i]);
+		Debug_View("%u /", fbVal[i]);
 
 		addWatt = i*1000 + fbVal[i];
 		Tx_LCD_Msg(CMD_FEEDBACK_W, addWatt);
 		HAL_Delay(10);
 	}
-	printf("\r\n");
+	Debug_View("\r\n");
 }
 
 void RF_FeedBack_Cal_org(uint8_t* buff)
@@ -2966,18 +2961,18 @@ void RF_FeedBack_Cal_org(uint8_t* buff)
 	uint32_t over1,over2;
 	uint32_t overVal = 15 +(m_rf.watt/5);
 
-	printf("FB ");
+	Debug_View("FB ");
 	for(int i =0 ;i < 7;i++)
 	{
 		fbVal[i] = (buff[4+i*2]<<8) |buff[4+i*2+1];
-		printf("%u /", fbVal[i]);
+		Debug_View("%u /", fbVal[i]);
 
 
 	}
 
 	if((fbVal[0]==0)||(fbVal[6]==0))
 	{
-		printf("FB ZeroErr skip\r\n");
+		Debug_View("FB ZeroErr skip\r\n");
 		return;
 	}
 
@@ -2985,7 +2980,7 @@ void RF_FeedBack_Cal_org(uint8_t* buff)
 	{
 		if(/*(fbVal[0]<15)||*/(fbVal[6]<8))
 		{
-			printf("FB Low skip\r\n");
+			Debug_View("FB Low skip\r\n");
 			return;
 		}
 	}
@@ -2993,13 +2988,13 @@ void RF_FeedBack_Cal_org(uint8_t* buff)
 	{
 		if(fbVal[6]<15)
 		{
-			printf("FB Low skip\r\n");
+			Debug_View("FB Low skip\r\n");
 			return;
 		}
 	}
 
 
-	printf("(%u)(%u)\r\n",(unsigned int)fbVal[0], (unsigned int)fbVal[6]);
+	Debug_View("(%u)(%u)\r\n",(unsigned int)fbVal[0], (unsigned int)fbVal[6]);
 
 	over1 = m_rf.FBavg1+overVal;
 	over2 = m_rf.FBavg2+overVal;
@@ -3018,7 +3013,7 @@ void RF_FeedBack_Cal_org(uint8_t* buff)
 				m_rf.expEndFlag = 1;
 				m_rf.pluseOn = 0;
 				#endif
-				printf("FB Over\r\n");
+				Debug_View("FB Over\r\n");
 			}
 		}
 		else
@@ -3033,7 +3028,7 @@ void RF_FeedBack_Cal_org(uint8_t* buff)
 				m_rf.expEndFlag = 1;
 				m_rf.pluseOn = 0;
 			#endif
-				printf("FB Over\r\n");
+				Debug_View("FB Over\r\n");
 			}
 		}
 
@@ -3048,7 +3043,6 @@ void RF_FeedBack_Cal_org(uint8_t* buff)
 	m_rf.FBcnt++;
 }
 
-uint32_t ttt1, ttt2, ttt3, ttt4;
 
 void RF_FeedBack_Cal(uint8_t* buff)
 {
@@ -3056,12 +3050,13 @@ void RF_FeedBack_Cal(uint8_t* buff)
 	static int fbValPre[7] = {0,};
 	int overCnt = 0;
 	uint32_t overVal = 15 +(m_rf.watt/5);
+	static uint32_t ttt1, ttt2, ttt3, ttt4;
 
-	printf("FB ");
+	Debug_View("FB ");
 	for(int i =0 ;i < 7;i++)
 	{
 		fbVal[i] = (buff[4+i*2]<<8) |buff[4+i*2+1];
-		printf("%u /", fbVal[i]);
+		Debug_View("%u /", fbVal[i]);
 		if(fbVal[i] > fbValPre[i])
 		{
 			if(fbVal[i]-fbValPre[i] >overVal)
@@ -3070,7 +3065,7 @@ void RF_FeedBack_Cal(uint8_t* buff)
 			}
 		}
 	}
-	printf("\r\n");
+	Debug_View("\r\n");
 	if(m_rf.FBcnt >= 5)
 	{
 		if(overCnt >= 2)
@@ -3091,14 +3086,14 @@ void RF_FeedBack_Cal(uint8_t* buff)
 				m_rf.expEndFlag = 1;
 				m_rf.pluseOn = 0;
 #endif
-				printf("FB Over t: %u\r\n", ttt4);
+				Debug_View("FB Over t: %u\r\n", ttt4);
 			}
 		}
 		else
 		{
 			if(m_rf.FBdelCnt)
 			{
-				printf("FBdelCnt : %u\r\n", m_rf.FBdelCnt);
+				Debug_View("FBdelCnt : %u\r\n", m_rf.FBdelCnt);
 			}
 			m_rf.FBdelCnt = 0;
 			m_rf.FBstart = 0;
@@ -3120,11 +3115,11 @@ void RF_FeedBack_Cal_Start(uint8_t* buff)
 	uint32_t overMagin = 20+(m_rf.watt/5);
 	uint32_t maginVal1,maginVal2;
 
-	printf("FBstart ");
+	Debug_View("FBstart ");
 	for(int i =0 ;i < 7;i++)
 	{
 		fbVal[i] = (buff[4+i*2]<<8) |buff[4+i*2+1];
-		printf("%u /", fbVal[i]);
+		Debug_View("%u /", fbVal[i]);
 	}
 	int idx = (m_rf.watt - 28) / 2;
 
@@ -3133,11 +3128,11 @@ void RF_FeedBack_Cal_Start(uint8_t* buff)
 	maginVal1 = fbVal[0]+overMagin;
 	maginVal2 = fbVal[6]+overMagin;
 
-	printf("(%u)(%u) ",(unsigned int)maginVal1, (unsigned int)maginVal2);
+	Debug_View("(%u)(%u) ",(unsigned int)maginVal1, (unsigned int)maginVal2);
 
 	if((fbVal[0]==0)||(fbVal[6]==0))
 	{
-		printf("FB Zero Err\r\n");
+		Debug_View("FB Zero Err\r\n");
 		Buzzer_ON();
 //		RF_PWM_Force_Force_Stop();
 		m_rf.FBReTry = 1;
@@ -3145,7 +3140,7 @@ void RF_FeedBack_Cal_Start(uint8_t* buff)
 	}
 
 
-	printf("< [%u] [%u]\r\n",(unsigned int)over1, (unsigned int)over2);
+	Debug_View("< [%u] [%u]\r\n",(unsigned int)over1, (unsigned int)over2);
 
 	if (m_rf.rfAreaMode == IDX_RF_AREA_ALL)
 	{
@@ -3153,7 +3148,7 @@ void RF_FeedBack_Cal_Start(uint8_t* buff)
 		{
 			Buzzer_ON();
 //			RF_PWM_Force_Force_Stop();
-			printf("FB Idel Chk Fail\r\n");
+			Debug_View("FB Idel Chk Fail\r\n");
 			m_rf.FBstartFail = 1;
 			return;
 		}
@@ -3164,14 +3159,14 @@ void RF_FeedBack_Cal_Start(uint8_t* buff)
 		{
 			Buzzer_ON();
 //			RF_PWM_Force_Force_Stop();
-			printf("FB Idel Chk Fail\r\n");
+			Debug_View("FB Idel Chk Fail\r\n");
 			m_rf.FBstartFail = 1;
 			return;
 		}
 	}
 	m_rf.FBstartFail = 0;
 
-	printf("FB Idel Chk PASS\r\n");
+	Debug_View("FB Idel Chk PASS\r\n");
 
 }
 
@@ -3179,13 +3174,13 @@ void RF_FeedBack_Cal_Idle_org(uint8_t* buff)
 {
 	uint16_t fbVal[7] = {0,};
 
-	printf("FB Idle ");
+	Debug_View("FB Idle ");
 	for(int i =0 ;i < 7;i++)
 	{
 		fbVal[i] = (buff[4+i*2]<<8) |buff[4+i*2+1];
-		printf("%u /", fbVal[i]);
+		Debug_View("%u /", fbVal[i]);
 	}
-	printf("(%u)(%u)\r\n",fbVal[0], fbVal[6]);
+	Debug_View("(%u)(%u)\r\n",fbVal[0], fbVal[6]);
 
 	int idx = (m_rf.watt - 28) / 2;
 	if(fbVal[0] && fbVal[6])
@@ -3205,13 +3200,13 @@ void RF_FeedBack_Cal_Idle(uint8_t* buff)
 {
 	uint16_t fbVal[7] = {0,};
 
-	printf("FB Idle ");
+	Debug_View("FB Idle ");
 	for(int i =0 ;i < 7;i++)
 	{
 		fbVal[i] = (buff[4+i*2]<<8) |buff[4+i*2+1];
-		printf("%u /", fbVal[i]);
+		Debug_View("%u /", fbVal[i]);
 	}
-	printf("(%u)(%u)\r\n",fbVal[0], fbVal[6]);
+	Debug_View("(%u)(%u)\r\n",fbVal[0], fbVal[6]);
 	m_rf.FBtestBuff[m_rf.FBtestCnt][0] = fbVal[0];
 	m_rf.FBtestBuff[m_rf.FBtestCnt][1] = fbVal[6];
 
@@ -3517,7 +3512,7 @@ void Exp_Config()
 
 }
 
-void Rf_Config()
+void RF_Config()
 {
 
 

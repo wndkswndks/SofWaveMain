@@ -423,7 +423,7 @@ typedef struct
 
 
 /*  			function start  		*/
-void Rf_Config();
+void RF_Config();
 void Rx_RF_Get(uint8_t getData);
 void Rf_Init();
 
@@ -441,7 +441,6 @@ void LCD_Init();
 int AutoCal_Avg();
 
 void Tx_RF_FRQ_ALL_Module();
-void Test_Init();
 void Tx_RF_Watt_Zero_ALL_Module();
 void Tx_RF_Watt_Module(uint8_t ch, uint16_t watt);
 void RF_eg_Exp_On(uint32_t expTime);
