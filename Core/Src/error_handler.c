@@ -302,16 +302,16 @@ void Error_Check_Main()
 	else if(Check_ERROR((m_io.battery*10.0 > BATTRY_NOMAL_MIN), IDX_BATTRY_LIMIT_LOW, ERR_DEL_1)){}
 	Check_Time_ERROR(m_io.hour, m_io.min, m_io.sec, IDX_RTC_ERR);
 #endif
-
+//return;
 	if(Check_ERROR((m_err.chillerOcCur==0), IDX_CHILER_OC, ERR_DEL_3))
 	{
 		if(!cliOc)
 		{
 			cliOc = 1;
-//			Ready_OFF(EVENT_10);
-//			PELTIER_PWR_OFF();
-//			Pump_Ciller_Pwr_OFF();
-//			SOL1_OFF();
+			Ready_OFF(EVENT_10);
+			PELTIER_PWR_OFF();
+			Pump_Ciller_Pwr_OFF();
+			SOL1_OFF();
 		}
 	}
 	else
@@ -324,9 +324,9 @@ void Error_Check_Main()
 		if(!pelOc)
 		{
 			pelOc = 1;
-//			Ready_OFF(EVENT_10);
-//			PELTIER_PWR_OFF();
-//			SOL1_OFF();
+			Ready_OFF(EVENT_10);
+			PELTIER_PWR_OFF();
+			SOL1_OFF();
 		}
 	}
 	else
@@ -343,9 +343,9 @@ void Error_Check_Main()
 			if(!pelLc)
 			{
 				pelLc = 1;
-//				Ready_OFF(EVENT_10);
-//				PELTIER_PWR_OFF();
-//				SOL1_OFF();
+				Ready_OFF(EVENT_10);
+				PELTIER_PWR_OFF();
+				SOL1_OFF();
 			}
 		}
 		else

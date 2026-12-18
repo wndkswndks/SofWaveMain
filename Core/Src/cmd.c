@@ -1058,6 +1058,7 @@ void Debug_Rx_Parssing(uint8_t add, int data)
 
 		case CMD_SDCARD_READ:
 			SD_Read_All_Binary("ERR_LOG/error_log.txt");
+			SD_Read_All_Binary("ERR_LOG/status_log.txt");
 		break;
 
 		case CMD_GET_ALL_CART:
@@ -1167,19 +1168,28 @@ void LCD_Rx_Parssing(uint8_t add, int data)
 
 		case CMD_POST_COOLING:
 
-			if(data == BUTTON_UP&& m_rf.postCooling<MAX_POST_COOLING)
+			if(data == BUTTON_UP)
+			{
 				m_rf.postCooling += 5;
-			else if(data == BUTTON_DN&& m_rf.postCooling>MIN_POST_COOLING)
-				m_rf.postCooling -= 5;
+				if(m_rf.postCooling >= 15)
+				{
+					m_rf.postCooling = 0;
+				}
+			}
+
 			Tx_LCD_Msg(CMD_POST_COOLING, m_rf.postCooling);
 		break;
 
 		case CMD_PRE_COOLING:
 
-			if(data == BUTTON_UP&& m_rf.preCooling<MAX_PRE_COOLING)
+			if(data == BUTTON_UP)
+			{
 				m_rf.preCooling += 5;
-			else if(data == BUTTON_DN&& m_rf.preCooling>MIN_PRE_COOLING)
-				m_rf.preCooling -= 5;
+				if(m_rf.preCooling >= 15)
+				{
+					m_rf.preCooling = 0;
+				}
+			}
 			Tx_LCD_Msg(CMD_PRE_COOLING, m_rf.preCooling);
 		break;
 
@@ -2354,13 +2364,9 @@ void Uart_Tx_Polling_Status()
 		}
 	}
 }
-uint32_t ott1, ott2, ott3, ott4;
 
 void UartRxDataProcess()
 {
-
-ott2 = HAL_GetTick() - ott1;
-ott1 = HAL_GetTick();
 
 //	if(m_rf.pluseOn) return;
 	UartRx1DataProcess();
